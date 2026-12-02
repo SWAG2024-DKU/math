@@ -27,10 +27,38 @@ TARGET_TYPES = frozenset({
 
 
 def repair_rule(rule: dict[str, Any]) -> bool:
-    # TODO[LA-D022] repair_rule 구현
-    # 1. QR·Gram-Schmidt 등의 고정 generator/shape 보정이 새 정책을 다시 제한하지 않도록 연결 순서를 정한다.
-    # 2. 기존 정답식·검증기·사용자 Constraint는 보존하고 두 번 적용 결과가 같도록 한다.
-    raise NotImplementedError("TODO[LA-D022]: repair_rule")
+    """알고 있는 선형대수 Rule만 보정하고 이미 보정된 값은 그대로 유지."""
+    kind = rule.get("problem_type")
+    if kind not in TARGET_TYPES or rule.get("subject_id") != "linear_algebra":
+        return False
+    before = json.dumps(rule, sort_keys=True, ensure_ascii=False)
+    construction = rule["construction"]
+    parameters = rule["parameter_spec"]
+
+    if kind == "algebraic_expansion_verification" and not construction.get("text_templates"):
+        construction["text_templates"] = [
+            "두 행렬에 대해 (A+B)^2를 AB와 BA의 순서를 구별하여 전개한 뒤 계산하시오.\n"
+            "A = {{ A }}, B = {{ B }}"
+        ]
+    elif kind == "matrix_to_vector_equation":
+        rule.setdefault("symbol_spec", {}).setdefault("x", {
+            "role": "unknown", "dimension": "A.cols",
+            "assumptions": {"real": True},
+            "description": "A의 열 개수와 같은 길이의 미지수 열벡터",
+        })
+        required = construction.setdefault("required_objects", [])
+        if "x" not in required:
+            required.append("x")
+    elif kind == "gram_schmidt_orthogonalization":
+        parameters["V"].setdefault("generator", "orthogonal_integer_norm_columns")
+    elif kind == "qr_factorization_calculation":
+        parameters["A"].setdefault("generator", "orthogonal_integer_norm_columns")
+    elif kind == "quadratic_form_transformation":
+        parameters["A"].setdefault("generator", "small_integer_spectrum_symmetric")
+    elif kind == "elementary_inverse_calculation":
+        parameters["E"].setdefault("generator", "elementary_matrix")
+
+    return json.dumps(rule, sort_keys=True, ensure_ascii=False) != before
 
 
 def migrate(input_file: Path, output_file: Path) -> list[str]:

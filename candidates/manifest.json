@@ -1,0 +1,1085 @@
+{
+  "policy_version": "1.0.0",
+  "policy_mode": "extended",
+  "seed": 0,
+  "source_sha256": "b885979676e4a7d186e526cc9280409f3d5a38cc64aac0a68cd283198f5e4536",
+  "candidate_sha256": "1fb6e9f7fa246f05de531ef9c73e688318af13fb2bd3512c0be3e6fb4e0a5e7e",
+  "generated_files": [
+    "linear_algebra.json"
+  ],
+  "rules": {
+    "algebraic_expansion_verification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "algebraic_expansion_verification",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "basis_verification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "basis_verification",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "block_matrix_determinant": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "block_matrix_determinant",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "change_of_basis_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "change_of_basis_calculation",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "column_space_basis": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "column_space_basis",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "compact_svd_approximation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "compact_svd_approximation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "complex_inner_product_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "complex_inner_product_calculation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "consistency_check": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "consistency_check",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "cramer_rule_solution": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "cramer_rule_solution",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "determinant_by_ero": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "determinant_by_ero",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "determinant_cofactor_expansion": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "determinant_cofactor_expansion",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "eigenvalue_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "eigenvalue_calculation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "eigenvector_calculation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "eigenvector_calculation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "elementary_inverse_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "elementary_inverse_calculation",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "elementary_matrix_construction": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "elementary_matrix_construction",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "equation_to_matrix": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "equation_to_matrix",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "equivalence_theorem_check": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "equivalence_theorem_check",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "ero_application": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "ero_application",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "free_variable_identification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "free_variable_identification",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "geometric_area_volume_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "geometric_area_volume_calculation",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "gram_schmidt_orthogonalization": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "gram_schmidt_orthogonalization",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "V": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "inverse_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "inverse_calculation",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "invertibility_determination": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "invertibility_determination",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "jordan_canonical_form_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "jordan_canonical_form_calculation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "kernel_image_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "kernel_image_calculation",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "least_squares_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "least_squares_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "left_null_space_basis": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "left_null_space_basis",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "linear_independence_test": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "linear_independence_test",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "linear_regression_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "linear_regression_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "linear_transformation_verification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "linear_transformation_verification",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "lu_factorization": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "lu_factorization",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "matrix_diagonalization": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "matrix_diagonalization",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "matrix_multiplication": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "matrix_multiplication",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        },
+        "B": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        }
+      },
+      "criteria": {
+        "min_rational_fraction": 0.01
+      }
+    },
+    "matrix_power_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "matrix_power_calculation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "matrix_rank_property": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "matrix_rank_property",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "matrix_to_vector_equation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "matrix_to_vector_equation",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        },
+        "b": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        }
+      },
+      "criteria": {
+        "min_rational_fraction": 0.01
+      }
+    },
+    "norm_distance_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "norm_distance_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "null_space_basis": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "null_space_basis",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "orthogonal_complement_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "orthogonal_complement_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "orthogonal_diagonalization_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "orthogonal_diagonalization_calculation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "orthogonal_projection_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "orthogonal_projection_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "orthonormal_verification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "orthonormal_verification",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "parametric_solution_extraction": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "parametric_solution_extraction",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "pca_calculation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "pca_calculation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "positive_definite_test": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "positive_definite_test",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "pseudoinverse_calculation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "pseudoinverse_calculation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "qr_factorization_calculation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "qr_factorization_calculation",
+      "unit_id": "la_04_orthogonality_optimization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "quadratic_form_transformation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "quadratic_form_transformation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "matrix_structure_mode": "extended"
+        }
+      },
+      "criteria": {
+        "min_nondiagonal_count": 1
+      }
+    },
+    "rank_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "rank_calculation",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "rank_nullity_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "rank_nullity_calculation",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "ref_identification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "ref_identification",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "row_space_basis": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "row_space_basis",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "rref_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "rref_calculation",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "singular_matrix_identification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "singular_matrix_identification",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "solve_by_lu": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "solve_by_lu",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "span_membership_test": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "span_membership_test",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "spectral_decomposition_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "spectral_decomposition_calculation",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "standard_matrix_derivation": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "standard_matrix_derivation",
+      "unit_id": "la_03_linear_transformations_determinants",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "images": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        }
+      },
+      "criteria": {
+        "min_rational_fraction": 0.01
+      }
+    },
+    "subspace_verification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "subspace_verification",
+      "unit_id": "la_02_vector_spaces",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "svd_calculation": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "svd_calculation",
+      "unit_id": "la_06_advanced_applications",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "symmetry_classification": {
+      "changed": false,
+      "source_status": "curated",
+      "candidate_review_status": "source_scope",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "symmetry_classification",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "legacy",
+      "parameters": {},
+      "criteria": {}
+    },
+    "transpose_algebra": {
+      "changed": true,
+      "source_status": "curated",
+      "candidate_review_status": "pending_review",
+      "independent_validation": "not_run",
+      "publishable": false,
+      "problem_type": "transpose_algebra",
+      "unit_id": "la_01_matrix_algebra",
+      "policy_version": "1.0.0",
+      "requested_mode": "extended",
+      "effective_mode": "extended",
+      "parameters": {
+        "A": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        },
+        "B": {
+          "element_type": "rational",
+          "element_rational_mode": "reduced_mixture",
+          "element_numerator_min": -3,
+          "element_numerator_max": 3,
+          "element_denominator_min": 2,
+          "element_denominator_max": 3,
+          "element_integer_weight": 3,
+          "element_fraction_weight": 1
+        }
+      },
+      "criteria": {
+        "min_rational_fraction": 0.01
+      }
+    }
+  },
+  "criteria": {
+    "review_status": "pending_part6_review",
+    "per_type": {
+      "algebraic_expansion_verification": {},
+      "basis_verification": {},
+      "block_matrix_determinant": {},
+      "change_of_basis_calculation": {},
+      "column_space_basis": {},
+      "compact_svd_approximation": {},
+      "complex_inner_product_calculation": {},
+      "consistency_check": {},
+      "cramer_rule_solution": {},
+      "determinant_by_ero": {},
+      "determinant_cofactor_expansion": {},
+      "eigenvalue_calculation": {},
+      "eigenvector_calculation": {
+        "min_nondiagonal_count": 1
+      },
+      "elementary_inverse_calculation": {},
+      "elementary_matrix_construction": {},
+      "equation_to_matrix": {},
+      "equivalence_theorem_check": {},
+      "ero_application": {},
+      "free_variable_identification": {},
+      "geometric_area_volume_calculation": {},
+      "gram_schmidt_orthogonalization": {
+        "min_nondiagonal_count": 1
+      },
+      "inverse_calculation": {},
+      "invertibility_determination": {},
+      "jordan_canonical_form_calculation": {},
+      "kernel_image_calculation": {},
+      "least_squares_calculation": {},
+      "left_null_space_basis": {},
+      "linear_independence_test": {},
+      "linear_regression_calculation": {},
+      "linear_transformation_verification": {},
+      "lu_factorization": {},
+      "matrix_diagonalization": {},
+      "matrix_multiplication": {
+        "min_rational_fraction": 0.01
+      },
+      "matrix_power_calculation": {},
+      "matrix_rank_property": {},
+      "matrix_to_vector_equation": {
+        "min_rational_fraction": 0.01
+      },
+      "norm_distance_calculation": {},
+      "null_space_basis": {},
+      "orthogonal_complement_calculation": {},
+      "orthogonal_diagonalization_calculation": {},
+      "orthogonal_projection_calculation": {},
+      "orthonormal_verification": {},
+      "parametric_solution_extraction": {},
+      "pca_calculation": {
+        "min_nondiagonal_count": 1
+      },
+      "positive_definite_test": {},
+      "pseudoinverse_calculation": {
+        "min_nondiagonal_count": 1
+      },
+      "qr_factorization_calculation": {
+        "min_nondiagonal_count": 1
+      },
+      "quadratic_form_transformation": {
+        "min_nondiagonal_count": 1
+      },
+      "rank_calculation": {},
+      "rank_nullity_calculation": {},
+      "ref_identification": {},
+      "row_space_basis": {},
+      "rref_calculation": {},
+      "singular_matrix_identification": {},
+      "solve_by_lu": {},
+      "span_membership_test": {},
+      "spectral_decomposition_calculation": {},
+      "standard_matrix_derivation": {
+        "min_rational_fraction": 0.01
+      },
+      "subspace_verification": {},
+      "svd_calculation": {},
+      "symmetry_classification": {},
+      "transpose_algebra": {
+        "min_rational_fraction": 0.01
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import os
 import sys
@@ -24,6 +25,11 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from app.schemas.concept import Concept, ConceptCatalog
 from app.schemas.generation_rule import GenerationRule, GenerationRuleCatalog
+
+
+from scripts.problems.linear_algebra.linear_algebra_diversity_profiles import (
+    POLICY_VERSION, apply_policy, get_policy, validate_candidate,
+)
 
 
 DEFAULT_CONCEPT_DIR = PROJECT_ROOT / "data" / "concepts"
@@ -429,10 +435,41 @@ def _fallback_parameter_names(subject_id: str, problem_type: str) -> list[str]:
 
 
 def _fallback_parameter_spec(subject_id: str, problem_type: str) -> dict[str, Any]:
-    # TODO[LA-D001] _fallback_parameter_spec 구현
-    # 1. 신규 초안의 기본값과 기존 curated/reviewed 규칙 갱신을 구분한다.
-    # 2. PARAMETER_LIBRARY 변경만으로 기존 규칙이 갱신된다고 처리하지 않는다.
-    raise NotImplementedError("TODO[LA-D001]: _fallback_parameter_spec")
+    specs = {
+        name: copy.deepcopy(PARAMETER_LIBRARY[name])
+        for name in _fallback_parameter_names(subject_id, problem_type)
+    }
+
+    text = problem_type.lower()
+    if "A" in specs and any(
+        keyword in text for keyword in SQUARE_MATRIX_KEYWORDS
+    ):
+        specs["A"]["shape"] = {
+            "rows": {"min": 2, "max": 4},
+            "cols": "A.rows",
+        }
+
+    if "A" in specs and "B" in specs and "matrix_multiplication" in text:
+        specs["B"]["shape"] = {
+            "rows": "A.cols",
+            "cols": {"min": 2, "max": 4},
+        }
+        specs["B"]["depends_on"] = ["A"]
+
+    if "A" in specs and problem_type == "eigenvector_calculation":
+        specs["lambda_val"] = {
+            "type": "derived",
+            "description": "A의 고윳값 중 하나",
+            "depends_on": ["A"],
+            "derived": {
+                "depends_on": ["A"],
+                "expression": "choose_eigenvalue(A)",
+                "engine": "registry",
+                "selection": "uniform",
+            },
+        }
+
+    return specs
 
 
 def _fallback_symbol_spec(subject_id: str, problem_type: str) -> dict[str, Any]:
@@ -609,23 +646,306 @@ def _ensure_linear_algebra_matrix_multiplication_shape(
         )
     left_shape.setdefault("rows", {"min": 2, "max": 3})
     left_shape.setdefault("cols", {"min": 2, "max": 3})
-    right_shape["rows"] = "A.cols"
+    if right_shape.setdefault("rows", "A.cols") != "A.cols":
+        raise GenerationRuleBuildError("B.rows conflicts with A.cols")
     right_shape.setdefault("cols", {"min": 2, "max": 3})
     right["depends_on"] = _unique([*right.get("depends_on", []), "A"])
 
 
 def _migrate_linear_algebra_runtime_requirements(data: dict[str, Any]) -> None:
-    # TODO[LA-D002] _migrate_linear_algebra_runtime_requirements 구현
-    # 1. 회귀·고유값 등의 generator/allowed_families 강제 대입이 다양성 정책을 되돌리는지 확인한다.
-    # 2. 정책 적용 순서를 명시하고 차원·종속성·기존 제약을 보존한다.
-    raise NotImplementedError("TODO[LA-D002]: _migrate_linear_algebra_runtime_requirements")
+    """열 가지 curated 선형대수 Rule의 실행 가능한 전제조건을 채운다.
+
+    같은 JSON에 여러 번 실행해도 항목을 중복 추가하지 않는다. 기존 정답식,
+    검증기 및 사용자가 작성한 Constraint는 보존한다.
+    """
+
+    if data.get("subject_id") != "linear_algebra":
+        return
+
+    problem_type = data.get("problem_type")
+    parameters = data.get("parameter_spec", {})
+    constraints = data.setdefault("constraints", [])
+
+    def spec(name: str, expected_type: str) -> dict[str, Any]:
+        value = parameters.get(name)
+        if not isinstance(value, dict) or value.get("type") != expected_type:
+            raise GenerationRuleBuildError(
+                f"linear_algebra/{problem_type}: {name}은 "
+                f"{expected_type} 파라미터여야 합니다."
+            )
+        return value
+
+    def shape(name: str, expected_type: str, **dimensions: Any) -> dict[str, Any]:
+        value = spec(name, expected_type)
+        current = value.setdefault("shape", {})
+        if not isinstance(current, dict):
+            raise GenerationRuleBuildError(
+                f"linear_algebra/{problem_type}: {name}.shape는 객체여야 합니다."
+            )
+        for field, dimension in dimensions.items():
+            current.setdefault(field, dimension)
+        return value
+
+    def dependent_shape(name: str, expected_type: str, dependency: str, **dimensions: Any) -> None:
+        value = shape(name, expected_type, **dimensions)
+        value["depends_on"] = _unique([*value.get("depends_on", []), dependency])
+
+    def require(expression: str | dict[str, Any], label: str) -> None:
+        if any(c.get("expression") == expression for c in constraints if isinstance(c, dict)):
+            return
+        constraints.append({
+            "type": "generation_precondition",
+            "expression": expression,
+            "required": True,
+            "description": label,
+        })
+
+    def property_constraint(name: str, operator: str, label: str) -> None:
+        require({
+            "constraint_id": f"migration.{problem_type}.{name}.{operator}",
+            "scope": "generation",
+            "description": label,
+            "rule": {"left": name, "operator": operator},
+            "on_failure": "resample",
+        }, label)
+
+    square = {"rows": {"min": 2, "max": 3}, "cols": "A.rows"}
+
+    if problem_type == "elementary_matrix_construction":
+        spec("n", "integer")
+        for name in ("source_row", "target_row"):
+            spec(name, "integer")
+            require(f"{name} < n", f"{name}은 n보다 작아야 한다.")
+        # 서로 다른 행이라는 기존 조건을 삭제하지 않는다.
+
+    elif problem_type == "lu_factorization":
+        shape("A", "matrix", **square)
+        property_constraint("A", "lu_without_pivoting", "A는 행 교환 없이 LU 분해 가능")
+
+    elif problem_type == "gram_schmidt_orthogonalization":
+        shape("V", "matrix", rows=3, cols=2)
+        require("rank(V) == V.cols", "V의 열벡터가 선형독립")
+
+    elif problem_type == "least_squares_calculation":
+        shape("A", "matrix", rows={"min": 3, "max": 4}, cols=2)
+        dependent_shape("b", "vector", "A", dimension="A.rows")
+        require("rank(A) == A.cols", "A는 full column rank")
+
+    elif problem_type == "linear_regression_calculation":
+        design = shape("X", "matrix", rows={"min": 3, "max": 4}, cols=2)
+        design.setdefault("generator", "regression_design_matrix")
+        dependent_shape("y", "vector", "X", dimension="X.rows")
+        require("rank(X) == X.cols", "X는 full column rank")
+        # 전용 샘플러가 첫 열을 1로 고정하고 나머지 열은 무작위로 채운다.
+
+    elif problem_type == "eigenvector_calculation":
+        matrix = shape("A", "matrix", **square)
+        matrix.setdefault("allowed_families", ["symmetric"])
+        value = spec("lambda_val", "integer") if parameters.get("lambda_val", {}).get("type") == "integer" else spec("lambda_val", "derived")
+        if value.get("derived"):
+            return
+        if any(value.get(field) for field in ("choices", "exclude", "step")):
+            raise GenerationRuleBuildError("Cannot migrate custom eigenvalue sampling constraints")
+        value["type"] = "derived"
+        for field in ("min", "max", "step", "choices", "exclude", "distribution"):
+            value.pop(field, None)
+        value["depends_on"] = _unique([*value.get("depends_on", []), "A"])
+        value["derived"] = {
+            "depends_on": ["A"],
+            "expression": "list(A.eigenvals().keys())",
+            "engine": "sympy",
+            "selection": "random",
+        }
+
+    elif problem_type == "matrix_diagonalization":
+        shape("A", "matrix", **square)
+        property_constraint("A", "diagonalizable", "A는 실수 범위에서 대각화 가능")
+
+    elif problem_type in {
+        "orthogonal_diagonalization_calculation",
+        "spectral_decomposition_calculation",
+        "positive_definite_test",
+    }:
+        matrix = shape("A", "matrix", **square)
+        matrix.setdefault("allowed_families", ["symmetric"])
+        property_constraint("A", "symmetric", "A는 실수 대칭행렬")
 
 
 def _migrate_linear_algebra_curated_shapes(data: dict[str, Any]) -> None:
-    # TODO[LA-D003] _migrate_linear_algebra_curated_shapes 구현
-    # 1. 유형별 차원 확장은 실제 정답 계산기·독립 검증기가 지원하는 범위만 허용한다.
-    # 2. 서로 독립적으로 rows/cols를 확대해 정사각형·곱셈 차원 계약을 깨지 않는다.
-    raise NotImplementedError("TODO[LA-D003]: _migrate_linear_algebra_curated_shapes")
+    """curated 선형대수 Rule의 행렬·벡터 크기 관계를 완성한다.
+
+    기존에 사람이 검수해 넣은 shape 필드는 보존하고 누락 필드만 채운다.
+    다른 파라미터를 참조하는 경우 depends_on도 함께 추가한다. 같은 입력에
+    여러 번 실행해도 결과가 바뀌지 않는 반복 가능한 마이그레이션이다.
+    """
+
+    if data.get("subject_id") != "linear_algebra" or data.get("status") != "curated":
+        return
+
+    problem_type = data.get("problem_type")
+    parameters = data.get("parameter_spec", {})
+    ranged = {"min": 2, "max": 3}
+
+    # (parameter name, shape, explicit dependencies)
+    mappings: dict[str, list[tuple[str, dict[str, Any], list[str]]]] = {
+        "algebraic_expansion_verification": [
+            ("A", {"rows": ranged, "cols": "A.rows"}, []),
+            ("B", {"rows": "A.rows", "cols": "A.cols"}, ["A"]),
+        ],
+        "basis_verification": [("V", {"rows": "n", "cols": "n"}, ["n"])],
+        "block_matrix_determinant": [
+            ("B", {"rows": ranged, "cols": "B.rows"}, []),
+            ("C", {"rows": ranged, "cols": "C.rows"}, []),
+        ],
+        "change_of_basis_calculation": [
+            ("B", {"rows": ranged, "cols": "B.rows"}, []),
+            ("C", {"rows": "B.rows", "cols": "B.cols"}, ["B"]),
+        ],
+        "column_space_basis": [("A", {"rows": 3, "cols": 3}, [])],
+        "consistency_check": [("Aug", {"rows": 2, "cols": 3}, [])],
+        "cramer_rule_solution": [
+            ("A", {"rows": ranged, "cols": "A.rows"}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "determinant_by_ero": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "determinant_cofactor_expansion": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "eigenvalue_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "eigenvector_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "elementary_inverse_calculation": [("E", {"rows": 3, "cols": 3}, [])],
+        "equation_to_matrix": [
+            ("A", {"rows": 2, "cols": 2}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "equivalence_theorem_check": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "ero_application": [("A", {"rows": 3, "cols": 3}, [])],
+        "free_variable_identification": [("A", {"rows": 2, "cols": 3}, [])],
+        "geometric_area_volume_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "gram_schmidt_orthogonalization": [("V", {"rows": 3, "cols": 2}, [])],
+        "inverse_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "invertibility_determination": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "kernel_image_calculation": [("A", {"rows": 3, "cols": 3}, [])],
+        "least_squares_calculation": [
+            ("A", {"rows": {"min": 3, "max": 4}, "cols": 2}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "left_null_space_basis": [("A", {"rows": 3, "cols": 2}, [])],
+        "linear_independence_test": [("V", {"rows": 3, "cols": 2}, [])],
+        "linear_regression_calculation": [
+            ("X", {"rows": {"min": 3, "max": 4}, "cols": 2}, []),
+            ("y", {"dimension": "X.rows"}, ["X"]),
+        ],
+        "linear_transformation_verification": [
+            ("A", {"rows": 2, "cols": 2}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "lu_factorization": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "matrix_diagonalization": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "matrix_multiplication": [
+            ("A", {"rows": ranged, "cols": ranged}, []),
+            ("B", {"rows": "A.cols", "cols": ranged}, ["A"]),
+        ],
+        "matrix_power_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "matrix_to_vector_equation": [
+            ("A", {"rows": 2, "cols": 2}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "norm_distance_calculation": [
+            ("u", {"dimension": ranged}, []),
+            ("v", {"dimension": "u.dimension"}, ["u"]),
+        ],
+        "null_space_basis": [("A", {"rows": 2, "cols": 3}, [])],
+        "orthogonal_complement_calculation": [("W", {"rows": 3, "cols": 2}, [])],
+        "orthogonal_diagonalization_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "orthogonal_projection_calculation": [
+            ("a", {"dimension": ranged}, []),
+            ("b", {"dimension": "a.dimension"}, ["a"]),
+        ],
+        "orthonormal_verification": [("Q", {"rows": 3, "cols": 2}, [])],
+        "parametric_solution_extraction": [
+            ("A", {"rows": 2, "cols": 3}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "positive_definite_test": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "qr_factorization_calculation": [("A", {"rows": 3, "cols": 2}, [])],
+        "quadratic_form_transformation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "rank_calculation": [("A", {"rows": ranged, "cols": ranged}, [])],
+        "rank_nullity_calculation": [("A", {"rows": 2, "cols": 3}, [])],
+        "ref_identification": [("A", {"rows": 3, "cols": 4}, [])],
+        "row_space_basis": [("A", {"rows": 2, "cols": 3}, [])],
+        "rref_calculation": [("A", {"rows": 3, "cols": 4}, [])],
+        "singular_matrix_identification": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "solve_by_lu": [
+            ("A", {"rows": ranged, "cols": "A.rows"}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "span_membership_test": [
+            ("V", {"rows": 3, "cols": 2}, []),
+            ("b", {"dimension": "V.rows"}, ["V"]),
+        ],
+        "spectral_decomposition_calculation": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "standard_matrix_derivation": [("images", {"rows": 3, "cols": 2}, [])],
+        "subspace_verification": [
+            ("A", {"rows": 2, "cols": 3}, []),
+            ("b", {"dimension": "A.rows"}, ["A"]),
+        ],
+        "symmetry_classification": [("A", {"rows": ranged, "cols": "A.rows"}, [])],
+        "transpose_algebra": [
+            ("A", {"rows": 2, "cols": 3}, []),
+            ("B", {"rows": "A.cols", "cols": 2}, ["A"]),
+        ],
+    }
+
+    # 스칼라 파라미터만 사용하는 두 유형은 shape 마이그레이션 대상이 아니다.
+    no_shape_required = {"elementary_matrix_construction", "matrix_rank_property"}
+    entries = mappings.get(problem_type)
+    if entries is None:
+        if problem_type in no_shape_required:
+            return
+        # 새로 완성된 유형의 기존 shape/generator를 레거시 기본값으로 덮지 않는다.
+        # 유형명이 목록에 없어도 모든 행렬·벡터의 크기가 명시되어 있으면 보존한다.
+        missing = [
+            name for name, spec in parameters.items()
+            if isinstance(spec, dict) and spec.get("type") in {"matrix", "vector"}
+            and (
+                not isinstance(spec.get("shape"), dict)
+                or any(spec["shape"].get(field) is None for field in (
+                    ("rows", "cols") if spec["type"] == "matrix" else ("dimension",)
+                ))
+            )
+        ]
+        if missing:
+            raise GenerationRuleBuildError(
+                f"linear_algebra/{problem_type}: 크기 규칙을 명시해야 합니다: {missing}"
+            )
+        return
+
+    for name, dimensions, dependencies in entries:
+        spec = parameters.get(name)
+        if not isinstance(spec, dict) or spec.get("type") not in {"matrix", "vector"}:
+            raise GenerationRuleBuildError(
+                f"linear_algebra/{problem_type}: {name}은 matrix/vector 파라미터여야 합니다."
+            )
+        current = spec.setdefault("shape", {})
+        if not isinstance(current, dict):
+            raise GenerationRuleBuildError(
+                f"linear_algebra/{problem_type}: {name}.shape는 객체여야 합니다."
+            )
+        for field, value in dimensions.items():
+            current.setdefault(field, copy.deepcopy(value))
+        if dependencies:
+            spec["depends_on"] = _unique([*spec.get("depends_on", []), *dependencies])
+
+    missing = [
+        name
+        for name, spec in parameters.items()
+        if isinstance(spec, dict)
+        and spec.get("type") in {"matrix", "vector"}
+        and not spec.get("shape")
+    ]
+    if missing:
+        raise GenerationRuleBuildError(
+            f"linear_algebra/{problem_type}: 크기 규칙 누락: {', '.join(missing)}"
+        )
 
 
 def _fallback_answer_engine(subject_id: str, answer_type: str) -> tuple[str, str | None]:
@@ -710,13 +1030,93 @@ def _new_draft_rule(
 def _refresh_existing_rule(
     existing: GenerationRule,
     metadata: dict[str, Any],
+    policy_mode: str | None = None,
 ) -> GenerationRule:
-    # TODO[LA-D004] _refresh_existing_rule 구현
-    # 1. 새 linear_algebra_diversity_profiles.apply_policy() 연결 지점.
-    # 2. 기존 보정 후 정책을 적용하되 기존 JSON을 참조하는 순환만 남기지 않는다.
-    # 3. 명시적 opt-in, 불변 입력, 멱등성을 보장한다.
-    # 4. 원본 검수 정보는 이력으로 보존하고 확장한 생성 범위의 검수 완료를 자동 주장하지 않는다.
-    raise NotImplementedError("TODO[LA-D004]: _refresh_existing_rule")
+    """
+    Concept에서 기계적으로 유도되는 필드만 최신화한다.
+
+    parameter_spec, executable expression, curated construction 등 사람이 검토하거나
+    실행 엔진과 연결한 정보는 보존한다.
+    """
+
+    if policy_mode is not None:
+        if existing.subject_id != "linear_algebra":
+            return existing.model_copy(deep=True)
+        candidate = apply_policy(existing, get_policy(existing.problem_type, policy_mode))
+        validate_candidate(existing, candidate)
+        return candidate
+
+    # curated/reviewed Rule의 수학 설계를 보존하면서, 선형대수 행렬 곱셈의
+    # 누락된 크기 관계만 채운다. Validator 매핑 등 다른 검수 정보는 유지한다.
+    if existing.status != "draft_auto":
+        data = _normalize_legacy_constraint_encoding(existing).model_dump(
+            mode="python", exclude_unset=True
+        )
+        _ensure_linear_algebra_matrix_multiplication_shape(data)
+        _migrate_linear_algebra_runtime_requirements(data)
+        _migrate_linear_algebra_curated_shapes(data)
+        return GenerationRule.model_validate(data)
+
+    data = _normalize_legacy_constraint_encoding(existing).model_dump(
+        mode="python", exclude_unset=True
+    )
+
+    # 기존 초안도 매번 동일한 상태로 정규화한다. 예전 executable=True 값이
+    # answer_type 변경 여부와 관계없이 다음 동기화 결과에 남지 않도록 한다.
+    # curated/reviewed는 위 분기에서 반환하므로 이 초기화 대상이 아니다.
+    data["executable"] = False
+    data["manual_review_required"] = True
+
+    data["source_concept_ids"] = metadata["source_concept_ids"]
+    data["source_formula_ids"] = metadata["source_formula_ids"]
+    data["supported_answer_types"] = metadata["supported_answer_types"]
+    # 난이도도 문제 설계의 일부이므로 기존 범위를 변경하지 않는다.
+
+    if existing.status == "draft_auto":
+        source_formula_ids = metadata["source_formula_ids"]
+        current_primary = data.get("primary_formula_id")
+        if current_primary is not None and current_primary not in source_formula_ids:
+            raise GenerationRuleBuildError(
+                f"{existing.rule_id}: primary_formula_id={current_primary!r}이 "
+                "현재 Concept에 없습니다. 공식의 대응 관계를 확인하세요."
+            )
+        if current_primary is None:
+            data["primary_formula_id"] = (
+                source_formula_ids[0] if len(source_formula_ids) == 1 else None
+            )
+
+        _migrate_draft_structure(
+            data,
+            subject_id=existing.subject_id,
+            problem_type=existing.problem_type,
+        )
+        _ensure_linear_algebra_matrix_multiplication_shape(data)
+        # 기존 조건·Validator·문제 문장의 의미를 보존하고 빈 항목만 보완한다.
+        if not data.get("constraints"):
+            data["constraints"] = metadata["constraints"]
+        _migrate_linear_algebra_runtime_requirements(data)
+        _migrate_linear_algebra_curated_shapes(data)
+        if not data["construction"].get("semantic_structure"):
+            data["construction"]["semantic_structure"] = metadata["semantic_structure"]
+        if not data["validation"].get("validators"):
+            data["validation"]["validators"] = metadata["validators"]
+
+        supported = metadata["supported_answer_types"]
+        current_answer_type = data["answer_spec"]["answer_type"]
+        if supported and current_answer_type not in supported:
+            if data["answer_spec"].get("expression") or data["answer_spec"].get("latex_expression"):
+                raise GenerationRuleBuildError(
+                    f"{existing.rule_id}: 기존 정답식의 answer_type="
+                    f"{current_answer_type!r}이 Concept의 허용 유형 {supported!r}과 맞지 않습니다. "
+                    "정답식을 삭제하지 않고 처리를 중단합니다."
+                )
+            data["answer_spec"]["answer_type"] = supported[0]
+            data["answer_spec"]["expression"] = None
+            data["answer_spec"]["latex_expression"] = None
+            data["executable"] = False
+            data["manual_review_required"] = True
+
+    return GenerationRule.model_validate(data)
 
 
 def build_rules(
@@ -724,12 +1124,32 @@ def build_rules(
     existing_rules: dict[tuple[str, str], GenerationRule],
     *,
     rule_overrides: dict[tuple[str, str], GenerationRule] | None = None,
+    policy_mode: str | None = None,
 ) -> dict[str, list[GenerationRule]]:
-    # TODO[LA-D005] build_rules 구현
-    # 1. 정책 적용은 subject_id=linear_algebra로 한정한다.
-    # 2. 기존 ID·공식·정답식·검증기·사용자 제약·검수 메모의 보존 여부를 비교 보고한다.
-    # 3. 다른 네 과목은 의미상 동일해야 한다.
-    raise NotImplementedError("TODO[LA-D005]: build_rules")
+    by_subject: dict[str, list[GenerationRule]] = defaultdict(list)
+
+    for (subject_id, problem_type), concepts in sorted(concept_groups.items()):
+        metadata = _aggregate_metadata(concepts)
+        key = (subject_id, problem_type)
+        existing = (rule_overrides or {}).get(key, existing_rules.get(key))
+
+        if existing is None:
+            rule = _new_draft_rule(subject_id, problem_type, metadata)
+        else:
+            rule = _refresh_existing_rule(existing, metadata, policy_mode)
+
+        by_subject[subject_id].append(rule)
+
+    # Concept에서 빠진 Rule과 --problem-type으로 선택하지 않은 Rule도 보존한다.
+    # 이 동기화 스크립트는 기존 Rule을 삭제하지 않는다.
+    for key, rule in existing_rules.items():
+        if key not in concept_groups:
+            by_subject[rule.subject_id].append(rule)
+
+    for rules in by_subject.values():
+        rules.sort(key=lambda rule: rule.problem_type)
+
+    return dict(by_subject)
 
 
 def _build_catalog(subject_id: str, rules: list[GenerationRule]) -> GenerationRuleCatalog:
@@ -910,15 +1330,143 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="파일을 쓰지 않고 현재 catalog와 동기화 결과 차이만 검사",
     )
+    parser.add_argument("--policy", choices=("legacy", "extended"),
+                        help="Generate review candidates from the source catalog")
+    parser.add_argument("--source-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--seed", type=int, default=0, help="Seed for downstream preview")
+    parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
 
 
+def _generate_candidates(args: argparse.Namespace, output_dir: Path) -> int:
+    source_dir = _resolve_path(args.source_dir).resolve()
+    if output_dir.resolve() in (source_dir, DEFAULT_OUTPUT_DIR.resolve()):
+        raise SystemExit("Candidate output must be separate from source catalogs")
+    source = (source_dir / "linear_algebra.json").read_bytes()
+    catalog = json.loads(source)
+    checked = GenerationRuleCatalog.model_validate(catalog)
+    if checked.subject_id != "linear_algebra":
+        raise ValueError("Expected a linear_algebra catalog")
+    selected = set(args.problem_type)
+    kinds = {rule["problem_type"] for rule in catalog["rules"]}
+    if selected - kinds:
+        raise ValueError(f"Unknown problem types: {sorted(selected - kinds)}")
+    reports = {}
+    for index, original in enumerate(catalog["rules"]):
+        kind = original["problem_type"]
+        mode = args.policy if not selected or kind in selected else "legacy"
+        policy = get_policy(kind, mode)
+        candidate = apply_policy(original, policy)
+        reports[kind] = {**validate_candidate(original, candidate), **policy}
+        catalog["rules"][index] = candidate
+
+    GenerationRuleCatalog.model_validate(catalog)
+    content = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+    manifest = {
+        "policy_version": POLICY_VERSION, "policy_mode": args.policy, "seed": args.seed,
+        "source_sha256": hashlib.sha256(source).hexdigest(),
+        "candidate_sha256": hashlib.sha256(content.encode()).hexdigest(),
+        "generated_files": ["linear_algebra.json"], "rules": reports,
+        "criteria": {"review_status": "pending_part6_review",
+                     "per_type": {k: v["criteria"] for k, v in reports.items()}},
+    }
+    changed = [kind for kind, report in reports.items() if report["changed"]]
+    print(f"{len(reports)} rules, {len(changed)} changed: {', '.join(changed)}")
+    if args.check or args.dry_run:
+        return int(args.check and bool(changed))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    _atomic_write_text(output_dir / "linear_algebra.json", content)
+    _atomic_write_text(output_dir / "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main() -> int:
-    # TODO[LA-D006] main 구현
-    # 1. 재생성 가능한 Python 정책을 명시적으로 선택하는 CLI와 dry-run 차이를 제공한다.
-    # 2. 후보는 별도 output-dir에 쓰며, 후보 카탈로그·manifest·정책 버전·seed·원본 hash를 기록한다.
-    # 3. JSON 수동 편집을 요구하지 않는다.
-    raise NotImplementedError("TODO[LA-D006]: main")
+    args = parse_args()
+
+    if args.problem_type and not args.subject:
+        raise SystemExit("--problem-type은 --subject와 함께 지정하세요.")
+
+    concept_dir = _resolve_path(args.concept_dir)
+    output_dir = _resolve_path(args.output_dir)
+
+    if args.policy is not None:
+        if args.subject != "linear_algebra" or args.rule_overrides:
+            raise SystemExit("--policy requires --subject linear_algebra and an unmodified source catalog")
+        return _generate_candidates(args, output_dir)
+
+    concept_groups = _load_concept_groups(
+        concept_dir,
+        subject_filter=args.subject,
+    )
+    if not concept_groups:
+        raise SystemExit("생성 대상 Generation Rule이 없습니다.")
+
+    if args.problem_type:
+        unknown = set(args.problem_type) - {key[1] for key in concept_groups}
+        if unknown:
+            raise SystemExit(f"해당 과목의 Concept에 없는 문제 유형: {sorted(unknown)}")
+        concept_groups = {
+            key: concepts for key, concepts in concept_groups.items()
+            if key[1] in args.problem_type
+        }
+
+    overrides = _load_rule_overrides(args.rule_overrides)
+    unknown_overrides = set(overrides) - set(concept_groups)
+    if unknown_overrides:
+        raise GenerationRuleBuildError(
+            f"보완 Rule이 선택한 Concept/과목/유형에 없습니다: {sorted(unknown_overrides)}"
+        )
+
+    existing_rules = _load_existing_rules(output_dir)
+    if args.subject:
+        existing_rules = {
+            key: rule
+            for key, rule in existing_rules.items()
+            if key[0] == args.subject
+        }
+
+    by_subject = build_rules(concept_groups, existing_rules, rule_overrides=overrides)
+
+    new_count = sum(
+        1
+        for rules in by_subject.values()
+        for rule in rules
+        if (rule.subject_id, rule.problem_type) not in existing_rules
+    )
+
+    print("=== GenerationRule 생성/동기화 ===")
+    print(f"동기화 대상 subject/problem_type: {len(concept_groups)}")
+    print(f"보완 파일에서 반영: {len(overrides)}")
+    print(f"기존 Rule 동기화: {len(concept_groups) - new_count}")
+    print(f"신규 Rule 생성: {new_count}")
+    stale = sorted(f"{s}/{p}" for s, p in set(existing_rules) - set(concept_groups))
+    print(f"선택 범위 밖의 기존 Rule 보존: {len(stale)}")
+
+    if args.check or args.dry_run:
+        missing, stale, changed = _compare_with_existing(
+            by_subject,
+            existing_rules,
+        )
+        print(f"현재 catalog에 없는 Rule: {len(missing)}")
+        print(f"보존되지 않은 기존 Rule: {len(stale)}")
+        print(f"동기화 시 변경될 Rule: {len(changed)}")
+
+        for label, values in (
+            ("NEW", missing),
+            ("STALE", stale),
+            ("CHANGED", changed),
+        ):
+            for value in values[:20]:
+                print(f"[{label}] {value}")
+            if len(values) > 20:
+                print(f"[{label}] ... 외 {len(values) - 20}개")
+
+        return int(args.check and bool(missing or stale or changed))
+
+    _write_outputs(output_dir, by_subject)
+    print(f"출력 디렉터리: {output_dir}")
+    print("GenerationRule catalog 생성/동기화 완료")
+    return 0
 
 
 if __name__ == "__main__":

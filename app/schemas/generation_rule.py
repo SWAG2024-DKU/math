@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Literal
 
@@ -72,6 +73,13 @@ class DerivedParameterSpec(BaseModel):
     selection: str | None = None
 
 
+def validate_weights(values) -> None:
+    values = list(values)
+    if not values or any(type(w) not in (float, int) or not math.isfinite(w) or w < 0
+                         for w in values) or not any(values):
+        raise ValueError("Weights must be finite and nonnegative with a positive total")
+
+
 class ParameterSpec(BaseModel):
     """GenerationRule 파라미터 정의.
 
@@ -113,12 +121,67 @@ class ParameterSpec(BaseModel):
     derived: DerivedParameterSpec | None = None
     generator: str | None = None
 
+    @model_validator(mode="before")
+    @classmethod
+    def omit_null_sampling_options(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        optional = {"rational_mode", "numerator_min", "numerator_max", "denominator_min",
+                    "denominator_max", "integer_weight", "fraction_weight"}
+        keys = {prefix + key for prefix in ("", "element_", "coefficient_") for key in optional}
+        keys.update(("matrix_structure_mode", "structure_weights"))
+        return {key: value for key, value in data.items() if value is not None or key not in keys}
+
     @model_validator(mode="after")
     def validate_ranges_and_derivation(self) -> "ParameterSpec":
-        # TODO[LA-D024] validate_ranges_and_derivation 구현
-        # 1. 유리수 분자·분모 범위, 혼합 비율, 구조별 가중치를 ParameterSpec의 선택적 필드로 명시할지 결정한다.
-        # 2. 현재 extra=allow만으로 잘못된 설정이 통과하지 않게 검증하고 기존 카탈로그와 하위 호환한다.
-        raise NotImplementedError("TODO[LA-D024]: validate_ranges_and_derivation")
+        range_pairs = (
+            ("min", self.min, "max", self.max),
+            ("element_min", self.element_min, "element_max", self.element_max),
+            ("rows_min", self.rows_min, "rows_max", self.rows_max),
+            ("cols_min", self.cols_min, "cols_max", self.cols_max),
+            (
+                "dimension_min",
+                self.dimension_min,
+                "dimension_max",
+                self.dimension_max,
+            ),
+            ("size_min", self.size_min, "size_max", self.size_max),
+        )
+        for min_name, minimum, max_name, maximum in range_pairs:
+            if minimum is not None and maximum is not None and minimum > maximum:
+                raise ValueError(f"{min_name}은 {max_name}보다 클 수 없습니다.")
+
+        # Optional sampler keys stay absent on legacy models (some callers use hasattr).
+        options = self.model_extra or {}
+        for prefix in ("", "element_", "coefficient_"):
+            def option(key):
+                return options.get(prefix + key)
+
+            for stem in ("numerator", "denominator"):
+                low, high = option(stem + "_min"), option(stem + "_max")
+                for bound in (low, high):
+                    if bound is not None and (type(bound) is not int or
+                            (stem == "denominator" and bound < 1)):
+                        raise ValueError(f"Invalid {prefix}{stem} bound: {bound!r}")
+                if low is not None and high is not None and low > high:
+                    raise ValueError(f"Inverted {prefix}{stem} range")
+            weights = [option("integer_weight"), option("fraction_weight")]
+            if any(w is not None for w in weights):
+                validate_weights([1 if w is None else w for w in weights])
+            mode = option("rational_mode")
+            if mode not in (None, "legacy", "reduced_mixture"):
+                raise ValueError(f"Unknown rational mode: {mode}")
+        if options.get("matrix_structure_mode") not in (None, "legacy", "extended"):
+            raise ValueError("Unknown matrix_structure_mode")
+        weights = options.get("structure_weights")
+        if weights is not None:
+            if not isinstance(weights, dict):
+                raise ValueError("structure_weights must be a mapping")
+            validate_weights(weights.values())
+
+        if self.type == "derived" and self.derived is None:
+            raise ValueError("type='derived' 파라미터에는 derived 설정이 필요합니다.")
+        return self
 
 
 class SymbolSpec(BaseModel):

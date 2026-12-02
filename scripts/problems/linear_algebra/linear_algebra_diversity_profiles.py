@@ -1,42 +1,173 @@
-"""선형대수 다양성 정책의 Python 원본 — 함수별 구현 TODO.
-
-아직 구현되지 않은 설계 뼈대입니다. 기존 생성기에는 연결하지 않았습니다.
-정책의 숫자 값/가중치는 명시적으로 검토한 후 결정하세요.
-"""
+"""Versioned generation settings for candidate review."""
 from __future__ import annotations
+
+from copy import deepcopy
 from typing import Any
 
+from app.schemas.generation_rule import GenerationRule
+
+POLICY_VERSION = "1.0.0"
+UNIT_TYPES = {
+    "la_01_matrix_algebra": (
+        "algebraic_expansion_verification",
+        "consistency_check",
+        "elementary_inverse_calculation",
+        "elementary_matrix_construction",
+        "equation_to_matrix",
+        "equivalence_theorem_check",
+        "ero_application",
+        "free_variable_identification",
+        "inverse_calculation",
+        "invertibility_determination",
+        "lu_factorization",
+        "matrix_multiplication",
+        "matrix_rank_property",
+        "matrix_to_vector_equation",
+        "parametric_solution_extraction",
+        "rank_calculation",
+        "ref_identification",
+        "rref_calculation",
+        "singular_matrix_identification",
+        "solve_by_lu",
+        "symmetry_classification",
+        "transpose_algebra",
+    ),
+    "la_02_vector_spaces": (
+        "basis_verification",
+        "change_of_basis_calculation",
+        "column_space_basis",
+        "left_null_space_basis",
+        "linear_independence_test",
+        "null_space_basis",
+        "rank_nullity_calculation",
+        "row_space_basis",
+        "span_membership_test",
+        "subspace_verification",
+    ),
+    "la_03_linear_transformations_determinants": (
+        "block_matrix_determinant",
+        "cramer_rule_solution",
+        "determinant_by_ero",
+        "determinant_cofactor_expansion",
+        "geometric_area_volume_calculation",
+        "kernel_image_calculation",
+        "linear_transformation_verification",
+        "standard_matrix_derivation",
+    ),
+    "la_04_orthogonality_optimization": (
+        "gram_schmidt_orthogonalization",
+        "least_squares_calculation",
+        "linear_regression_calculation",
+        "norm_distance_calculation",
+        "orthogonal_complement_calculation",
+        "orthogonal_projection_calculation",
+        "orthonormal_verification",
+        "qr_factorization_calculation",
+    ),
+    "la_05_eigenvalues_diagonalization": (
+        "eigenvalue_calculation",
+        "eigenvector_calculation",
+        "matrix_diagonalization",
+        "matrix_power_calculation",
+        "orthogonal_diagonalization_calculation",
+        "positive_definite_test",
+        "quadratic_form_transformation",
+        "spectral_decomposition_calculation",
+    ),
+    "la_06_advanced_applications": (
+        "compact_svd_approximation",
+        "complex_inner_product_calculation",
+        "jordan_canonical_form_calculation",
+        "pca_calculation",
+        "pseudoinverse_calculation",
+        "svd_calculation",
+    ),
+}
+UNITS = {kind: unit for unit, kinds in UNIT_TYPES.items() for kind in kinds}
+# Only these dedicated matrix generators consume Part 5's extended mode.
+STRUCTURES = {
+    "eigenvector_calculation": ("A", "small_integer_spectrum_symmetric"),
+    "gram_schmidt_orthogonalization": ("V", "orthogonal_integer_norm_columns"),
+    "qr_factorization_calculation": ("A", "orthogonal_integer_norm_columns"),
+    "quadratic_form_transformation": ("A", "small_integer_spectrum_symmetric"),
+    "pca_calculation": ("A", "centered_pca_matrix"),
+    "pseudoinverse_calculation": ("A", "rank_one_pseudoinverse_matrix"),
+}
+# Opt-in only for arithmetic on unrestricted real matrix/vector entries.
+FRACTIONS = {
+    "matrix_multiplication": ("A", "B"),
+    "transpose_algebra": ("A", "B"),
+    "standard_matrix_derivation": ("images",),
+    "matrix_to_vector_equation": ("A", "b"),
+}
+ELEMENT_OPTIONS = {
+    "element_type": "rational", "element_rational_mode": "reduced_mixture",
+    "element_numerator_min": -3, "element_numerator_max": 3,
+    "element_denominator_min": 2, "element_denominator_max": 3,
+    "element_integer_weight": 3, "element_fraction_weight": 1,
+}
+
+
 def get_policy(problem_type: str, mode: str = "legacy") -> dict[str, Any]:
-    # TODO[LA-N01] get_policy 구현
-    # 1. 62개 실행 유형과 6단원을 매핑한다.
-    # 2. legacy 기본값과 opt-in extended 모드를 분리한다.
-    # 3. 정수/기약분수 혼합,.
-    # 4. 분자·분모 범위, 구조 family와 가중치, 차원 및 난도 예산을 정의한다.
-    # 5. 지정 범위를 실제 생성기가 사용하는지 검증한다.
-    # 6. 미지원 유형은 명시적 오류.
-    raise NotImplementedError("TODO[LA-N01]: get_policy")
+    if mode not in ("legacy", "extended") or problem_type not in UNITS:
+        raise ValueError(f"Unsupported policy: {problem_type}/{mode}")
+    updates = {}
+    criteria = {}
+    if mode == "extended" and problem_type in STRUCTURES:
+        name, _ = STRUCTURES[problem_type]
+        updates[name] = {"matrix_structure_mode": "extended"}
+        criteria["min_nondiagonal_count"] = 1
+    if mode == "extended" and problem_type in FRACTIONS:
+        updates = {name: dict(ELEMENT_OPTIONS) for name in FRACTIONS[problem_type]}
+        criteria["min_rational_fraction"] = 0.01
+    return {"problem_type": problem_type, "unit_id": UNITS[problem_type],
+            "policy_version": POLICY_VERSION, "requested_mode": mode,
+            "effective_mode": "extended" if updates else "legacy",
+            "parameters": updates, "criteria": criteria}
+
+
+def _data(rule):
+    if isinstance(rule, GenerationRule):
+        return rule.model_dump(exclude_unset=True)
+    return deepcopy(rule)
+
 
 def snapshot_reviewed_contract(rule: Any) -> dict[str, Any]:
-    # TODO[LA-N02] snapshot_reviewed_contract 구현
-    # 1. 기존 ID/version/status/executable/manual_review_required,.
-    # 2. source_* IDs, 공식, symbol_spec, constraints, construction, answer_spec,.
-    # 3. validation, difficulty, notes를 정확히 보존할 비교 스냅샷을 반환한다.
-    # 4. 원본 hash 및 승인된 생성 범위와 확장 후보의 차이를 보고서에서 추적한다.
-    raise NotImplementedError("TODO[LA-N02]: snapshot_reviewed_contract")
+    data = _data(rule)
+    del data["parameter_spec"]
+    return data
+
 
 def apply_policy(rule: Any, policy: dict[str, Any]) -> Any:
-    # TODO[LA-N03] apply_policy 구현
-    # 1. 입력을 변경하지 않고 허용된 생성 설정만 병합한다.
-    # 2. 기존 reviewed 규칙을 fallback 기본값으로 초기화하지 않는다.
-    # 3. 사용자 설정과.
-    # 4. 정책이 충돌하면 조용히 덮지 않고 보고한다.
-    # 5. 멱등성 및 다른 과목 무변경 보장.
-    # 6. 원본 승인 이력은 보존하고 확장 후보의 검수 상태는 별도로 관리한다.
-    raise NotImplementedError("TODO[LA-N03]: apply_policy")
+    data = _data(rule)
+    if data["subject_id"] == "linear_algebra":
+        kind = data["problem_type"]
+        if policy != get_policy(kind, policy["requested_mode"]):
+            raise ValueError(f"{kind}: incompatible policy")
+        for name, updates in policy["parameters"].items():
+            spec = data["parameter_spec"][name]
+            if kind in STRUCTURES and spec.get("generator") != STRUCTURES[kind][1]:
+                raise ValueError(f"{kind}.{name}: generator conflicts with policy")
+            if kind in FRACTIONS and (spec.get("type") not in ("matrix", "vector") or spec.get("generator")):
+                raise ValueError(f"{kind}.{name}: incompatible element sampler")
+            for key, value in updates.items():
+                if spec.get(key) is not None and spec[key] != value:
+                    raise ValueError(f"{kind}.{name}.{key}: existing setting conflicts with policy")
+                spec[key] = value
+    checked = GenerationRule.model_validate(data)
+    return checked if isinstance(rule, GenerationRule) else data
+
 
 def validate_candidate(before: Any, after: Any) -> dict[str, Any]:
-    # TODO[LA-N04] validate_candidate 구현
-    # 1. 허용된 변경만 발생했는지, 참조/차원/제약/정답/검증기.
-    # 2. 계약을 만족하는지 검사한다.
-    # 3. 형식 검사만으로 수학 검증 완료 처리하지 않는다.
-    raise NotImplementedError("TODO[LA-N04]: validate_candidate")
+    original, candidate = _data(before), _data(after)
+    GenerationRule.model_validate(candidate)
+    if snapshot_reviewed_contract(original) != snapshot_reviewed_contract(candidate):
+        raise ValueError("Reviewed contract changed")
+    kind = original["problem_type"]
+    changed = original != candidate
+    if changed and (original["subject_id"] != "linear_algebra" or
+                    candidate != apply_policy(original, get_policy(kind, "extended"))):
+        raise ValueError(f"{kind}: changes outside the generation policy")
+    return {"changed": changed, "source_status": original["status"],
+            "candidate_review_status": "pending_review" if changed else "source_scope",
+            "independent_validation": "not_run", "publishable": False}

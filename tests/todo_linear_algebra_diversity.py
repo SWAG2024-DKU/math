@@ -6,10 +6,57 @@
 """
 
 def test_review_metadata_preserved_and_policy_idempotent():
-    # TODO[LA-T01] test_review_metadata_preserved_and_policy_idempotent 구현
-    # 1. 기존 curated/reviewed/사용자 메모/제약 fixture를 이용해.
-    # 2. 보호 필드 보존, 원본 무변경, 반복 적용 멱등성, 정책 충돌 명시적 실패를 확인한다.
-    raise NotImplementedError("TODO[LA-T01]: test_review_metadata_preserved_and_policy_idempotent")
+    import json
+    from copy import deepcopy
+    from pathlib import Path
+
+    from unittest import TestCase
+
+    check = TestCase()
+    from app.schemas.generation_rule import GenerationRule, ParameterSpec
+    from scripts.problems.linear_algebra.linear_algebra_diversity_profiles import (
+        UNITS, apply_policy, get_policy, snapshot_reviewed_contract, validate_candidate,
+    )
+
+    source = Path(__file__).resolve().parents[1] / "data/generation_rules/linear_algebra.json"
+    catalog = json.loads(source.read_bytes())
+    assert len(set(UNITS.values())) == 6
+    assert len(UNITS) == 62 and set(UNITS) == {r["problem_type"] for r in catalog["rules"]}
+    for rule in catalog["rules"]:
+        before = deepcopy(rule)
+        kind = rule["problem_type"]
+        assert apply_policy(rule, get_policy(kind)) == rule
+        policy = get_policy(kind, "extended")
+        after = apply_policy(rule, policy)
+        assert rule == before and apply_policy(after, policy) == after
+        assert snapshot_reviewed_contract(rule) == snapshot_reviewed_contract(after)
+        assert validate_candidate(rule, after)["publishable"] is False
+        if kind in ("svd_calculation", "compact_svd_approximation", "jordan_canonical_form_calculation"):
+            assert after == before and policy["effective_mode"] == "legacy"
+
+    reviewed = next(r for r in catalog["rules"] if r["problem_type"] == "matrix_multiplication")
+    reviewed["status"] = "reviewed"
+    reviewed["notes"] = "Reviewer-supplied note"
+    reviewed["constraints"].append({"type": "custom", "expression": "A.rows >= 2", "required": True})
+    policy = get_policy(reviewed["problem_type"], "extended")
+    after = apply_policy(GenerationRule.model_validate(reviewed), policy)
+    assert after.status == "reviewed" and after.notes == reviewed["notes"]
+    assert validate_candidate(reviewed, after)["candidate_review_status"] == "pending_review"
+    tampered = after.model_dump(exclude_unset=True)
+    tampered["parameter_spec"]["A"]["shape"]["rows"] = 5
+    with check.assertRaises(ValueError):
+        validate_candidate(reviewed, tampered)
+    reviewed["parameter_spec"]["A"]["element_integer_weight"] = 0
+    with check.assertRaisesRegex(ValueError, "conflicts"):
+        apply_policy(reviewed, policy)
+    for options in ({"denominator_min": 0}, {"numerator_min": 2, "numerator_max": 1},
+                    {"element_integer_weight": 0, "element_fraction_weight": 0},
+                    {"structure_weights": {"dense": -1}}, {"matrix_structure_mode": "typo"}):
+        with check.assertRaises(ValueError):
+            ParameterSpec(type="matrix", **options)
+    spec = ParameterSpec(type="rational", numerator_min=None, integer_weight=0, fraction_weight=1)
+    assert not hasattr(spec, "numerator_min") and spec.integer_weight == 0
+
 
 def test_exact_rational_sampling_and_serialization():
     # TODO[LA-T02] test_exact_rational_sampling_and_serialization 구현
