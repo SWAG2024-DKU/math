@@ -5,6 +5,7 @@ may be exercised for review; callers must only publish eligible results.
 """
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass, field
 from fractions import Fraction
@@ -24,6 +25,11 @@ from scripts.problems.common import constraint_evaluator, math_validators, param
 class ProblemGenerationError(RuntimeError):
     """A template cannot produce a verified instance."""
 
+    def __init__(self, message: str, attempts=()):
+        super().__init__(message)
+        self.attempts = list(attempts)
+        self.stage_counts = dict(Counter(item.stage for item in attempts))
+
 
 @dataclass(frozen=True, slots=True)
 class GenerationAttempt:
@@ -32,6 +38,9 @@ class GenerationAttempt:
     passed: bool
     stage: str
     message: str | None = None
+    parameters: dict[str, Any] | None = None
+    expected_answer: Any = None
+    policy: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,10 +76,38 @@ def validate_template_preconditions(template: ProblemTemplate) -> None:
 
 
 def prepare_linear_algebra_context(template: ProblemTemplate) -> dict[str, Any]:
-    # TODO[LA-D027] prepare_linear_algebra_context 구현
-    # 1. 확장 입력의 symbol/derived 파라미터를 정확한 SymPy 수로 유지한다.
-    # 2. 고유값·차원 등 의존 파라미터를 이전 고정 범위와 불일치하게 만들지 않는다.
-    raise NotImplementedError("TODO[LA-D027]: prepare_linear_algebra_context")
+    """Bind the existing sampler, constraint engine, and math validator APIs."""
+    sample = parameter_sampler.sample_parameters
+    if template.classification.problem_type == "eigenvector_calculation":
+        # A general 3x3 symmetric integer matrix can have algebraic eigenvalues
+        # whose exact eigenvectors are extremely expensive to simplify. Apply
+        # the already-supported integer-spectrum generator to this type alone.
+        # Keep the Template and Rule objects immutable; other types still use
+        # the original sampler without any parameter changes.
+        def sample_eigenvector_parameters(parameter_specs: Mapping[str, Any], *, seed: int) -> dict[str, Any]:
+            A = parameter_specs.get("A")
+            lam = parameter_specs.get("lambda_val")
+            if A is None or lam is None or A.type != "matrix" or (
+                lam.derived is None or "A" not in lam.derived.depends_on
+            ):
+                raise parameter_sampler.ParameterSamplingError(
+                    "eigenvector_calculation에는 A 및 A에서 파생되는 lambda_val이 필요합니다."
+                )
+            if A.generator not in (None, "small_integer_spectrum_symmetric"):
+                raise parameter_sampler.ParameterSamplingError(
+                    f"고유벡터 A의 기존 generator를 덮어쓸 수 없습니다: {A.generator}"
+                )
+            specs = dict(parameter_specs)
+            specs["A"] = A.model_copy(update={"generator": "small_integer_spectrum_symmetric"})
+            return parameter_sampler.sample_parameters(specs, seed=seed)
+
+        sample = sample_eigenvector_parameters
+    return {
+        "sample": sample,
+        "constraints": constraint_evaluator.evaluate_constraints,
+        "answer": math_validators.compute_expected_answer,
+        "validate": math_validators.run_math_validators,
+    }
 
 
 def prepare_common_subject_context(template: ProblemTemplate) -> dict[str, Any]:
@@ -158,19 +195,117 @@ def render_problem_latex(template: ProblemTemplate, values: Mapping[str, Any]) -
 
 
 def _json_value(value: Any) -> Any:
-    # TODO[LA-D028] _json_value 구현
-    # 1. 유리수 입력/정답의 분자·분모가 float로 손실되지 않고 저장 후 독립 parse로 동일하게 복원되는지 왕복 테스트한다.
-    raise NotImplementedError("TODO[LA-D028]: _json_value")
+    """Preserve exact rational values as strings in JSON payloads."""
+    if isinstance(value, sp.MatrixBase):
+        return [[_json_value(value[row, col]) for col in range(value.cols)] for row in range(value.rows)]
+    if isinstance(value, np.ndarray):
+        return _json_value(value.tolist())
+    if isinstance(value, Mapping):
+        return {str(key): _json_value(item) for key, item in value.items()}
+    if isinstance(value, (set, frozenset)):
+        return [_json_value(item) for item in sorted(value, key=sp.default_sort_key)]
+    if isinstance(value, (list, tuple)):
+        return [_json_value(item) for item in value]
+    if value is sp.true or value is sp.false or isinstance(value, np.bool_):
+        return bool(value)
+    if isinstance(value, sp.Rational):
+        return int(value) if value.q == 1 else str(value)
+    if isinstance(value, Fraction):
+        return int(value) if value.denominator == 1 else str(value)
+    if isinstance(value, np.generic):
+        return _json_value(value.item())
+    if isinstance(value, (str, bool, int, float)) or value is None:
+        return value
+    if isinstance(value, sp.Basic):
+        return str(value)
+    raise TypeError(f"Unsupported JSON value: {type(value).__name__}")
 
 
 def _answer_fraction_grade(
     value: Any, path: str = "answer", *, max_fraction_part: int = 99,
 ) -> tuple[str | None, int]:
-    # TODO[LA-D029] _answer_fraction_grade 구현
-    # 1. 현재 최대 분수 부분 99 및 무리수/복소수 제한 때문에 생성 후 탈락하는 비율을 측정한다.
-    # 2. 수학적 정당성 실패와 표시/난도 제한을 구분하며, 제한을 무작정 제거하지 않는다.
-    # 3. 복소/근호 정답은 유형별 명시적 지원이 있는 경우에만 확장한다.
-    raise NotImplementedError("TODO[LA-D029]: _answer_fraction_grade")
+    """정확한 유리수 답만 허용하고 난이도를 매긴다.
+
+    0: 정수/분류, 1: 한 자리/한 자리, 2: 한 자리/두 자리,
+    3: 두 자리/두 자리. 무리수·소수 및 상한 초과 시 위치를 반환한다.
+    """
+    def rational_grade(numerator: int, denominator: int) -> tuple[str | None, int]:
+        if denominator == 1:
+            return None, 0
+        if abs(numerator) > max_fraction_part or denominator > max_fraction_part:
+            return path, 0
+        if abs(numerator) <= 9 and denominator <= 9:
+            return None, 1
+        if abs(numerator) <= 9:
+            return None, 2
+        return None, 3
+
+    def children(items: Any) -> tuple[str | None, int]:
+        worst = 0
+        for child_path, item in items:
+            bad, grade = _answer_fraction_grade(
+                item, child_path, max_fraction_part=max_fraction_part
+            )
+            if bad is not None:
+                return bad, 0
+            worst = max(worst, grade)
+        return None, worst
+
+    if value is sp.true or value is sp.false or isinstance(value, (bool, np.bool_)):
+        return None, 0
+    if isinstance(value, sp.MatrixBase):
+        return children(
+            (f"{path}[{row},{col}]", value[row, col])
+            for row in range(value.rows) for col in range(value.cols)
+        )
+    if isinstance(value, np.ndarray):
+        return _answer_fraction_grade(value.tolist(), path, max_fraction_part=max_fraction_part)
+    if isinstance(value, np.generic):
+        return _answer_fraction_grade(value.item(), path, max_fraction_part=max_fraction_part)
+    if isinstance(value, Mapping):
+        def mapping_entries() -> Any:
+            for key, item in value.items():
+                if not isinstance(key, str):
+                    yield f"{path}.key", key
+                yield f"{path}[{key!s}]", item
+        return children(mapping_entries())
+    if isinstance(value, (list, tuple, set, frozenset, sp.Tuple, sp.FiniteSet)):
+        return children((f"{path}[{index}]", item) for index, item in enumerate(value))
+    if isinstance(value, Fraction):
+        return rational_grade(value.numerator, value.denominator)
+    if isinstance(value, sp.Rational):
+        return rational_grade(int(value.p), int(value.q))
+    if isinstance(value, sp.Float):
+        numeric = float(value)
+        return (None, 0) if math.isfinite(numeric) and numeric.is_integer() else (path, 0)
+    if isinstance(value, sp.Expr):
+        if value.is_number:
+            return path, 0  # 무리수·복소수 등은 작은 기약분수로 표시할 수 없다.
+        # 1/x처럼 문자식이 분모에 있으면 분자·분모 자릿수를 평가할 수 없다.
+        _, denominator = sp.fraction(value)
+        if denominator != 1 and not denominator.is_Integer:
+            return path, 0
+        return children((f"{path}.arg{index}", part) for index, part in enumerate(value.args))
+    if isinstance(value, sp.Basic):
+        return children((f"{path}.arg{index}", part) for index, part in enumerate(value.args))
+    if isinstance(value, Integral):
+        return None, 0
+    if isinstance(value, Real):
+        numeric = float(value)
+        return (None, 0) if math.isfinite(numeric) and numeric.is_integer() else (path, 0)
+    if isinstance(value, str):
+        if "/" not in value:
+            return None, 0
+        if not re.fullmatch(r"[+-]?\d+\s*/\s*[+-]?\d+", value.strip()):
+            return path, 0
+        try:
+            fraction = Fraction(value.replace(" ", ""))
+        except (ValueError, ZeroDivisionError):
+            return path, 0
+        return rational_grade(fraction.numerator, fraction.denominator)
+    if value is None:
+        return None, 0
+    return path, 0
 
 
 def _bind_subject_symbols(values: Mapping[str, Any], symbols: Mapping[str, Any]) -> dict[str, Any]:
@@ -264,15 +399,138 @@ def _failed_constraints(template: ProblemTemplate, report: Any) -> list[Any]:
     return [result for constraint, result in zip(selected, report.results) if constraint.required and not result.passed]
 
 
+def _sampling_policy_snapshot(template: ProblemTemplate) -> dict[str, Any]:
+    """Keep the exact parameter settings used by every attempt."""
+    return _json_value({
+        name: spec.model_dump(mode="python")
+        for name, spec in template.parameters.items()
+    })
+
+
 def generate_problem_instance(
     template: ProblemTemplate, *, seed: int, max_attempts: int | None = None,
     integer_answers_only: bool = False, max_fraction_part: int = 99,
 ) -> GenerationResult:
-    # TODO[LA-D030] generate_problem_instance 구현
-    # 1. 후보 정책별 재시도/제약 실패/정답 난도 탈락/시간 초과를 집계한다.
-    # 2. 정책 혼합 후 최종 통과 표본의 분포가 한 구조로 수렴하는 편향을 측정한다.
-    # 3. 검수 전 결과는 publishable=False로 유지한다.
-    raise NotImplementedError("TODO[LA-D030]: generate_problem_instance")
+    validate_template_preconditions(template)
+    context = prepare_subject_context(template)
+    limit = max_attempts if max_attempts is not None else template.validation.generation_max_attempts
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("max_attempts must be a positive integer")
+    if isinstance(max_fraction_part, bool) or not isinstance(max_fraction_part, int) or max_fraction_part < 1:
+        raise ValueError("max_fraction_part must be a positive integer")
+    policy = _sampling_policy_snapshot(template)
+    attempts: list[GenerationAttempt] = []
+    fallback: GenerationResult | None = None
+    fallback_deadline = limit
+
+    def record(stage, message=None, *, passed=False):
+        attempts.append(GenerationAttempt(
+            index + 1, current_seed, passed, stage, message,
+            _json_value(values), _json_value(answer), policy,
+        ))
+
+    def finish(candidate):
+        if "validation_trace" in candidate.instance:
+            trace = candidate.instance["validation_trace"]
+            trace.update({
+                "attempts": [asdict(item) for item in attempts],
+                "stage_counts": dict(Counter(item.stage for item in attempts)),
+                "start_seed": seed,
+                "selected_seed": candidate.seed,
+                "selected_parameters": candidate.instance["parameters"],
+                "selected_answer": candidate.instance["expected_answer"],
+                "answer_policy": {
+                    "integer_answers_only": integer_answers_only,
+                    "max_fraction_part": max_fraction_part,
+                },
+            })
+        return GenerationResult(candidate.instance, candidate.seed, attempts.copy())
+
+    for index in range(limit):
+        if fallback is not None and index >= fallback_deadline:
+            break
+        current_seed = seed + index
+        values = {}
+        answer = None
+        stage = "sampling"
+        try:
+            values = context["sample"](template.parameters, seed=current_seed)
+            constraint_values = values
+            if template.taxonomy.subject_id != "linear_algebra":
+                symbols = _symbolic_values(template, values)
+                values = _bind_subject_symbols(values, symbols)
+                constraint_values = {**values, **symbols}
+            stage = "constraints"
+            generation = context["constraints"](template.constraints, constraint_values, scope="generation")
+            if not generation.passed:
+                failed = _failed_constraints(template, generation)
+                message = "; ".join(item.message or item.constraint_id or "Constraint failed" for item in failed)
+                record(stage, message)
+                if any(item.on_failure in {"reject", "error"} for item in failed):
+                    raise ProblemGenerationError(f"{template.template_id}: {message}", attempts)
+                continue
+
+            stage = "construction"
+            statement = render_problem_statement(template, values)
+            latex = render_problem_latex(template, values)
+            calculation_values = {**values, **_symbolic_values(template, values)}
+            answer = context["answer"](template.answer_spec, calculation_values)
+            stage = "answer_policy"
+            bad_location, answer_grade = _subject_answer_grade(
+                template, answer, integer_answers_only=integer_answers_only,
+                max_fraction_part=max_fraction_part,
+            )
+            if bad_location is not None or (integer_answers_only and answer_grade > 0):
+                record(stage, (
+                    f"{bad_location}: 분수 상한({max_fraction_part}) 또는 표시 형식 제한"
+                    if bad_location else "answer: 정수 정답만 허용"
+                ))
+                continue
+            stage = "validation_constraints"
+            validation_constraints = context["constraints"](
+                template.constraints, constraint_values, scope="validation")
+            if not validation_constraints.passed:
+                record(stage, "Validation-scope constraints failed")
+                continue
+            stage = "validation"
+            report = context["validate"](
+                answer, calculation_values, template.validation.validators,
+                all_required_must_pass=template.validation.all_required_must_pass,
+                answer_type=template.answer_spec.answer_type,
+                required_checks=template.answer_spec.required_checks,
+                problem_type=template.classification.problem_type,
+            )
+            if not report.passed:
+                record(stage, "; ".join(
+                    f"{item.name}: {item.message}" for item in report.results if not item.passed))
+                continue
+            stage = "serialization"
+            trace = {
+                "constraints": [asdict(item) for item in generation.results],
+                "validation_constraints": [asdict(item) for item in validation_constraints.results],
+                "validators": [asdict(item) for item in report.results],
+            }
+            payload = build_instance_payload(
+                template, values, statement, latex, answer, trace, seed=current_seed)
+            record("validated", passed=True)
+            candidate = GenerationResult(payload, current_seed, attempts.copy())
+            if template.taxonomy.subject_id != "linear_algebra" or answer_grade <= 2:
+                return finish(candidate)
+            if fallback is None:
+                fallback = candidate
+                fallback_deadline = min(limit, index + 1 + 8)
+        except parameter_sampler.ParameterSamplingError as exc:
+            values = getattr(exc, "parameters", values)
+            record("sampling", str(exc))
+        except TimeoutError as exc:
+            record("timeout", f"{stage}: {exc}")
+        except (ValueError, TypeError, UndefinedError, TemplateSyntaxError) as exc:
+            record(stage, str(exc))
+
+    if fallback is not None:
+        return finish(fallback)
+    summary = "; ".join(f"{item.stage}: {item.message}" for item in attempts[-3:])
+    raise ProblemGenerationError(f"{template.template_id}: {limit} attempts failed. {summary}", attempts)
 
 
 def generate_problem_instances(
@@ -290,3 +548,25 @@ def generate_problem_instances(
             results.append(result)
             next_seed = result.seed + 1
     return results
+
+
+def step1_samples(template, knowledge, start_seed, limit):
+    """한 번에 한 seed만 사용한다. 실패와 재시도 횟수를 바깥에서 정확히 셀 수 있다."""
+    from .knowledge_validator import check_conditions
+    for seed in range(start_seed, start_seed + limit):
+        if not parameter_sampler.step1_seed_allowed(template, seed):
+            yield seed, None, "SPECTRUM_FILTER"
+            continue
+        try:
+            result = generate_problem_instance(template, seed=seed, max_attempts=1)
+        except ProblemGenerationError as exc:
+            stage = exc.attempts[-1].stage if exc.attempts else "generation"
+            yield seed, None, stage
+            continue
+        p = result.instance
+        # 생성기가 쓰는 제약조건과 개념 DB의 적용 조건을 모두 확인한다.
+        check = check_conditions(knowledge, p["parameters"], p["problem_type"])
+        if check["failed"]:
+            yield seed, None, "KB_CONDITION_FAILED"
+            continue
+        yield seed, p, None

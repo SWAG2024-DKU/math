@@ -1,0 +1,36 @@
+{
+  "min_unique_per_type": 1,
+  "per_type": {
+    "eigenvector_calculation": {
+      "min_nondiagonal_count": 1
+    },
+    "gram_schmidt_orthogonalization": {
+      "min_nondiagonal_count": 1
+    },
+    "matrix_multiplication": {
+      "min_rational_fraction": 0.01
+    },
+    "matrix_to_vector_equation": {
+      "min_rational_fraction": 0.01
+    },
+    "pca_calculation": {
+      "min_nondiagonal_count": 1
+    },
+    "pseudoinverse_calculation": {
+      "min_nondiagonal_count": 1
+    },
+    "qr_factorization_calculation": {
+      "min_nondiagonal_count": 1
+    },
+    "quadratic_form_transformation": {
+      "min_nondiagonal_count": 1
+    },
+    "standard_matrix_derivation": {
+      "min_rational_fraction": 0.01
+    },
+    "transpose_algebra": {
+      "min_rational_fraction": 0.01
+    }
+  },
+  "review_status": "pending_part6_review"
+}

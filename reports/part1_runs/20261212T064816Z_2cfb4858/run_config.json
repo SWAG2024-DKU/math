@@ -1,0 +1,27 @@
+{
+  "count": 3,
+  "execute": true,
+  "output_dir": "E:\\CODESTORE\\data_scienceProjects\\math_problem_platform\\reports\\part1_runs\\20261212T064816Z_2cfb4858",
+  "policy": "extended",
+  "project_root": "E:\\CODESTORE\\data_scienceProjects\\math_problem_platform",
+  "reproduction_argv": [
+    "C:\\Users\\USER\\anaconda3\\envs\\math_problem_platform\\python.exe",
+    "-m",
+    "scripts.problems.linear_algebra.review_linear_algebra_diversity",
+    "--project-root",
+    "E:\\CODESTORE\\data_scienceProjects\\math_problem_platform",
+    "--policy",
+    "extended",
+    "--seed-start",
+    "17",
+    "--count",
+    "3",
+    "--timeout",
+    "120.0",
+    "--technical-review",
+    "--execute"
+  ],
+  "seed_mode": "sequential_consumption",
+  "seed_start": 17,
+  "timeout": 120.0
+}

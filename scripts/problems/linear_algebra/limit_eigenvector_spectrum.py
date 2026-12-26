@@ -23,10 +23,28 @@ DEFAULT_CATALOG = Path('data/generation_rules/linear_algebra.json')
 
 
 def patch_catalog(catalog: dict) -> bool:
-    # TODO[LA-D023] patch_catalog 구현
-    # 1. 기존 안전 모드의 작은 정수 스펙트럼 제한은 유지한다.
-    # 2. 확장 정책에서는 새로운 generator를 충돌로 오판하거나 다시 고정하지 않도록 버전/모드에 따른 동작을 명시한다.
-    raise NotImplementedError("TODO[LA-D023]: patch_catalog")
+    if catalog.get('subject_id') != 'linear_algebra':
+        raise ValueError('선형대수 Catalog가 아닙니다.')
+    matches = [rule for rule in catalog['rules'] if rule.get('rule_id') == RULE_ID]
+    if len(matches) != 1:
+        raise ValueError(f'{RULE_ID} Rule은 정확히 한 개여야 합니다: {len(matches)}개')
+    rule = matches[0]
+    if rule.get('problem_type') != 'eigenvector_calculation':
+        raise ValueError('대상 Rule의 problem_type이 예상과 다릅니다.')
+    A = rule['parameter_spec']['A']
+    shape = A.get('shape') or {}
+    if (A.get('type') != 'matrix' or
+            'symmetric' not in A.get('allowed_families', []) or
+            shape.get('cols') != 'A.rows'):
+        raise ValueError('A의 정사각 대칭행렬 계약이 예상과 다릅니다. 최신 Rule을 확인하세요.')
+    if A.get("matrix_structure_mode") == "extended" and A.get("generator"):
+        return False
+    if A.get('generator') == GENERATOR:
+        return False
+    if A.get('generator') is not None:
+        raise ValueError(f"기존 generator {A['generator']!r}를 덮어쓰지 않습니다.")
+    A['generator'] = GENERATOR
+    return True
 
 
 def main() -> int:

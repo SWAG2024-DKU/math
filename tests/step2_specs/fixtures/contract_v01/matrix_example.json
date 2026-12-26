@@ -1,0 +1,286 @@
+{
+  "solver_result": {
+    "steps": [
+      {
+        "number": 1,
+        "action": "matrix_multiply",
+        "before": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "B": [
+            [
+              -1,
+              "-1/3",
+              3
+            ],
+            [
+              3,
+              -1,
+              1
+            ]
+          ]
+        },
+        "after": {
+          "C": [
+            [
+              3,
+              -1,
+              1
+            ],
+            [
+              2,
+              "-4/3",
+              4
+            ]
+          ],
+          "terms": [
+            [
+              [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                [
+                  0,
+                  "-1/3"
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                [
+                  1,
+                  "-1/3"
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        "refs": [
+          {
+            "concept_id": "la.matrix.multiplication",
+            "formula_id": "matrix_multiplication"
+          }
+        ]
+      }
+    ],
+    "final_answer": [
+      [
+        3,
+        -1,
+        1
+      ],
+      [
+        2,
+        "-4/3",
+        4
+      ]
+    ]
+  },
+  "draft": {
+    "schema_version": "0.1",
+    "source": {
+      "payload_hash": "d45a4aff0c58dbbc539eb1d965faa23468abdbc2aea0419b8ad6769116f63c32",
+      "problem_type": "matrix_multiplication",
+      "answer_type": "matrix",
+      "generator_version": "example-0.1"
+    },
+    "steps": [
+      {
+        "number": 1,
+        "action": "matrix_multiply",
+        "before": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "B": [
+            [
+              -1,
+              "-1/3",
+              3
+            ],
+            [
+              3,
+              -1,
+              1
+            ]
+          ]
+        },
+        "after": {
+          "C": [
+            [
+              3,
+              -1,
+              1
+            ],
+            [
+              2,
+              "-4/3",
+              4
+            ]
+          ],
+          "terms": [
+            [
+              [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                [
+                  0,
+                  "-1/3"
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                [
+                  1,
+                  "-1/3"
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        "refs": [
+          {
+            "concept_id": "la.matrix.multiplication",
+            "formula_id": "matrix_multiplication"
+          }
+        ]
+      }
+    ],
+    "final_answer": [
+      [
+        3,
+        -1,
+        1
+      ],
+      [
+        2,
+        "-4/3",
+        4
+      ]
+    ],
+    "publishable": false
+  },
+  "verdict": {
+    "draft_hash": "3286e1df5abc8e914ab31bfc18e362593037044893f2c5262af960589a8d5382",
+    "validator_version": "example-0.1",
+    "status": "unsupported",
+    "checks": [
+      {
+        "name": "prerequisite",
+        "status": "unsupported",
+        "code": "MISSING_PREREQUISITE",
+        "step_number": 1
+      }
+    ]
+  },
+  "review_reasons": [
+    "algebra.dot_product"
+  ]
+}

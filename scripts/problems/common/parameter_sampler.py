@@ -1,6 +1,6 @@
 """오프라인 문제 생성용 공통·선형대수 파라미터 샘플러.
 
-저장 위치: scripts/parameter_sampler.py
+저장 위치: scripts/problems/common/parameter_sampler.py
 - 정수·유리수·실수, 벡터, 일반/정사각/대칭/대각행렬을 생성한다.
 - 공통 Random(seed)으로 의존관계·파생값 선택까지 재현한다.
 - 생성값과 파생값의 선언 타입·범위·step·choices·exclude를 검증한다.
@@ -24,6 +24,8 @@ from random import Random
 from typing import Any
 
 from fractions import Fraction
+from functools import lru_cache
+from itertools import permutations, product
 from numbers import Integral
 import math
 
@@ -306,10 +308,23 @@ def sample_parameters(
     *,
     seed: int,
 ) -> dict[str, Any]:
-    # TODO[LA-D007] sample_parameters 구현
-    # 1. 정책과 같은 seed로 결과가 재현되는지, 파라미터 순서·depends_on·derived 평가가 유지되는지 검증한다.
-    # 2. 생성 실패/재시도 원인을 기록할 연결 지점을 마련한다.
-    raise NotImplementedError("TODO[LA-D007]: sample_parameters")
+    """GenerationRule의 파라미터를 의존 순서에 맞게 한 번 생성한다."""
+
+    rng = Random(seed)
+    generated: dict[str, Any] = {}
+    for name in resolve_parameter_order(parameter_specs):
+        spec = parameter_specs[name]
+        try:
+            if spec.derived is not None or spec.type == "derived":
+                generated[name] = evaluate_derived_parameter(name, spec, generated, rng)
+            else:
+                generated[name] = sample_parameter(name, spec, generated, rng)
+        except ParameterSamplingError as exc:
+            failure = ParameterSamplingError(f"{name} (seed={seed}): {exc}")
+            failure.parameters = dict(generated)
+            failure.parameter_name = name
+            raise failure from exc
+    return generated
 
 
 def resolve_parameter_order(
@@ -418,10 +433,91 @@ def sample_parameter(
     generated: Mapping[str, Any],
     rng: Random,
 ) -> Any:
-    # TODO[LA-D008] sample_parameter 구현
-    # 1. 복소 내적 등 특수 분기에서 하드코딩한 후보와 분수 지원을 확인한다.
-    # 2. 유형별 수학 조건을 지키면서 확대하고 모든 과목에 전역 적용하지 않는다.
-    raise NotImplementedError("TODO[LA-D008]: sample_parameter")
+    """파라미터 타입에 맞는 생성 함수를 선택한다."""
+
+    if spec.derived is not None or spec.type == "derived":
+        raise ParameterSamplingError(
+            f"파생 파라미터 '{name}'은 "
+            "evaluate_derived_parameter()로 생성해야 합니다."
+        )
+
+    if spec.type in NEW_TYPE_SAMPLERS:
+        return NEW_TYPE_SAMPLERS[spec.type](spec, generated, rng)
+
+    if spec.generator is not None and spec.generator not in (
+        _MATRIX_GENERATORS if spec.type == "matrix" else _VECTOR_GENERATORS if spec.type == "vector" else ()
+    ):
+        raise ParameterSamplingError(
+            f"파라미터 '{name}'의 generator "
+            f"'{spec.generator}'는 아직 구현되지 않았습니다."
+        )
+    if spec.generator is not None and spec.type not in {"matrix", "vector"}:
+        raise ParameterSamplingError(
+            f"{spec.generator}에는 행렬 또는 벡터 타입이 필요합니다."
+        )
+
+    if spec.type in {
+        "integer",
+        "real",
+        "rational",
+        "choice",
+    }:
+        return sample_scalar(spec, rng)
+
+    if spec.type == "vector":
+        shape = resolve_shape(
+            name,
+            spec.shape,
+            spec,
+            generated,
+            rng,
+        )
+
+        if spec.generator == "complex_real_inner_partner":
+            if shape.get("dimension") != 2 or "u" not in generated:
+                raise ParameterSamplingError("complex_real_inner_partner에는 길이 2인 u가 필요합니다.")
+            u = Matrix(generated["u"])
+            if u.shape != (2, 1):
+                raise ParameterSamplingError("u는 길이 2인 열벡터여야 합니다.")
+            if u.is_zero_matrix:
+                raise ParameterSamplingError("복소 내적의 기준 벡터 u는 0이 아니어야 합니다.")
+            element = _element_spec(spec)
+            if _sampling_option(element, "rational_policy", "legacy") == "reduced_mixture":
+                return _complex_real_partner(u, element, rng)
+            orthogonal = Matrix([-sp.conjugate(u[1]), sp.conjugate(u[0])])
+            return rng.choice((-1, 1)) * u + orthogonal
+        return sample_vector(
+            spec,
+            shape,
+            rng,
+        )
+
+    if spec.type == "matrix":
+        shape = resolve_shape(
+            name,
+            spec.shape,
+            spec,
+            generated,
+            rng,
+        )
+
+        matrix = sample_matrix(
+            spec,
+            shape,
+            rng,
+        )
+        if spec.generator == "regression_design_matrix":
+            if matrix.cols < 2:
+                raise ParameterSamplingError("회귀 설계행렬에는 절편 열과 설명변수 열이 필요합니다.")
+            _validate_scalar(1, _element_spec(spec))
+            for row in range(matrix.rows):
+                matrix[row, 0] = 1
+        return matrix
+
+    raise ParameterSamplingError(
+        f"파라미터 '{name}'의 타입 "
+        f"'{spec.type}'은 아직 지원하지 않습니다."
+    )
 
 
 def resolve_shape(
@@ -689,6 +785,12 @@ def _normalize_scalar(value: Any, kind: str) -> Any:
 
 def _validate_scalar(value: Any, spec: ParameterSpec, *, check_choices: bool = True,
                      check_exclude: bool = True) -> Any:
+    if spec.type == "rational" and _sampling_option(spec, "rational_policy", "legacy") == "reduced_mixture":
+        value = _exact_rational(value)
+        pools, weights = _rational_pools(spec)
+        if not any(weight and value in pool for pool, weight in zip(pools, weights)):
+            raise ParameterSamplingError(f"파생값 {value!r}이 분수 정책 조건을 벗어났습니다.")
+        return value
     value = _normalize_scalar(value, spec.type)
     if spec.min is not None or spec.max is not None or spec.step is not None:
         number = _number(value)
@@ -713,6 +815,151 @@ def _validate_scalar(value: Any, spec: ParameterSpec, *, check_choices: bool = T
     return value
 
 
+_MIXTURE_FIELDS = ("numerator_min", "numerator_max", "denominator_min",
+                   "denominator_max", "integer_weight", "fraction_weight")
+
+def _exact_rational(value: Any) -> sp.Rational:
+    """Parse signed numerator/denominator without evaluating expressions."""
+    if isinstance(value, str):
+        parts = value.strip().split("/")
+        try:
+            if len(parts) == 2:
+                numerator, denominator = (int(part.strip()) for part in parts)
+                if denominator == 0:
+                    raise ParameterSamplingError("유리수의 분모는 0일 수 없습니다.")
+                value = Fraction(numerator, denominator)
+            else:
+                value = Fraction(value)
+        except (ValueError, ZeroDivisionError) as exc:
+            raise ParameterSamplingError(f"잘못된 유리수: {value!r}") from exc
+    return _normalize_scalar(value, "rational")
+
+def _weighted_choice(items, weights, rng: Random):
+    total = sum(weights)
+    if total <= 0:
+        raise ParameterSamplingError("조건을 동시에 만족하는 양의 가중치 후보가 없습니다.")
+    ticket = rng.randrange(total)
+    for item, weight in zip(items, weights):
+        ticket -= weight
+        if ticket < 0:
+            return item
+    raise AssertionError("가중치 선택에 실패했습니다.")
+
+def _complex_real_partner(u: Matrix, element: ParameterSpec, rng: Random) -> Matrix:
+    """Condition the component distribution on Im(u.H*v)=0 and v != 0.
+
+    Join two component candidate tables by opposite imaginary contributions.
+    All coefficients stay in the configured pool. No Cartesian N**4 scan or
+    rejection budget is needed. Relative integer/fraction weights are retained
+    before conditioning, so final class frequencies may change with u.
+    """
+    pools, class_weights = _rational_pools(element)
+    values = []
+    probabilities = []
+    for pool, weight in zip(pools, class_weights):
+        if pool and weight:
+            values.extend(Fraction(int(v.p), int(v.q)) for v in pool)
+            probabilities.extend([Fraction(weight) / len(pool)] * len(pool))
+    if not values:
+        raise ParameterSamplingError("복소 내적용 원소 후보가 없습니다.")
+    denominator = math.lcm(*(weight.denominator for weight in probabilities))
+    masses = [int(weight * denominator) for weight in probabilities]
+    components = []
+    for z in u:
+        real, imaginary = z.as_real_imag()
+        if not (real.is_Rational and imaginary.is_Rational):
+            raise ParameterSamplingError("복소 내적 기준 벡터에 정확한 유리수 계수가 필요합니다.")
+        components.append((Fraction(real), Fraction(imaginary)))
+
+    right_groups = {}
+    a, b = components[1]
+    for c, wc in zip(values, masses):
+        for d, wd in zip(values, masses):
+            contribution = a * d - b * c
+            right_groups.setdefault(contribution, []).append(((c, d), wc * wd))
+    totals = {key: sum(weight for pair, weight in group) for key, group in right_groups.items()}
+    zero_weight = sum(weight for pair, weight in right_groups.get(Fraction(0), [])
+                      if pair == (0, 0))
+    left_candidates, left_weights = [], []
+    a, b = components[0]
+    for c, wc in zip(values, masses):
+        for d, wd in zip(values, masses):
+            target = -(a * d - b * c)
+            available = totals.get(target, 0) - (zero_weight if (c, d) == (0, 0) else 0)
+            if available > 0:
+                left_candidates.append((c, d, target))
+                left_weights.append(wc * wd * available)
+    if not left_candidates:
+        raise ParameterSamplingError("허용 성분 범위와 실수 켤레 내적 조건을 동시에 만족하는 비영 벡터가 없습니다.")
+    c, d, target = _weighted_choice(left_candidates, left_weights, rng)
+    right = [(pair, weight) for pair, weight in right_groups[target]
+             if (c, d) != (0, 0) or pair != (0, 0)]
+    e, f = _weighted_choice([pair for pair, weight in right],
+                            [weight for pair, weight in right], rng)
+    return Matrix([sp.Rational(c) + sp.I * sp.Rational(d),
+                   sp.Rational(e) + sp.I * sp.Rational(f)])
+
+def _sampling_option(spec: ParameterSpec, name: str, default: Any) -> Any:
+    """Treat omitted/None options alike, preserving explicit zero values."""
+    value = getattr(spec, name, None)
+    return default if value is None else value
+
+
+def _rational_pools(spec: ParameterSpec):
+    """Choose a class by weight, then uniformly among distinct reduced values.
+
+    Bounds apply to the canonical signed numerator and positive denominator
+    (including denominator 1 for integers). Empty classes have no weight.
+    """
+    if spec.type != "rational" or spec.distribution not in (None, "uniform"):
+        raise ParameterSamplingError("분수 후보에는 rational 타입과 uniform 분포가 필요합니다.")
+    p0, p1, q0, q1 = (
+        _integer(_sampling_option(spec, key, default), key)
+        for key, default in zip(_MIXTURE_FIELDS[:4], (-9, 9, 1, 9))
+    )
+    if p0 > p1 or not 1 <= q0 <= q1:
+        raise ParameterSamplingError("분자 범위 또는 양의 분모 범위가 올바르지 않습니다.")
+    weights = [_number(_sampling_option(spec, key, 1)) for key in _MIXTURE_FIELDS[4:]]
+    if any(w < 0 or not w.is_Rational for w in weights) or not any(weights):
+        raise ParameterSamplingError("혼합 가중치는 음이 아닌 유리수이며 합이 양수여야 합니다.")
+    lower = _number(spec.min) if spec.min is not None else None
+    upper = _number(spec.max) if spec.max is not None else None
+    step = _number(spec.step) if spec.step is not None else None
+    if lower is not None and upper is not None and lower > upper:
+        raise ParameterSamplingError("min이 max보다 큽니다.")
+    if step is not None and (step <= 0 or lower is None):
+        raise ParameterSamplingError("step은 양수이며 기준 min이 필요합니다.")
+
+    excluded = {_exact_rational(value) for value in spec.exclude}
+    if spec.choices:
+        candidates = sorted({_exact_rational(value) for value in spec.choices})
+    else:
+        candidates = (sp.Rational(p, q) for q in range(q0, q1 + 1)
+                      for p in range(p0, p1 + 1) if math.gcd(p, q) == 1)
+    pools = ([], [])
+    for value in candidates:
+        if not (p0 <= value.p <= p1 and q0 <= value.q <= q1):
+            continue
+        if value in excluded or (lower is not None and value < lower) or (
+            upper is not None and value > upper
+        ):
+            continue
+        if step is None or ((value - lower) / step).is_integer is True:
+            pools[int(value.q != 1)].append(value)
+
+    return pools, weights
+
+def _mixed_rational(spec: ParameterSpec, rng: Random) -> sp.Rational:
+    pools, weights = _rational_pools(spec)
+    iw, fw = (weight if pool else 0 for weight, pool in zip(weights, pools))
+    if not (iw or fw):
+        raise ParameterSamplingError("양의 가중치를 가진 유리수 후보가 없습니다.")
+    # Integer arithmetic also works for very large or very small exact weights.
+    integer_share = sp.Rational(iw, iw + fw)
+    pick_integer = rng.randrange(int(integer_share.q)) < integer_share.p
+    return rng.choice(pools[0 if pick_integer else 1])
+
+
 def _grid_sample(start: sp.Expr, step: sp.Expr, count: int,
                  exclude: list[Any], rng: Random) -> sp.Expr:
     """큰 후보 리스트 없이 제외된 격자 인덱스를 건너뛴다."""
@@ -735,25 +982,121 @@ def _grid_sample(start: sp.Expr, step: sp.Expr, count: int,
 
 
 def sample_scalar(spec: ParameterSpec, rng: Random) -> Any:
-    # TODO[LA-D009] sample_scalar 구현
-    # 1. 고정 분모 10 격자 외에 opt-in 유리수 정책을 구현한다.
-    # 2. 기약분수 중복·분모 부호·0분모·exclude·step·choices를 처리하고, 분자/분모 균등과 값 균등의 차이를 명시한다.
-    # 3. legacy 모드의 seed 결과는 보존한다.
-    raise NotImplementedError("TODO[LA-D009]: sample_scalar")
+    """타입과 모든 제약을 만족하는 scalar를 생성한다.
+
+    choices의 잘못된 타입/범위는 설정 오류로 처리한다. exclude만 후보에서 제거한다.
+    유리수는 고정 분모 격자(기본 10) 또는 명시적 step 격자를 사용한다.
+    """
+    if spec.distribution not in (None, "uniform"):
+        raise ParameterSamplingError(f"지원하지 않는 distribution: {spec.distribution}")
+    if spec.type not in {"integer", "real", "rational", "choice"}:
+        raise ParameterSamplingError(f"지원하지 않는 scalar 타입: {spec.type}")
+    policy = _sampling_option(spec, "rational_policy", "legacy")
+    if policy == "reduced_mixture" and spec.type == "rational":
+        return _mixed_rational(spec, rng)
+    if policy != "legacy" or any(getattr(spec, key, None) is not None for key in _MIXTURE_FIELDS):
+        raise ParameterSamplingError("분수 혼합 옵션에는 rational 타입과 reduced_mixture 정책이 필요합니다.")
+    if spec.type == "rational":
+        spec = spec.model_copy(update={
+            "choices": [_exact_rational(v) for v in spec.choices],
+            "exclude": [_exact_rational(v) for v in spec.exclude],
+        })
+    if spec.type == "integer":
+        for label in ("min", "max", "step"):
+            if getattr(spec, label) is not None:
+                _integer(getattr(spec, label), label)
+    if spec.choices:
+        candidates = []
+        for candidate in spec.choices:
+            candidate = _validate_scalar(candidate, spec, check_choices=False, check_exclude=False)
+            if not any(_equal(candidate, excluded) for excluded in spec.exclude):
+                candidates.append(candidate)
+        if not candidates:
+            raise ParameterSamplingError("choices에서 exclude를 제외한 값이 없습니다.")
+        return rng.choice(candidates)
+    if spec.type == "choice":
+        raise ParameterSamplingError("choice 타입에는 choices가 필요합니다.")
+    if spec.min is None or spec.max is None:
+        raise ParameterSamplingError("min과 max가 필요합니다.")
+    lower, upper = _number(spec.min), _number(spec.max)
+    if lower > upper:
+        raise ParameterSamplingError("min이 max보다 큽니다.")
+    if spec.type == "real" and spec.step is None:
+        lo, hi = float(lower), float(upper)
+        if not math.isfinite(lo) or not math.isfinite(hi) or not math.isfinite(hi - lo):
+            raise ParameterSamplingError("float로 샘플링할 수 없는 real 범위입니다.")
+        # 연속 실수에 대한 유한한 exclude 재선택이다. Rule Constraint 재시도가 아니다.
+        for _ in range(128):
+            value = rng.uniform(lo, hi)
+            if not any(_equal(value, excluded) for excluded in spec.exclude):
+                return _validate_scalar(value, spec)
+        raise ParameterSamplingError("real 범위에서 제외값을 피할 수 없습니다.")
+    start = lower
+    if spec.step is not None:
+        step = _number(spec.step)
+        if step <= 0:
+            raise ParameterSamplingError("step은 양수여야 합니다.")
+    elif spec.type == "integer":
+        step = sp.Integer(1)
+    else:
+        denominator = _integer(_sampling_option(spec, "denominator", 10), "denominator")
+        if denominator < 1:
+            raise ParameterSamplingError("denominator는 1 이상이어야 합니다.")
+        step = sp.Rational(1, denominator)
+        start = sp.ceiling(lower * denominator) / denominator
+    count = int(sp.floor((upper - start) / step)) + 1
+    value = _grid_sample(start, step, count, spec.exclude, rng)
+    if spec.type == "integer":
+        value = int(value)
+    return _validate_scalar(value, spec)
 
 
 def _element_spec(spec: ParameterSpec) -> ParameterSpec:
-    # TODO[LA-D010] _element_spec 구현
-    # 1. 행렬·벡터의 element_* 유리수 옵션과 가중치가 스칼라 설정으로 올바르게 전달되도록 한다.
-    # 2. 외부 객체용 옵션을 스칼라에 잘못 적용하거나 기존 사용자 설정을 잃지 않는다.
-    raise NotImplementedError("TODO[LA-D010]: _element_spec")
+    return _scalar_options(spec, "element")
+
+
+def _scalar_options(spec: ParameterSpec, prefix: str) -> ParameterSpec:
+    # Only forward scalar fields. Explicit prefixed values override legacy fields.
+    options = {"type": spec.element_type or "integer"}
+    keys = ("type", "min", "max", "step", "choices", "exclude", "denominator",
+            "rational_policy", *_MIXTURE_FIELDS)
+    for key in keys:
+        scoped = getattr(spec, f"{prefix}_{key}", None)
+        if scoped is not None:
+            options[key] = scoped
+        elif key != "type" and getattr(spec, key, None) is not None:
+            options[key] = getattr(spec, key)
+    if prefix == "coefficient":
+        options.setdefault("min", -3)
+        options.setdefault("max", 3)
+    else:
+        options["distribution"] = _sampling_option(spec, "element_distribution", spec.distribution)
+    return ParameterSpec(**options)
 
 
 def sample_vector(spec: ParameterSpec, shape: Mapping[str, int], rng: Random) -> Any:
-    # TODO[LA-D011] sample_vector 구현
-    # 1. 실수 벡터/복소 벡터에서 계수 분포와 구조를 다양화한다.
-    # 2. 차원, 0벡터 금지, 복소 내적 조건을 지킨다.
-    raise NotImplementedError("TODO[LA-D011]: sample_vector")
+    if spec.allowed_families:
+        raise ParameterSamplingError("vector의 allowed_families는 아직 지원하지 않습니다.")
+    dimension = _integer(shape.get("dimension", shape.get("length")), "vector 차원")
+    if dimension < 1:
+        raise ParameterSamplingError("vector 차원은 1 이상이어야 합니다.")
+    if spec.generator == "small_gaussian_vector":
+        if dimension != 2:
+            raise ParameterSamplingError("small_gaussian_vector는 길이 2만 지원합니다.")
+        element = _element_spec(spec)
+        if _sampling_option(element, "rational_policy", "legacy") == "reduced_mixture":
+            imaginary = element.model_copy(update={"exclude": [*element.exclude, 0]})
+            return Matrix([sample_scalar(element, rng) + sp.I * sample_scalar(imaginary, rng)
+                           for _ in range(dimension)])
+        # 복소 성분이 실제로 등장하며, seed마다 독립적으로 변한다.
+        return Matrix([rng.choice((-2, -1, 1, 2)) + rng.choice((-1, 1)) * sp.I,
+                       rng.choice((-2, -1, 1, 2)) + rng.choice((-1, 1)) * sp.I])
+    element = _element_spec(spec)
+    vector = Matrix([sample_scalar(element, rng) for _ in range(dimension)])
+    if vector.is_zero_matrix and (getattr(spec, "nonzero", False)
+                                  or _sampling_option(element, "rational_policy", "legacy") == "reduced_mixture"):
+        raise ParameterSamplingError("0벡터는 허용되지 않습니다.")
+    return vector
 
 
 _MATRIX_FAMILIES = {
@@ -773,55 +1116,433 @@ def _families(spec: ParameterSpec) -> list[str]:
     return result
 
 
+_MATRIX_STRUCTURE_MODES = ("legacy", "extended")
+# SVD와 Compact SVD는 같은 생성기를 사용한다. 범위와 정답 계산기가
+# 확장 구조를 지원할 때까지 두 생성기의 실제 문제 생성은 legacy로 유지한다.
+_LEGACY_ONLY_MATRIX_GENERATORS = frozenset({
+    "small_svd_matrix",
+    "defective_jordan_matrix",
+})
+
+# extended 후보의 원소는 모두 이 범위의 정수다(최대 |12|, SVD 회전).
+# 원소 조건을 통과하는 정수를 이 범위에서 미리 골라 생성기에 넘긴다.
+_EXTENDED_ENTRY_WINDOW = range(-12, 13)
+
+
+def _matrix_structure_mode(spec: ParameterSpec) -> str:
+    # ponytail: 필드 이름은 가칭이다. Part 4 정책 규격이 정해지면 이름만 맞춘다.
+    mode = getattr(spec, "matrix_structure_mode", None)
+    if mode is None:
+        return "legacy"
+    if mode not in _MATRIX_STRUCTURE_MODES:
+        raise ParameterSamplingError(f"미지원 matrix_structure_mode입니다: {mode!r}")
+    return mode
+
+
+def _allowed_entries(element: ParameterSpec) -> frozenset[int]:
+    allowed = set()
+    for value in _EXTENDED_ENTRY_WINDOW:
+        try:
+            _validate_scalar(value, element)
+        except ParameterSamplingError:
+            continue  # 이 값은 원소 조건 밖이다. 허용 집합에서 뺀다.
+        allowed.add(value)
+    return frozenset(allowed)
+
+
 def sample_matrix(spec: ParameterSpec, shape: Mapping[str, int], rng: Random) -> Any:
-    # TODO[LA-D012] sample_matrix 구현
-    # 1. 숫자 범위뿐 아니라 성긴/조밀/비대각 구조를 유형별로 선택한다.
-    # 2. SVD·대각화·양의 정부호 등의 전제조건은 생성 과정에서 보장한다.
-    # 3. 특수 생성기 호출에 spec/정책을 전달하는 인터페이스도 기존 호출과 호환되게 확장한다.
-    raise NotImplementedError("TODO[LA-D012]: sample_matrix")
+    """행렬 파라미터를 생성한다.
+
+    특수 generator는 spec의 matrix_structure_mode(기본 legacy)를 받는다.
+    legacy는 이전 구현과 rng 호출 순서까지 같아 seed 결과가 보존된다.
+    extended는 원소 조건을 통과하는 정수 집합(allowed)을 받아, 같은 수학
+    조건을 지키는 후보 중 범위 안의 것만 고른다. 어떤 구조 종류에 범위 안
+    후보가 없으면 ParameterSamplingError로 설정 문제를 알린다.
+    SVD·Compact SVD·Jordan의 문제 생성에는 legacy를 적용한다.
+    일반/정사각/대칭/대각 family 경로는 이전과 같다.
+    """
+    rows, cols = _integer(shape.get("rows"), "rows"), _integer(shape.get("cols"), "cols")
+    if rows < 1 or cols < 1:
+        raise ParameterSamplingError("행렬 크기는 1 이상이어야 합니다.")
+    # 선형대수에서 답의 계산 난이도를 제어하는 명시적 generator.
+    # 일반 행렬을 대량 생성한 뒤 정답만 거르는 방식은 사용하지 않는다.
+    special = {
+        "orthogonal_integer_norm_columns": _easy_orthogonal_columns,
+        "small_integer_spectrum_symmetric": _small_integer_spectrum_symmetric,
+        "elementary_matrix": _elementary_matrix,
+        "small_svd_matrix": _small_svd_matrix,
+        "rank_one_pseudoinverse_matrix": _rank_one_pseudoinverse_matrix,
+        "centered_pca_matrix": _centered_pca_matrix,
+        "defective_jordan_matrix": _defective_jordan_matrix,
+    }
+    if spec.generator in special:
+        mode = _matrix_structure_mode(spec)
+        if spec.generator in _LEGACY_ONLY_MATRIX_GENERATORS:
+            mode = "legacy"
+        generator = special[spec.generator]
+        if generator is _elementary_matrix:
+            result = generator(rows, cols, rng)
+            element = _element_spec(spec)
+        elif mode == "legacy":
+            result = generator(rows, cols, rng, mode=mode)
+            element = _element_spec(spec)
+        else:
+            element = _element_spec(spec)
+            result = generator(rows, cols, rng, mode=mode, allowed=_allowed_entries(element))
+        try:
+            for entry in result:
+                _validate_scalar(entry, element)
+        except ParameterSamplingError as error:
+            if mode == "legacy" or generator is _elementary_matrix:
+                raise
+            # extended 후보는 allowed로 걸렀으므로 여기 오면 생성기 결함이다.
+            raise ParameterSamplingError(
+                f"{spec.generator}(extended) 생성기 결함: 걸러진 후보가 원소 조건을 벗어났습니다: {error}"
+            ) from error
+        if spec.allowed_families:
+            families = _families(spec)
+            if not any(
+                family == "general"
+                or (family == "square" and rows == cols)
+                or (family == "symmetric" and result == result.T)
+                or (family == "diagonal" and result.is_diagonal() is True)
+                for family in families
+            ):
+                raise ParameterSamplingError("전용 generator가 allowed_families와 충돌합니다.")
+        return result
+    families = [family for family in _families(spec) if family == "general" or rows == cols]
+    if not families:
+        raise ParameterSamplingError("지정한 행렬 family에는 정사각형 크기가 필요합니다.")
+    family = families[0] if len(families) == 1 else rng.choice(families)
+    element = _element_spec(spec)
+    if family in {"general", "square"}:
+        return Matrix(rows, cols, [sample_scalar(element, rng) for _ in range(rows * cols)])
+    result = sp.zeros(rows, cols)
+    if family == "symmetric":
+        for row in range(rows):
+            for col in range(row, cols):
+                result[row, col] = result[col, row] = sample_scalar(element, rng)
+    else:
+        if rows > 1:
+            # 구조상 필요한 0이 금지된 설정은 조용히 무시하지 않는다.
+            _validate_scalar(0, element)
+        for row in range(rows):
+            result[row, row] = sample_scalar(element, rng)
+    return result
 
 
-def _small_svd_matrix(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D013] _small_svd_matrix 구현
-    # 1. 대각/반대각 형태만 생성하는 제한을 확장한다.
-    # 2. 합리적인 유리 직교변환과 분리된 특이값으로 조밀한 행렬도 생성한다.
-    # 3. 최적 rank-1 근사의 비유일성·계산량·원소 범위를 확인한다.
-    raise NotImplementedError("TODO[LA-D013]: _small_svd_matrix")
+Candidates = dict[str, tuple[tuple[int, ...], ...]]
+# (생성기, 크기, 구조 종류, allowed) -> 걸러진 후보. 후보 목록이 고정이라 결과도 고정이다.
+# 같은 템플릿의 원소 조건을 쓰는 여러 시드에서 후보 목록을 재사용한다.
+_FILTERED_CANDIDATES: dict[tuple, tuple[tuple[int, ...], ...]] = {}
 
 
-def _rank_one_pseudoinverse_matrix(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D014] _rank_one_pseudoinverse_matrix 구현
-    # 1. 한 열 또는 한 행만 0이 아닌 제한을 넘어 A=u*v.T 형태로 조밀한 rank-1 예제를 생성한다.
-    # 2. u,v 비영 조건과 정확한 유리수 계산을 검증한다.
-    raise NotImplementedError("TODO[LA-D014]: _rank_one_pseudoinverse_matrix")
+def _pick_extended(name: str, candidates: Candidates, rows: int, cols: int,
+                   rng: Random, allowed: frozenset[int] | None) -> Any:
+    """구조 종류를 고른 뒤 그 종류의 후보(행 우선 정수 튜플) 하나를 고른다.
+
+    allowed가 있으면 모든 원소가 allowed에 드는 후보만 남긴다. 어떤 구조
+    종류든 남는 후보가 없으면 다른 종류로 넘어가지 않고 오류를 낸다.
+    """
+    if allowed is not None:
+        filtered = {}
+        for label, group in candidates.items():
+            key = (name, rows, label, allowed)
+            if key not in _FILTERED_CANDIDATES:
+                _FILTERED_CANDIDATES[key] = tuple(
+                    entries for entries in group if all(x in allowed for x in entries))
+            kept = _FILTERED_CANDIDATES[key]
+            if not kept:
+                raise ParameterSamplingError(
+                    f"{name}(extended): 원소 조건에서 '{label}' 후보가 없습니다 (범위 밖 {len(group)}개)"
+                )
+            filtered[label] = kept
+        candidates = filtered
+    label = rng.choice(list(candidates))
+    return Matrix(rows, cols, list(rng.choice(candidates[label])))
 
 
-def _centered_pca_matrix(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D015] _centered_pca_matrix 구현
-    # 1. 축 방향/45도 방향 고정 조합을 확장한다.
-    # 2. 표본 중심화, 열 차원, 유일한 최대 고유값 및 주성분 부호 동치를 유지한다.
-    raise NotImplementedError("TODO[LA-D015]: _centered_pca_matrix")
+def _unique(entries) -> tuple[tuple[int, ...], ...]:
+    return tuple(dict.fromkeys(tuple(int(x) for x in e) for e in entries))
 
 
-def _defective_jordan_matrix(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D016] _defective_jordan_matrix 구현
-    # 1. 표준 Jordan 블록 외에 가역변환 P*J*P.inv()로 다양한 표현을 만든다.
-    # 2. 결함 행렬 조건과 기하적 중복도, 정확한 계수, 연산량을 확인한다.
-    raise NotImplementedError("TODO[LA-D016]: _defective_jordan_matrix")
+# (a, b, c): a^2 + b^2 = c^2. c=1은 부호 있는 순열(legacy 구조), c=5는 조밀한 회전.
+_PLANE_ROTATIONS = ((1, 0, 1), (0, 1, 1), (3, 4, 5), (4, 3, 5))
 
 
-def _easy_orthogonal_columns(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D017] _easy_orthogonal_columns 구현
-    # 1. 세 기본 조합의 부호·순열 반복을 확장한다.
-    # 2. 정수/유리 직교 열벡터를 구성하고 full column rank·직교성·노름과 QR/Gram-Schmidt의 정답 난도 조건을 유지한다.
-    raise NotImplementedError("TODO[LA-D017]: _easy_orthogonal_columns")
+@lru_cache(maxsize=1)
+def _svd_candidates() -> Candidates:
+    """A = U·diag(c·k1, c·k2)·P. U = [[a, -f·b], [b, f·a]]/c라 U·Σ의 열은
+    k1·(a, b), k2·(-f·b, f·a)로 정수다. P는 열 교환과 열 부호."""
+    groups: dict[str, list] = {"부호 있는 순열": [], "회전": []}
+    for a, b, c in _PLANE_ROTATIONS:
+        for flip in (-1, 1):
+            for k1, k2 in permutations((1, 2, 3, 4) if c == 1 else (1, 2, 3), 2):
+                columns = [(a * k1, b * k1), (-flip * b * k2, flip * a * k2)]
+                for swap in (False, True):
+                    ordered = columns[::-1] if swap else columns
+                    for s1, s2 in product((-1, 1), repeat=2):
+                        (x1, y1), (x2, y2) = ordered
+                        groups["부호 있는 순열" if c == 1 else "회전"].append(
+                            (s1 * x1, s2 * x2, s1 * y1, s2 * y2))
+    return {label: _unique(group) for label, group in groups.items()}
 
 
-def _small_integer_spectrum_symmetric(rows: int, cols: int, rng: Random) -> Any:
-    # TODO[LA-D018] _small_integer_spectrum_symmetric 구현
-    # 1. 고정 2x2 대칭 블록·작은 정수 스펙트럼 제한을 opt-in 정책으로 확장한다.
-    # 2. 유리 직교 유사변환으로 대칭성을 유지하고 고유값 간격·중복도·검증기 지원 차원을 관리한다.
-    raise NotImplementedError("TODO[LA-D018]: _small_integer_spectrum_symmetric")
+def _small_svd_matrix(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                      allowed: frozenset[int] | None = None) -> Any:
+    """서로 다른 양의 정수 특이값을 가진 2x2 행렬.
+
+    legacy: 부호 있는 대각/반대각 행렬.
+    extended: A = U·diag(s1, s2)·P. U는 피타고라스 수 유리 회전·반사,
+    P는 부호 있는 순열이다. s를 U 분모(1 또는 5)의 배수로 잡아 원소가 정수다.
+    s1 != s2 > 0이라 최적 rank-1 근사가 유일하다. AᵀA가 대각이라 기존
+    정답 계산기(_advanced_svd)의 조건을 만족한다.
+    """
+    if (rows, cols) != (2, 2):
+        raise ParameterSamplingError("small_svd_matrix는 2x2만 지원합니다.")
+    if mode == "legacy":
+        large, small = rng.sample((1, 2, 3, 4), 2)
+        if rng.choice((True, False)):
+            return Matrix([[rng.choice((-1, 1)) * large, 0],
+                           [0, rng.choice((-1, 1)) * small]])
+        return Matrix([[0, rng.choice((-1, 1)) * large],
+                       [rng.choice((-1, 1)) * small, 0]])
+    return _pick_extended("small_svd_matrix", _svd_candidates(), rows, cols, rng, allowed)
+
+
+@lru_cache(maxsize=1)
+def _rank_one_candidates() -> Candidates:
+    vectors = [v for v in product(range(-3, 4), repeat=2) if any(v)]
+    return {"rank-1": _unique((u[0] * v[0], u[0] * v[1], u[1] * v[0], u[1] * v[1])
+                               for u in vectors for v in vectors)}
+
+
+def _rank_one_pseudoinverse_matrix(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                                   allowed: frozenset[int] | None = None) -> Any:
+    """rank 1 행렬. extended는 A = u·vᵀ (u, v는 성분 -3..3인 비영 정수 벡터).
+
+    A⁺ = Aᵀ / (|u|²|v|²)라 정확한 유리수로 계산된다.
+    성분에 0이 섞이므로 성긴 형태와 조밀한 형태가 함께 나온다.
+    """
+    if (rows, cols) != (2, 2):
+        raise ParameterSamplingError("rank_one_pseudoinverse_matrix는 2x2만 지원합니다.")
+    if mode == "legacy":
+        a, b = rng.sample((1, 2, 3), 2)
+        a, b = rng.choice((-1, 1)) * a, rng.choice((-1, 1)) * b
+        return Matrix([[a, 0], [b, 0]]) if rng.choice((True, False)) else Matrix([[0, a], [0, b]])
+    return _pick_extended("rank_one_pseudoinverse_matrix", _rank_one_candidates(), rows, cols, rng, allowed)
+
+
+# 원시 정수 방향 (p, q). 직교 방향은 (-q, p)로 노름이 같다.
+_PCA_DIRECTIONS = ((1, 0), (1, 1), (1, 2), (2, 1), (1, 3), (3, 1))
+
+
+@lru_cache(maxsize=1)
+def _pca_candidates() -> Candidates:
+    """정렬 전 표본 행렬 (a·u, -a·u, b·v, -b·v)를 행 우선으로 펼친 것."""
+    samples = []
+    for a, b in permutations((1, 2, 3), 2):
+        for p, q in _PCA_DIRECTIONS:
+            for sign in (-1, 1):
+                u = (p, sign * q)
+                v = (-u[1], u[0])
+                samples.append((a * u[0], a * u[1], -a * u[0], -a * u[1],
+                                b * v[0], b * v[1], -b * v[0], -b * v[1]))
+    return {"주성분 방향": _unique(samples)}
+
+
+def _centered_pca_matrix(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                         allowed: frozenset[int] | None = None) -> Any:
+    """표본 4개 x 변수 2개, 열 평균 0인 PCA 입력.
+
+    표본은 ±a·u, ±b·v (u ⊥ v, |u| = |v|). 공분산 고윳값은 a²|u|², b²|u|²에
+    비례하므로 a != b면 최대 고윳값이 유일하고 주성분은 ±u(부호 동치)다.
+    extended는 방향 u를 축·45도 외의 원시 정수 방향과 부호까지 넓힌다.
+    """
+    if (rows, cols) != (4, 2):
+        raise ParameterSamplingError("centered_pca_matrix는 4x2만 지원합니다.")
+    if mode == "legacy":
+        a, b = rng.sample((1, 2, 3), 2)
+        # Both coordinate axes and 45-degree axes occur. Distinct scales avoid
+        # ambiguous leading principal components.
+        directions = ((1, 0), (0, 1)) if rng.choice((True, False)) else ((1, 1), (1, -1))
+        u, v = directions
+        samples = [[a * u[0], a * u[1]], [-a * u[0], -a * u[1]],
+                   [b * v[0], b * v[1]], [-b * v[0], -b * v[1]]]
+    else:
+        samples = _pick_extended("centered_pca_matrix", _pca_candidates(), rows, cols, rng, allowed).tolist()
+    rng.shuffle(samples)
+    return Matrix(samples)
+
+
+@lru_cache(maxsize=1)
+def _jordan_candidates() -> Candidates:
+    """A = λI + c·x·yᵀ, y = (x1, -x0). N = c·x·yᵀ의 원소는
+    (c·x0·x1, -c·x0², c·x1², -c·x0·x1)이다."""
+    entries = []
+    for lam in range(-3, 4):
+        for c in (-2, -1, 1, 2):
+            for x0, x1 in product(range(-2, 3), repeat=2):
+                if x0 or x1:
+                    entries.append((lam + c * x0 * x1, -c * x0 * x0, c * x1 * x1, lam - c * x0 * x1))
+    return {"결함 행렬": _unique(entries)}
+
+
+def _defective_jordan_matrix(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                             allowed: frozenset[int] | None = None) -> Any:
+    """고윳값 λ 하나, 기하적 중복도 1인 2x2 결함 행렬.
+
+    extended: A = λI + c·x·yᵀ, x = (p, q), y = (q, -p). yᵀx = 0이라
+    N = c·x·yᵀ는 N ≠ 0, N² = 0인 멱영행렬이고 A는 Jordan 블록 J(λ)와
+    닮음(A = P·J·P⁻¹)이다. x = (1, 0)이면 legacy의 상삼각 형태가 된다.
+    """
+    if (rows, cols) != (2, 2):
+        raise ParameterSamplingError("defective_jordan_matrix는 2x2만 지원합니다.")
+    if mode == "legacy":
+        lam = rng.randrange(-3, 4)
+        return Matrix([[lam, rng.choice((-3, -2, -1, 1, 2, 3))], [0, lam]])
+    return _pick_extended("defective_jordan_matrix", _jordan_candidates(), rows, cols, rng, allowed)
+
+
+_ORTHOGONAL_BASES = (
+    ((1, 0, 0), (0, 1, 0)),
+    ((3, 4, 0), (4, -3, 0)),
+    ((3, 4, 0), (0, 0, 1)),
+)
+# 행끼리 직교하고 노름이 모두 3인 정수 행렬의 행. extended에서 두 개를 고른다.
+_NORM_THREE_ROWS = ((1, 2, 2), (2, 1, -2), (2, -2, 1))
+
+
+def _orthogonal_arrangements(bases) -> tuple[tuple[int, ...], ...]:
+    """직교 열쌍에 행 순열·열 부호·열 순서를 적용한 3x2 행렬(행 우선)."""
+    result = []
+    for first, second in bases:
+        for perm in permutations(range(3)):
+            for s1, s2 in product((-1, 1), repeat=2):
+                c1 = [s1 * first[i] for i in perm]
+                c2 = [s2 * second[i] for i in perm]
+                for left, right in ((c1, c2), (c2, c1)):
+                    result.append(tuple(x for row in zip(left, right) for x in row))
+    return _unique(result)
+
+
+@lru_cache(maxsize=1)
+def _orthogonal_candidates() -> Candidates:
+    norm_three = [
+        (tuple(k1 * x for x in first), tuple(k2 * x for x in second))
+        for first, second in permutations(_NORM_THREE_ROWS, 2)
+        for k1, k2 in product((1, 2), repeat=2)  # 열마다 하나의 배율
+    ]
+    return {"기본 조합": _orthogonal_arrangements(_ORTHOGONAL_BASES),
+            "노름 3 쌍": _orthogonal_arrangements(norm_three)}
+
+
+def _easy_orthogonal_columns(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                             allowed: frozenset[int] | None = None) -> Any:
+    """작은 정수 성분과 정수 노름을 가진 직교 열벡터 2개 (3x2).
+
+    legacy: 노름 1 또는 5인 기본 조합 3개.
+    extended: legacy 조합 + 노름 3인 조밀한 직교쌍(각 열 1배 또는 2배, 노름 3·6).
+    열 직교·full column rank·정수 노름이 유지되어 Q는 유리수다.
+    """
+    if (rows, cols) != (3, 2):
+        raise ParameterSamplingError("orthogonal_integer_norm_columns는 3x2만 지원합니다.")
+    if mode != "legacy":
+        return _pick_extended("orthogonal_integer_norm_columns", _orthogonal_candidates(),
+                              rows, cols, rng, allowed)
+    base = rng.choice(_ORTHOGONAL_BASES)
+    permutation = rng.sample(range(3), 3)
+    columns = []
+    for column in base:
+        sign = rng.choice((-1, 1))
+        columns.append(Matrix([sign * column[index] for index in permutation]))
+    if rng.randrange(2):
+        columns.reverse()
+    return Matrix.hstack(*columns)
+
+
+# [[a, b], [b, a-d]]의 판별식 d² + 4b²가 제곱수인 (d, b), b != 0.
+# 고윳값 (2a - d ± m)/2는 d ≡ m (mod 2)라 정수이고 b != 0이라 서로 다르다.
+_INTEGER_SPECTRUM_BLOCKS = tuple(
+    (d, b)
+    for d in range(-8, 9)
+    for b in (-4, -3, -2, -1, 1, 2, 3, 4)
+    if math.isqrt(d * d + 4 * b * b) ** 2 == d * d + 4 * b * b
+)
+
+
+@lru_cache(maxsize=1)
+def _dense_integer_spectrum_3x3() -> tuple[tuple[int, ...], ...]:
+    """대각 -3..3, 비대각 ±1..±3(0 없음)인 3x3 대칭행렬 중 고윳값이 서로 다른
+    정수인 것 (a, b, c, a01, a02, a12). 특성다항식의 정수근을 직접 센다.
+    Gershgorin 원판으로 |λ| <= 9라 -12..12 탐색으로 충분하다. 1,656개."""
+    found = []
+    diagonal = range(-3, 4)
+    off_diagonal = (-3, -2, -1, 1, 2, 3)
+    for a, b, c in product(diagonal, repeat=3):
+        for d, e, f in product(off_diagonal, repeat=3):
+            trace = a + b + c
+            minors = a * b + a * c + b * c - d * d - e * e - f * f
+            det = a * (b * c - f * f) - d * (d * c - f * e) + e * (d * f - b * e)
+            roots = [x for x in range(-12, 13) if x ** 3 - trace * x * x + minors * x - det == 0]
+            if len(roots) == 3:
+                found.append((a, b, c, d, e, f))
+    return tuple(found)
+
+
+def _permuted_symmetric(matrices) -> tuple[tuple[int, ...], ...]:
+    """대칭행렬마다 PᵀAP(모든 순열 P)를 펼친다. 대칭성과 고윳값이 유지된다."""
+    result = []
+    for matrix in matrices:
+        n = matrix.rows
+        for perm in permutations(range(n)):
+            result.append(tuple(matrix.extract(list(perm), list(perm))))
+    return _unique(result)
+
+
+@lru_cache(maxsize=2)
+def _symmetric_candidates(size: int) -> Candidates:
+    blocks = []
+    for d, b in _INTEGER_SPECTRUM_BLOCKS:
+        for a in range(-3, 4):
+            blocks.append((a, b, d))
+    if size == 2:
+        return {"정수 스펙트럼 블록": _permuted_symmetric(Matrix([[a, b], [b, a - d]]) for a, b, d in blocks)}
+    block_plus_scalar = []
+    for a, b, d in blocks:
+        m = math.isqrt(d * d + 4 * b * b)
+        block_eigenvalues = {(2 * a - d + m) // 2, (2 * a - d - m) // 2}
+        for e in range(-3, 4):
+            if e not in block_eigenvalues:  # 고윳값이 모두 단순
+                block_plus_scalar.append(Matrix([[a, b, 0], [b, a - d, 0], [0, 0, e]]))
+    dense = (Matrix([[a, d, e], [d, b, f], [e, f, c]]) for a, b, c, d, e, f in _dense_integer_spectrum_3x3())
+    return {"블록 ⊕ 스칼라": _permuted_symmetric(block_plus_scalar), "조밀": _permuted_symmetric(dense)}
+
+
+def _small_integer_spectrum_symmetric(rows: int, cols: int, rng: Random, *, mode: str = "legacy",
+                                      allowed: frozenset[int] | None = None) -> Any:
+    """정수 고윳값을 가진 작은 대칭행렬 (2x2 / 3x3).
+
+    legacy: [[d, b], [b, d]] 블록 (고윳값 d±b).
+    extended: 판별식이 제곱수인 [[a, b], [b, c]] 블록으로 대각 원소가 달라도
+    고윳값이 정수다. 3x3은 블록 ⊕ 스칼라(스칼라는 블록 고윳값과 겹치지 않음)
+    또는 비대각이 모두 0이 아닌 조밀한 후보 중 하나다. 어느 쪽이든
+    고윳값이 모두 단순(중복도 1)이다.
+    """
+    if rows != cols or rows not in (2, 3):
+        raise ParameterSamplingError("small_integer_spectrum_symmetric는 2x2/3x3만 지원합니다.")
+    if mode != "legacy":
+        return _pick_extended("small_integer_spectrum_symmetric", _symmetric_candidates(rows),
+                              rows, cols, rng, allowed)
+    result = sp.zeros(rows)
+    diagonal = rng.randint(-2, 2)
+    off_diagonal = rng.choice((-2, -1, 1, 2))
+    result[0, 0] = result[1, 1] = diagonal
+    result[0, 1] = result[1, 0] = off_diagonal
+    if rows == 3:
+        result[2, 2] = rng.randint(-3, 3)
+    permutation = rng.sample(range(rows), rows)
+    return result.extract(permutation, permutation)
 
 
 def _elementary_matrix(rows: int, cols: int, rng: Random) -> Any:
@@ -1037,11 +1758,7 @@ def _family(spec: ParameterSpec, rng: Random, allowed: set[str], default: str) -
 
 
 def _coefficient_spec(spec: ParameterSpec) -> ParameterSpec:
-    # TODO[LA-D019] _coefficient_spec 구현
-    # 1. 계수 옵션 전달 방식의 참고 지점.
-    # 2. 선형대수는 주로 matrix/vector 원소를 사용하므로 이 함수만 바꾸면 해결된다고 가정하지 않는다.
-    # 3. 미적분 등 다른 과목의 기본값은 보존한다.
-    raise NotImplementedError("TODO[LA-D019]: _coefficient_spec")
+    return _scalar_options(spec, "coefficient")
 
 
 def _coeff(spec: ParameterSpec, rng: Random, *, nonzero: bool = False) -> Any:
@@ -1329,3 +2046,22 @@ SYMBOLIC_DERIVED_FUNCTIONS = {
     'sin':sp.sin, 'cos':sp.cos, 'exp':sp.exp, 'log':sp.log, 'sqrt':sp.sqrt,
     'Abs':sp.Abs, 'diff':sp.diff,
 }
+
+
+def step1_seed_allowed(template, seed: int) -> bool:
+    """비싼 고유값 계산에 앞서 정수 고유값이 있는 표본을 선택한다.
+
+    네 유형에만 적용하는 연습용 정책이다. 난수 생성 규칙을 바꾸지 않으므로
+    같은 템플릿과 실제 seed로 기존 생성기를 호출해 결과를 재현할 수 있다.
+    """
+    if template.classification.problem_type not in {
+        "eigenvalue_calculation", "matrix_diagonalization",
+        "orthogonal_diagonalization_calculation", "spectral_decomposition_calculation"
+    }:
+        return True
+    # 2·3차 정수 행렬의 특성다항식이 유리수 범위에서 일차식으로 분해되는지 본다.
+    try:
+        a = sample_parameters(template.parameters, seed=seed)["A"]
+        return all(f.degree() == 1 for f, _ in a.charpoly().factor_list()[1])
+    except ParameterSamplingError:
+        return False

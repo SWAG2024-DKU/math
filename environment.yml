@@ -1,22 +1,47 @@
-name: math-kb
-
+# 전체 개발 환경입니다. 기존 Conda 환경과 구별되도록 이름을 달리했습니다.
+# 예를 들어 >=0.115,<1은 0.115 이상이면서 1 미만인 버전을 허용합니다.
+name: math_problem_platform
 dependencies:
+  # Conda가 먼저 Python과 pip를 준비합니다.
   - python=3.13
   - pip
+  # 아래 들여쓰기된 패키지는 pip가 설치합니다. 공백 개수를 유지하세요.
   - pip:
-      - psycopg[binary]>=3.1,<4
+      # FastAPI로 문제 조회·제출 같은 HTTP API를 구성합니다.
+      - fastapi>=0.115,<1
+      # Uvicorn은 FastAPI 앱을 실행합니다. standard는 추가 실행 도구를 함께 설치합니다.
+      - uvicorn[standard]>=0.30,<1
+      # Supabase 인증·파일 서비스 등에 HTTP 요청을 보냅니다.
+      - httpx>=0.27,<1
+      # Python에서 PostgreSQL을 사용합니다. binary는 미리 빌드된 구성 요소를 설치합니다.
+      - psycopg[binary]>=3.2,<4
+      # 문제와 답안 JSON이 정해진 자료형과 구조에 맞는지 검사합니다.
+      - pydantic>=2.9,<3
+      # 설정을 자료형에 맞춰 관리할 때 사용합니다. 현재 config.py는 dotenv를 직접 사용합니다.
+      - pydantic-settings>=2,<3
+      # 로컬 .env 파일의 값을 Python에서 환경변수로 읽습니다.
       - python-dotenv>=1,<2
-      - pydantic>=2,<3
-      - numpy
-      - pandas
-      - openpyxl
-      - transformers
-      - sentence-transformers
-      - pgvector
-      - pytest>=8,<10
+      # 분수와 행렬을 기호로 계산합니다. 예를 들어 행렬식과 RREF를 검산합니다.
       - sympy>=1.13,<2
+      # 수치 배열과 임베딩 벡터를 다룹니다.
+      - numpy>=2.1,<3
+      # 문장 틀에 숫자나 행렬을 넣어 실제 문제 문장을 만듭니다.
       - jinja2>=3.1,<4
-      
-
-
-
+      # 향후 문제 생성 작업을 백그라운드에서 처리할 도구입니다.
+      - celery[redis]>=5.4,<6
+      # Redis에 접속하는 Python 패키지입니다. Redis 서버는 따로 실행해야 합니다.
+      - redis>=5,<6
+      # 자동 테스트를 모아서 실행합니다. STEP 0만 점검할 때는 unittest도 가능합니다.
+      - pytest>=8,<10
+      # 비동기 함수의 완료를 기다리는 테스트를 지원합니다.
+      - pytest-asyncio>=0.24,<2
+      # 표 형태의 데이터와 집계 결과를 처리합니다.
+      - pandas
+      # 엑셀 파일을 읽고 쓰는 도구입니다.
+      - openpyxl
+      # 모델과 토크나이저를 불러올 때 사용합니다.
+      - transformers
+      # 개념 설명을 의미 검색용 벡터로 변환합니다.
+      - sentence-transformers
+      # Python과 PostgreSQL 사이에서 벡터를 다룹니다. DB 확장은 별도로 준비합니다.
+      - pgvector

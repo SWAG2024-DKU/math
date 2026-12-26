@@ -5,6 +5,7 @@ is idempotent; every other Rule remains semantically identical.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 import argparse
 import json
 from pathlib import Path
@@ -60,18 +61,85 @@ ADVANCED = {
 
 
 def upgrade(catalog: dict) -> dict:
-    # TODO[LA-D020] upgrade 구현
-    # 1. 현재 parameter_spec 전체 교체, constraints 초기화, status/notes 강제 설정이 검수 정보를 지울 수 있다.
-    # 2. 최초 활성화와 다양성 갱신을 분리하고 기존 사용자 수정/검수 이력을 보존한다.
-    # 3. ADVANCED 설정은 새 Python 정책과 중복 정의하지 않는다.
-    raise NotImplementedError("TODO[LA-D020]: upgrade")
+    if catalog.get('subject_id') != 'linear_algebra':
+        raise ValueError('Only linear_algebra catalogs are supported')
+    updated = deepcopy(catalog)
+    encountered = set()
+    for rule in updated['rules']:
+        kind = rule['problem_type']
+        if kind not in ADVANCED:
+            continue
+        if kind in encountered:
+            raise ValueError(f'Duplicate problem_type: {kind}')
+        encountered.add(kind)
+        if rule["status"] != "draft_auto" or rule.get("executable"):
+            continue
+        item = ADVANCED[kind]
+        if item["formula"] not in rule["source_formula_ids"]:
+            raise ValueError(f"{kind}: missing formula {item['formula']}")
+
+        def fill(mapping, key, expected):
+            current = mapping.get(key)
+            if current not in (None, "", []) and current != expected:
+                raise ValueError(f"{kind}.{key}: conflicts with an existing setting")
+            mapping[key] = deepcopy(expected)
+
+        for name, (typ, dims, generator) in item["parameters"].items():
+            spec = rule["parameter_spec"].setdefault(name, {})
+            fill(spec, "type", typ)
+            fill(spec, "generator", generator)
+            for axis, size in dims.items():
+                fill(spec.setdefault("shape", {}), axis, size)
+            spec.setdefault("element_type", "integer")
+            spec.setdefault("element_min", -5)
+            spec.setdefault("element_max", 5)
+            if kind == "complex_inner_product_calculation" and name == "v":
+                parents = spec.setdefault("depends_on", [])
+                if "u" not in parents:
+                    parents.append("u")
+        construction = rule["construction"]
+        for name in item["parameters"]:
+            if name not in construction["required_objects"]:
+                construction["required_objects"].append(name)
+        if not construction.get("text_templates"):
+            construction["text_templates"] = [item["text"]]
+        fill(construction, "builder_expression", item["expression"])
+        fill(rule, "primary_formula_id", item["formula"])
+        fill(rule["answer_spec"], "expression", item["expression"])
+        rule["answer_spec"].setdefault("canonicalization", "simplify")
+        validators = rule["validation"]["validators"]
+        if item["validator"] not in validators:
+            validators.append(item["validator"])
+        rule["manual_review_required"] = True
+        rule["executable"] = True
+    if encountered != set(ADVANCED):
+        raise ValueError(f'Missing problem types: {sorted(set(ADVANCED)-encountered)}')
+    catalog["rules"] = updated["rules"]
+    return catalog
 
 
 def main() -> None:
-    # TODO[LA-D021] main 구현
-    # 1. 이미 검수된 카탈로그에 활성화 스크립트를 재실행할 때 무엇이 바뀌는지 dry-run/백업/변경 보고를 제공한다.
-    # 2. 신규 후보에 자동 승인 플래그를 부여하지 않는다.
-    raise NotImplementedError("TODO[LA-D021]: main")
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--input', type=Path, default=Path('data/generation_rules/linear_algebra.json'))
+    parser.add_argument('--output', type=Path, default=Path('data/generation_rules/linear_algebra.json'))
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    data = json.loads(args.input.read_text(encoding='utf-8'))
+    original = deepcopy(data)
+    upgrade(data)
+    changed = [r["problem_type"] for r, prior in zip(data["rules"], original["rules"]) if r != prior]
+    print(f"{len(changed)} changed: {', '.join(changed)}")
+    if args.dry_run or (not changed and args.output.resolve() == args.input.resolve()):
+        return
+    if args.output.resolve() == args.input.resolve() and args.output.exists():
+        backup = args.output.with_suffix('.json.before-advanced-ready.bak')
+        if not backup.exists():
+            backup.write_bytes(args.output.read_bytes())
+    from scripts.problems.common.generate_generation_rules import _atomic_write_text
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_text(args.output, json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
 
 
 if __name__ == '__main__':

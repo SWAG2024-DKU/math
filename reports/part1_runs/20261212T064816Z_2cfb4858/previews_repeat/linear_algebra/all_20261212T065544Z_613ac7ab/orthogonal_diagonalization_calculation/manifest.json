@@ -1,0 +1,43 @@
+{
+  "purpose": "temporary_human_review",
+  "publishable": false,
+  "subject_id": "linear_algebra",
+  "template_id": "linear_algebra.la_05_eigenvalues_diagonalization.la.eigen.symmetric_diagonalization.orthogonal_diagonalization_calculation.v1",
+  "template_file": "\\\\?\\E:\\CODESTORE\\data_scienceProjects\\math_problem_platform\\reports\\part1_runs\\20261212T064816Z_2cfb4858\\candidates\\b\\templates\\linear_algebra\\la_05_eigenvalues_diagonalization\\la.eigen.symmetric_diagonalization__orthogonal_diagonalization_calculation.json",
+  "template_sha256": "b8033856607d2aa08417a1d6add9f26eecae55c0d7938d2c883702a3e7b62bb7",
+  "seed_start": 17,
+  "requested_count": 3,
+  "timeout_seconds": 120.0,
+  "results": [
+    {
+      "requested_seed": 17,
+      "actual_seed": 29,
+      "passed": true,
+      "attempts": 13,
+      "duplicate_retries": 0,
+      "file": "start_17_actual_29.json"
+    },
+    {
+      "requested_seed": 30,
+      "actual_seed": 33,
+      "passed": true,
+      "attempts": 4,
+      "duplicate_retries": 0,
+      "file": "start_30_actual_33.json"
+    },
+    {
+      "requested_seed": 34,
+      "actual_seed": 42,
+      "passed": true,
+      "attempts": 9,
+      "duplicate_retries": 0,
+      "file": "start_34_actual_42.json"
+    }
+  ],
+  "succeeded": 3,
+  "failed": 0,
+  "timed_out": 0,
+  "not_run": 0,
+  "policy_version": "1.0.0",
+  "candidate_rule_catalog_sha256": "f99bd76d2b2eaac0aa35c1738cc416c110bb096124a3db5b449a790de1427388"
+}

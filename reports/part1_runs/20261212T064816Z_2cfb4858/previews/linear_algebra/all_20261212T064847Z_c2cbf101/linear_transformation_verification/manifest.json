@@ -1,0 +1,43 @@
+{
+  "purpose": "temporary_human_review",
+  "publishable": false,
+  "subject_id": "linear_algebra",
+  "template_id": "linear_algebra.la_03_linear_transformations_determinants.la.transformation.linear_test.linear_transformation_verification.v1",
+  "template_file": "\\\\?\\E:\\CODESTORE\\data_scienceProjects\\math_problem_platform\\reports\\part1_runs\\20261212T064816Z_2cfb4858\\candidates\\a\\templates\\linear_algebra\\la_03_linear_transformations_determinants\\la.transformation.linear_test__linear_transformation_verification.json",
+  "template_sha256": "ee49e7b099cd7a5a011ecefef54f14f2f29dee54361cff1d7aa0c7e51d91673f",
+  "seed_start": 17,
+  "requested_count": 3,
+  "timeout_seconds": 120.0,
+  "results": [
+    {
+      "requested_seed": 17,
+      "actual_seed": 17,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_17_actual_17.json"
+    },
+    {
+      "requested_seed": 18,
+      "actual_seed": 18,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_18_actual_18.json"
+    },
+    {
+      "requested_seed": 19,
+      "actual_seed": 19,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_19_actual_19.json"
+    }
+  ],
+  "succeeded": 3,
+  "failed": 0,
+  "timed_out": 0,
+  "not_run": 0,
+  "policy_version": "1.0.0",
+  "candidate_rule_catalog_sha256": "f99bd76d2b2eaac0aa35c1738cc416c110bb096124a3db5b449a790de1427388"
+}

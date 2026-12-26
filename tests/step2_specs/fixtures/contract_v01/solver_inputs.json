@@ -1,0 +1,2865 @@
+{
+  "algebraic_expansion_verification": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -2,
+          4,
+          0
+        ],
+        [
+          -3,
+          -4,
+          -1
+        ]
+      ],
+      "B": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          -2,
+          4,
+          -4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "inner_dimension_match",
+          "description": "앞 행렬의 열 개수와 뒤 행렬의 행 개수가 완벽히 일치해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "matrix_inner_dimensions_equal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.multiplication",
+          "formula_id": "matrix_multiplication",
+          "latex": "c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}"
+        },
+        {
+          "concept_id": "la.matrix.multiplication",
+          "formula_id": "non_commutative",
+          "latex": "AB \\neq BA"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.dot_product"
+      ]
+    }
+  },
+  "basis_verification": {
+    "inputs": {
+      "V": [
+        [
+          1,
+          -1,
+          0,
+          -1,
+          -3
+        ],
+        [
+          3,
+          5,
+          -1,
+          -4,
+          -5
+        ],
+        [
+          -2,
+          1,
+          1,
+          -1,
+          3
+        ],
+        [
+          0,
+          5,
+          5,
+          1,
+          -3
+        ],
+        [
+          3,
+          -5,
+          -3,
+          -2,
+          -3
+        ]
+      ],
+      "n": 5
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "dimension_matching",
+          "description": "부분공간의 차원이 k일 때 검사할 집합의 벡터 개수가 반드시 k개여야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "vector_count_equals_dimension",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.basis",
+          "formula_id": "basis_conditions",
+          "latex": "\\text{Span}(B) = H \\land \\text{LinearIndependent}(B)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "block_matrix_determinant": {
+    "inputs": {
+      "B": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -2,
+          4,
+          0
+        ],
+        [
+          -3,
+          -4,
+          -1
+        ]
+      ],
+      "C": [
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          1,
+          2,
+          -2
+        ],
+        [
+          4,
+          -4,
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "square_diagonal_blocks",
+          "description": "블록 행렬식을 적용하려면 대각 블록 A와 D가 반드시 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "diagonal_blocks_square",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.determinant.triangular_block",
+          "formula_id": "triangular_det",
+          "latex": "\\det(U) = \\prod_{i=1}^{n} u_{ii}"
+        },
+        {
+          "concept_id": "la.determinant.triangular_block",
+          "formula_id": "block_triangular_det",
+          "latex": "\\det \\begin{pmatrix} A & B \\\\ \\mathbf{0} & D \\end{pmatrix} = \\det(A)\\det(D)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "change_of_basis_calculation": {
+    "inputs": {
+      "B": [
+        [
+          4,
+          -3
+        ],
+        [
+          4,
+          -1
+        ]
+      ],
+      "C": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "invertible_basis_matrices",
+          "description": "전이행렬을 구성하는 기저 행렬들은 모두 가역인 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "basis_matrices_invertible",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.change_of_basis",
+          "formula_id": "coordinate_vector",
+          "latex": "[\\mathbf{x}]_{\\mathcal{B}}"
+        },
+        {
+          "concept_id": "la.space.change_of_basis",
+          "formula_id": "transition_matrix",
+          "latex": "P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = P_{\\mathcal{C}}^{-1} P_{\\mathcal{B}}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "column_space_basis": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ],
+        [
+          3,
+          5,
+          -1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "use_original_matrix_columns",
+          "description": "반드시 RREF 연산 전의 원본 행렬에서 열벡터를 추출해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "extract_from_original_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.column_space",
+          "formula_id": "column_space_definition",
+          "latex": "C(A) = \\{A\\mathbf{x} \\mid \\mathbf{x} \\in \\mathbb{R}^n\\}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "compact_svd_approximation": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          4
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "descending_order_singular_values",
+          "description": "외적을 합산하는 스펙트럼 분해 방식을 적용할 때 특이값이 큰 순서대로 내림차순 정렬되어 있어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "singular_values_sorted_descending",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.compact_svd",
+          "formula_id": "truncated_svd_formula",
+          "latex": "A_k = \\sum_{i=1}^{k} \\sigma_i \\mathbf{u}_i \\mathbf{v}_i^T"
+        },
+        {
+          "concept_id": "la.advanced.compact_svd",
+          "formula_id": "eckart_young_mirsky",
+          "latex": "\\min_{\\text{Rank}(B)=k} \\|A - B\\|_F = \\|A - A_k\\|_F = \\sqrt{\\sum_{i=k+1}^{r} \\sigma_i^2}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "complex_inner_product_calculation": {
+    "inputs": {
+      "u": [
+        [
+          "2 + I"
+        ],
+        [
+          "1 + I"
+        ]
+      ],
+      "v": [
+        [
+          -3
+        ],
+        [
+          "1 - 2*I"
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "conjugate_symmetry_in_complex",
+          "description": "복소 내적에서는 교환법칙이 성립하지 않으며 순서를 바꿀 때 켤레 복소수가 튀어나오는 제약을 반영해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "satisfies_conjugate_symmetry",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.complex_space",
+          "formula_id": "conjugate_transpose_def",
+          "latex": "A^* = \\overline{A}^T"
+        },
+        {
+          "concept_id": "la.advanced.complex_space",
+          "formula_id": "complex_inner_product",
+          "latex": "\\langle \\mathbf{u}, \\mathbf{v} \\rangle = \\mathbf{u}^* \\mathbf{v}"
+        },
+        {
+          "concept_id": "la.advanced.complex_space",
+          "formula_id": "unitary_matrix_condition",
+          "latex": "U^* U = I"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "consistency_check": {
+    "inputs": {
+      "Aug": [
+        [
+          2,
+          0,
+          6
+        ],
+        [
+          -2,
+          -1,
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "scan_augmented_column",
+          "description": "해의 존재 유무 판정 시 반드시 첨가행렬의 마지막 열까지 피봇 존재 여부를 스캔해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "check_last_column_pivot",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.rref",
+          "formula_id": "inconsistent_condition",
+          "latex": "[0 \\ 0 \\ \\cdots \\ 0 \\mid d] \\quad (d \\neq 0)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "cramer_rule_solution": {
+    "inputs": {
+      "A": [
+        [
+          -4,
+          5
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "b": [
+        [
+          -1
+        ],
+        [
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "nonzero_determinant_cramer",
+          "description": "분모가 0이 되는 것을 방지하기 위해 반드시 det(A) != 0 이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "determinant_non_zero",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.determinant.cramer",
+          "formula_id": "cramer_rule",
+          "latex": "x_i = \\frac{\\det(A_i(\\mathbf{b}))}{\\det(A)}"
+        },
+        {
+          "concept_id": "la.determinant.cramer",
+          "formula_id": "adjugate_inverse",
+          "latex": "A^{-1} = \\frac{1}{\\det(A)} \\text{adj}(A)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "determinant_by_ero": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "track_ero_changes",
+          "description": "행연산을 수행할 때마다 행렬식의 스케일 변화를 누적 곱셈 변수로 추적해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "track_ero_scaling",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.determinant.ero",
+          "formula_id": "scalar_multiple_det",
+          "latex": "\\det(kA) = k^n \\det(A)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "determinant_cofactor_expansion": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_square_matrix_det",
+          "description": "행렬 A는 반드시 n x n 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.determinant.cofactor",
+          "formula_id": "cofactor_formula",
+          "latex": "C_{ij} = (-1)^{i+j} M_{ij}"
+        },
+        {
+          "concept_id": "la.determinant.cofactor",
+          "formula_id": "laplace_expansion",
+          "latex": "\\det(A) = \\sum_{j=1}^{n} a_{ij} C_{ij}"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "eigenvalue_calculation": {
+    "inputs": {
+      "A": [
+        [
+          2,
+          -4
+        ],
+        [
+          1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "square_matrix_for_eigen",
+          "description": "행렬 A는 반드시 n x n 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.eigenvalue",
+          "formula_id": "eigenvalue_definition",
+          "latex": "A\\mathbf{x} = \\lambda\\mathbf{x}"
+        },
+        {
+          "concept_id": "la.eigen.eigenvalue",
+          "formula_id": "characteristic_equation",
+          "latex": "\\det(A - \\lambda I) = 0"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.identity_matrix",
+        "algebra.polynomial_roots"
+      ]
+    }
+  },
+  "eigenvector_calculation": {
+    "inputs": {
+      "A": [
+        [
+          -2,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "lambda_val": -3
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "no_zero_eigenvector",
+          "description": "도출된 기저 벡터는 절대로 영벡터가 되어서는 안 된다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_nonzero_vector",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.eigenvector",
+          "formula_id": "eigenspace_definition",
+          "latex": "E_\\lambda = N(A - \\lambda I)"
+        },
+        {
+          "concept_id": "la.eigen.eigenvector",
+          "formula_id": "geometric_multiplicity",
+          "latex": "\\dim(E_\\lambda) = n - \\text{Rank}(A - \\lambda I)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "elementary_inverse_calculation": {
+    "inputs": {
+      "E": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "elementary_matrix_dimension",
+          "description": "행렬 A의 행에 연산을 가하려면, E의 차원은 A의 행 개수와 일치하는 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "matching_row_dimension",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.elementary_matrices",
+          "formula_id": "elementary_matrix_multiplication",
+          "latex": "E_k A"
+        },
+        {
+          "concept_id": "la.matrix.elementary_matrices",
+          "formula_id": "elementary_matrix_inverse",
+          "latex": "E_k^{-1}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "elementary_matrix_construction": {
+    "inputs": {
+      "c": 2,
+      "n": 4,
+      "source_row": 2,
+      "target_row": 3
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "elementary_matrix_dimension",
+          "description": "행렬 A의 행에 연산을 가하려면, E의 차원은 A의 행 개수와 일치하는 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "matching_row_dimension",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.elementary_matrices",
+          "formula_id": "elementary_matrix_multiplication",
+          "latex": "E_k A"
+        },
+        {
+          "concept_id": "la.matrix.elementary_matrices",
+          "formula_id": "elementary_matrix_inverse",
+          "latex": "E_k^{-1}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "equation_to_matrix": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "b": [
+        [
+          0
+        ],
+        [
+          -4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "linear_terms_only",
+          "description": "비선형 항(미지수 간의 곱, 제곱, 삼각함수 등)이 존재하지 않는 완전한 일차식 시스템이어야 행렬 매핑이 가능하다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_linear_system",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "matrix_equation",
+          "latex": "A\\mathbf{x} = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "vector_equation",
+          "latex": "x_1\\mathbf{a}_1 + x_2\\mathbf{a}_2 + \\cdots + x_n\\mathbf{a}_n = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "augmented_matrix",
+          "latex": "[A \\mid \\mathbf{b}]"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.linear_equation",
+        "algebra.vector_scalar"
+      ]
+    }
+  },
+  "equivalence_theorem_check": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_square_matrix",
+          "description": "모든 명제들은 오직 정사각행렬일 때만 완벽한 동치 조건을 이룬다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.imt",
+          "formula_id": "imt_conditions",
+          "latex": "A\\text{ 가역} \\iff \\det(A) \\neq 0 \\iff A\\mathbf{x}=\\mathbf{0}\\text{ 자명해} \\iff \\text{RREF}(A)=I_n \\iff \\text{Rank}(A)=n"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "ero_application": {
+    "inputs": {
+      "A": [
+        [
+          -4,
+          -5,
+          4
+        ],
+        [
+          1,
+          -1,
+          -3
+        ],
+        [
+          -3,
+          1,
+          4
+        ]
+      ],
+      "c": 4,
+      "source_row": 0,
+      "target_row": 1
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "nonzero_scale",
+          "description": "스칼라배를 하거나 가산할 때 곱하는 상수는 0이 될 수 없다.",
+          "rule": {
+            "operator": "not_equals",
+            "property": "scale_factor",
+            "value": 0
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_swap",
+          "latex": "R_i \\leftrightarrow R_j"
+        },
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_scale",
+          "latex": "cR_i \\to R_i"
+        },
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_replace",
+          "latex": "R_i + cR_j \\to R_i"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.elimination_method",
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "free_variable_identification": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_consistent",
+          "description": "불능(Inconsistent) 조건에 해당하지 않음이 확인된 상태에서만 전개 가능하다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_consistent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.parametric_solution",
+          "formula_id": "parametric_vector_form",
+          "latex": "\\mathbf{x} = \\mathbf{x}_p + t_1\\mathbf{v}_1 + \\cdots + t_k\\mathbf{v}_k"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "geometric_area_volume_calculation": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "absolute_value_for_volume",
+          "description": "기하학적 면적이나 부피를 구할 때는 부호를 제거하기 위해 반드시 절댓값 처리를 해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "uses_absolute_value_for_volume",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.determinant.geometric",
+          "formula_id": "geometric_volume",
+          "latex": "\\text{Area or Volume} = |\\det(A)|"
+        },
+        {
+          "concept_id": "la.determinant.geometric",
+          "formula_id": "multiplicative_property_det",
+          "latex": "\\det(AB) = \\det(A)\\det(B)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "gram_schmidt_orthogonalization": {
+    "inputs": {
+      "V": [
+        [
+          4,
+          -2
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          2,
+          -4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "linearly_independent_input",
+          "description": "입력되는 초기 벡터 집합은 반드시 선형독립이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "input_vectors_linearly_independent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.gram_schmidt",
+          "formula_id": "gram_schmidt_formula",
+          "latex": "\\mathbf{v}_k = \\mathbf{x}_k - \\sum_{j=1}^{k-1} \\left( \\frac{\\mathbf{x}_k \\cdot \\mathbf{v}_j}{\\mathbf{v}_j \\cdot \\mathbf{v}_j}\\mathbf{v}_j \\right)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "inverse_calculation": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "square_and_nonsingular",
+          "description": "역행렬은 정사각행렬에서만 존재하며, 소거 중 영행이 나타나면 특이행렬로 간주한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "has_no_zero_row_in_rref",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "inverse_definition",
+          "latex": "AA^{-1} = A^{-1}A = I_n"
+        },
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "gauss_jordan_algorithm",
+          "latex": "[A \\mid I_n] \\xrightarrow{\\text{RREF}} [I_n \\mid A^{-1}]"
+        },
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "inverse_product",
+          "latex": "(AB)^{-1} = B^{-1}A^{-1}"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.identity_inverse"
+      ]
+    }
+  },
+  "invertibility_determination": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_square_matrix",
+          "description": "모든 명제들은 오직 정사각행렬일 때만 완벽한 동치 조건을 이룬다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.imt",
+          "formula_id": "imt_conditions",
+          "latex": "A\\text{ 가역} \\iff \\det(A) \\neq 0 \\iff A\\mathbf{x}=\\mathbf{0}\\text{ 자명해} \\iff \\text{RREF}(A)=I_n \\iff \\text{Rank}(A)=n"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "jordan_canonical_form_calculation": {
+    "inputs": {
+      "A": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "recovers_diagonal_if_diagonalizable",
+          "description": "대각화 가능한 행렬에 적용하면 1이 붙은 블록은 생성되지 않고 대각행렬 D 그 자체로 출력되어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "recovers_diagonal_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.jordan_form",
+          "formula_id": "jordan_decomposition_formula",
+          "latex": "A = M J M^{-1}"
+        },
+        {
+          "concept_id": "la.advanced.jordan_form",
+          "formula_id": "generalized_eigenvector_chain",
+          "latex": "(A - \\lambda I)\\mathbf{v}_k = \\mathbf{v}_{k-1}"
+        },
+        {
+          "concept_id": "la.advanced.jordan_form",
+          "formula_id": "jordan_block_structure",
+          "latex": "J_i = \\begin{bmatrix} \\lambda & 1 & 0 \\\\ 0 & \\lambda & 1 \\\\ 0 & 0 & \\lambda \\end{bmatrix}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "kernel_image_calculation": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ],
+        [
+          3,
+          5,
+          -1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "rank_nullity_app_condition",
+          "description": "커널의 차원과 상의 차원을 합하면 반드시 정의역의 전체 차원이 되어야 한다는 랭크-차원 정리가 성립해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "rank_nullity_satisfied",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.transformation.image_kernel",
+          "formula_id": "kernel_definition",
+          "latex": "\\text{Ker}(T) = N(A)"
+        },
+        {
+          "concept_id": "la.transformation.image_kernel",
+          "formula_id": "image_definition",
+          "latex": "\\text{Im}(T) = C(A)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "least_squares_calculation": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          -4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "b": [
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          -4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "linearly_independent_columns_for_normal_eq",
+          "description": "유일한 최소제곱해를 산출하려면 설계행렬 A의 열벡터들이 모두 선형독립이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "columns_linearly_independent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.least_squares",
+          "formula_id": "normal_equation",
+          "latex": "A^T A \\hat{\\mathbf{x}} = A^T \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.ortho.least_squares",
+          "formula_id": "least_squares_solution",
+          "latex": "\\hat{\\mathbf{x}} = (A^T A)^{-1}A^T \\mathbf{b}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "left_null_space_basis": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "transpose_for_left_null",
+          "description": "좌영공간 N(A^T)를 계산할 때는 대상 행렬을 먼저 전치시켜야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "transpose_matrix_for_left_null",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.null_space",
+          "formula_id": "null_space_definition",
+          "latex": "N(A) = \\{\\mathbf{x} \\in \\mathbb{R}^n \\mid A\\mathbf{x} = \\mathbf{0}\\}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "linear_independence_test": {
+    "inputs": {
+      "V": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "pigeonhole_dimension",
+          "description": "벡터 성분의 수 m보다 벡터 개수 k가 더 큰 경우(k > m) 자동 선형종속이다.",
+          "rule": {
+            "operator": "less_or_equal",
+            "property": "vector_count_le_dimension",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.linear_independence",
+          "formula_id": "independence_condition",
+          "latex": "c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0} \\iff c_1=\\dots=c_k=0"
+        }
+      ],
+      "missing_prerequisites": [
+        "la.matrix.homogeneous_system"
+      ]
+    }
+  },
+  "linear_regression_calculation": {
+    "inputs": {
+      "X": [
+        [
+          1,
+          -4
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y": [
+        [
+          6
+        ],
+        [
+          -1
+        ],
+        [
+          8
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "parameter_linear_form",
+          "description": "구해야 하는 파라미터에 대해 1차 선형결합 형태여야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "linear_in_parameters",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.linear_regression",
+          "formula_id": "linear_regression_model",
+          "latex": "X \\boldsymbol{\\beta} = \\mathbf{y}"
+        },
+        {
+          "concept_id": "la.ortho.linear_regression",
+          "formula_id": "regression_parameter_solution",
+          "latex": "\\hat{\\boldsymbol{\\beta}} = (X^T X)^{-1}X^T \\mathbf{y}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "linear_transformation_verification": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "b": [
+        [
+          -1
+        ],
+        [
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "maps_zero_to_zero",
+          "description": "매핑 함수 T의 정의역과 공역은 반드시 유효한 벡터 공간이어야 하며, 임의의 선형변환은 항상 원점을 원점으로 매핑해야 한다 (T(0) = 0).",
+          "rule": {
+            "operator": "equals",
+            "property": "maps_zero_vector",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.transformation.linear_test",
+          "formula_id": "superposition_principle",
+          "latex": "T(c\\mathbf{u} + d\\mathbf{v}) = cT(\\mathbf{u}) + dT(\\mathbf{v})"
+        }
+      ],
+      "missing_prerequisites": [
+        "la.space.vector_space_axiom",
+        "la.vector.linear_combination"
+      ]
+    }
+  },
+  "lu_factorization": {
+    "inputs": {
+      "A": [
+        [
+          -4,
+          5
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "no_row_swaps",
+          "description": "기본 A=LU 분해는 소거 과정 중 행 교환이 발생하지 않을 때만 사용할 수 있으며 교환 시 PA=LU를 사용해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "requires_row_swap",
+            "value": false
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "lu_model",
+          "latex": "A = LU"
+        },
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "forward_substitution",
+          "latex": "L\\mathbf{y} = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "backward_substitution",
+          "latex": "U\\mathbf{x} = \\mathbf{y}"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "matrix_diagonalization": {
+    "inputs": {
+      "A": [
+        [
+          -3,
+          3
+        ],
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "n_linearly_independent_eigenvectors",
+          "description": "n x n 행렬이 대각화되려면 n개의 선형독립인 고유벡터를 확보해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "has_n_linearly_independent_eigenvectors",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.diagonalization",
+          "formula_id": "diagonalization_formula",
+          "latex": "A = P D P^{-1}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "matrix_multiplication": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          -1,
+          "-1/3",
+          3
+        ],
+        [
+          3,
+          -1,
+          1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "inner_dimension_match",
+          "description": "앞 행렬의 열 개수와 뒤 행렬의 행 개수가 완벽히 일치해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "matrix_inner_dimensions_equal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.multiplication",
+          "formula_id": "matrix_multiplication",
+          "latex": "c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}"
+        },
+        {
+          "concept_id": "la.matrix.multiplication",
+          "formula_id": "non_commutative",
+          "latex": "AB \\neq BA"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.dot_product"
+      ]
+    }
+  },
+  "matrix_power_calculation": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -2,
+          4,
+          0
+        ],
+        [
+          -3,
+          -4,
+          -1
+        ]
+      ],
+      "k": 8
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "matrix_must_be_diagonalizable",
+          "description": "초기 행렬 A가 반드시 대각화 가능해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_diagonalizable",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.powers",
+          "formula_id": "matrix_power_formula",
+          "latex": "A^k = P D^k P^{-1}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "matrix_rank_property": {
+    "inputs": {
+      "m": 5,
+      "n": 4
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "any_matrix_shape",
+          "description": "정사각행렬뿐만 아니라 행과 크기가 다른 임의의 직사각행렬(m x n)에 대해서도 정의된다[cite: 2, 3].",
+          "rule": {
+            "operator": "equals",
+            "property": "matrix_defined_for_any_shape",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.rank",
+          "formula_id": "rank_definition_pivot",
+          "latex": "\\text{Rank}(A) = \\text{number of pivot positions in } \\text{RREF}(A)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "matrix_to_vector_equation": {
+    "inputs": {
+      "A": [
+        [
+          "-2/3",
+          -1
+        ],
+        [
+          3,
+          -3
+        ]
+      ],
+      "b": [
+        [
+          -2
+        ],
+        [
+          "1/3"
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "linear_terms_only",
+          "description": "비선형 항(미지수 간의 곱, 제곱, 삼각함수 등)이 존재하지 않는 완전한 일차식 시스템이어야 행렬 매핑이 가능하다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_linear_system",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "matrix_equation",
+          "latex": "A\\mathbf{x} = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "vector_equation",
+          "latex": "x_1\\mathbf{a}_1 + x_2\\mathbf{a}_2 + \\cdots + x_n\\mathbf{a}_n = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.system_form",
+          "formula_id": "augmented_matrix",
+          "latex": "[A \\mid \\mathbf{b}]"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.linear_equation",
+        "algebra.vector_scalar"
+      ]
+    }
+  },
+  "norm_distance_calculation": {
+    "inputs": {
+      "u": [
+        [
+          6
+        ],
+        [
+          2
+        ]
+      ],
+      "v": [
+        [
+          -5
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "same_dimension_euclidean",
+          "description": "유클리드 공간 R^n에서 두 벡터는 반드시 동일한 차원인 n x 1 열벡터여야 내적 연산이 정의된다.",
+          "rule": {
+            "operator": "equals",
+            "property": "vector_dimensions_equal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.norm_distance",
+          "formula_id": "dot_product",
+          "latex": "\\mathbf{u} \\cdot \\mathbf{v} = \\mathbf{u}^T \\mathbf{v}"
+        },
+        {
+          "concept_id": "la.ortho.norm_distance",
+          "formula_id": "norm_and_distance",
+          "latex": "\\|\\mathbf{u}\\| = \\sqrt{\\mathbf{u} \\cdot \\mathbf{u}}, \\quad \\text{dist}(\\mathbf{u}, \\mathbf{v}) = \\|\\mathbf{u} - \\mathbf{v}\\|"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.scalar_multiplication",
+        "algebra.vector_addition"
+      ]
+    }
+  },
+  "null_space_basis": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "transpose_for_left_null",
+          "description": "좌영공간 N(A^T)를 계산할 때는 대상 행렬을 먼저 전치시켜야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "transpose_matrix_for_left_null",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.null_space",
+          "formula_id": "null_space_definition",
+          "latex": "N(A) = \\{\\mathbf{x} \\in \\mathbb{R}^n \\mid A\\mathbf{x} = \\mathbf{0}\\}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "orthogonal_complement_calculation": {
+    "inputs": {
+      "W": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "use_basis_for_complement",
+          "description": "부분공간 W에 직교하는 벡터를 구할 때 W의 기저 벡터들과의 내적이 0이 되는지 검증하면 충분하다.",
+          "rule": {
+            "operator": "equals",
+            "property": "test_against_basis",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.complement",
+          "formula_id": "orthogonal_complement_def",
+          "latex": "W^\\perp = \\{\\mathbf{z} \\in \\mathbb{R}^n \\mid \\mathbf{z} \\cdot \\mathbf{w} = 0 \\text{ for all } \\mathbf{w} \\in W \\}"
+        },
+        {
+          "concept_id": "la.ortho.complement",
+          "formula_id": "fundamental_subspaces_orthogonality",
+          "latex": "N(A) = C(A^T)^\\perp, \\quad N(A^T) = C(A)^\\perp"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "orthogonal_diagonalization_calculation": {
+    "inputs": {
+      "A": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_real_symmetric",
+          "description": "연산 대상 행렬은 반드시 실수 대칭행렬(A = A^T)이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_real_symmetric",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.symmetric_diagonalization",
+          "formula_id": "orthogonal_diagonalization_formula",
+          "latex": "A = Q D Q^T, \\quad Q^{-1} = Q^T"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "orthogonal_projection_calculation": {
+    "inputs": {
+      "a": [
+        [
+          -5
+        ],
+        [
+          4
+        ]
+      ],
+      "b": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "orthogonal_basis_required_for_simple_formula",
+          "description": "단순 성분별 합산 형태의 사영 공식을 쓰려면 투영 기준이 되는 부분공간의 기저가 반드시 서로 직교해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "basis_is_orthogonal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.projection",
+          "formula_id": "orthogonal_projection_formula",
+          "latex": "\\hat{\\mathbf{b}} = \\frac{\\mathbf{b} \\cdot \\mathbf{u}_1}{\\mathbf{u}_1 \\cdot \\mathbf{u}_1}\\mathbf{u}_1 + \\cdots + \\frac{\\mathbf{b} \\cdot \\mathbf{u}_p}{\\mathbf{u}_p \\cdot \\mathbf{u}_p}\\mathbf{u}_p"
+        },
+        {
+          "concept_id": "la.ortho.projection",
+          "formula_id": "projection_matrix",
+          "latex": "P = A(A^T A)^{-1}A^T"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "orthonormal_verification": {
+    "inputs": {
+      "Q": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "no_zero_vector_in_orthonormal",
+          "description": "영벡터는 크기를 1로 만들 수 없으므로 정규직교집합에 포함될 수 없다.",
+          "rule": {
+            "operator": "equals",
+            "property": "contains_no_zero_vector",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.orthonormal_set",
+          "formula_id": "orthonormal_condition",
+          "latex": "\\mathbf{u}_i \\cdot \\mathbf{u}_j = \\begin{cases} 0 & (i \\neq j) \\\\ 1 & (i = j) \\end{cases}"
+        },
+        {
+          "concept_id": "la.ortho.orthonormal_set",
+          "formula_id": "orthogonal_matrix_property",
+          "latex": "Q^T Q = I"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "parametric_solution_extraction": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ],
+      "b": [
+        [
+          0
+        ],
+        [
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_consistent",
+          "description": "불능(Inconsistent) 조건에 해당하지 않음이 확인된 상태에서만 전개 가능하다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_consistent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.parametric_solution",
+          "formula_id": "parametric_vector_form",
+          "latex": "\\mathbf{x} = \\mathbf{x}_p + t_1\\mathbf{v}_1 + \\cdots + t_k\\mathbf{v}_k"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "pca_calculation": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "mean_centering_required",
+          "description": "공분산을 계산하기 전 모든 데이터의 각 피처에 대해 평균을 0으로 맞추는 중심화 전처리를 수행해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_mean_centered",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.pca",
+          "formula_id": "covariance_matrix_formula",
+          "latex": "S = \\frac{1}{n-1} X^T X"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "positive_definite_test": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          -2,
+          4
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "matrix_must_be_symmetric_for_pd",
+          "description": "해당 판정법들은 행렬 A가 실수 대칭행렬일 때만 성립한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_real_symmetric",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.positive_definite",
+          "formula_id": "positive_definite_definition",
+          "latex": "\\mathbf{x}^T A \\mathbf{x} > 0 \\quad (\\forall \\mathbf{x} \\neq \\mathbf{0})"
+        },
+        {
+          "concept_id": "la.eigen.positive_definite",
+          "formula_id": "principal_minor_criterion",
+          "latex": "\\Delta_k > 0 \\quad (k = 1, \\dots, n)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "pseudoinverse_calculation": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          0
+        ],
+        [
+          -3,
+          1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "recovers_standard_inverse_when_invertible",
+          "description": "가역인 정사각행렬에 적용하면 본래의 역행렬과 100% 일치해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "recovers_inverse",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.pseudoinverse",
+          "formula_id": "pseudoinverse_formula",
+          "latex": "A^+ = V \\Sigma^+ U^T"
+        },
+        {
+          "concept_id": "la.advanced.pseudoinverse",
+          "formula_id": "least_squares_pseudoinverse",
+          "latex": "\\hat{\\mathbf{x}} = A^+ \\mathbf{b}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "qr_factorization_calculation": {
+    "inputs": {
+      "A": [
+        [
+          4,
+          -2
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          2,
+          -4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "linearly_independent_columns_qr",
+          "description": "축소된 QR 분해를 수행하려면 행렬 A의 모든 열벡터가 선형독립이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "columns_linearly_independent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.ortho.qr_decomposition",
+          "formula_id": "qr_factorization",
+          "latex": "A = QR, \\quad Q^T Q = I"
+        },
+        {
+          "concept_id": "la.ortho.qr_decomposition",
+          "formula_id": "r_matrix_calculation",
+          "latex": "R = Q^T A, \\quad r_{ij} = \\mathbf{q}_i \\cdot \\mathbf{a}_j \\ (i \\le j)"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "quadratic_form_transformation": {
+    "inputs": {
+      "A": [
+        [
+          -2,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          -1,
+          1,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "matrix_must_be_symmetric_for_quadratic",
+          "description": "중앙 행렬 A는 반드시 대칭행렬(a_ij = a_ji)로 세팅되어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_symmetric_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.quadratic_forms",
+          "formula_id": "quadratic_form_definition",
+          "latex": "Q(\\mathbf{x}) = \\mathbf{x}^T A \\mathbf{x} = \\sum_{i,j} a_{ij} x_i x_j"
+        },
+        {
+          "concept_id": "la.eigen.quadratic_forms",
+          "formula_id": "principal_axes_theorem",
+          "latex": "Q(\\mathbf{y}) = \\lambda_1 y_1^2 + \\cdots + \\lambda_n y_n^2"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "rank_calculation": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          -2,
+          -4
+        ],
+        [
+          6,
+          5,
+          5
+        ],
+        [
+          2,
+          4,
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "any_matrix_shape",
+          "description": "정사각행렬뿐만 아니라 행과 크기가 다른 임의의 직사각행렬(m x n)에 대해서도 정의된다[cite: 2, 3].",
+          "rule": {
+            "operator": "equals",
+            "property": "matrix_defined_for_any_shape",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.rank",
+          "formula_id": "rank_definition_pivot",
+          "latex": "\\text{Rank}(A) = \\text{number of pivot positions in } \\text{RREF}(A)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "rank_nullity_calculation": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "match_domain_dimension",
+          "description": "우변의 차원으로 열의 개수 n을 정확히 매핑해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "use_column_count_for_domain",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.rank_nullity",
+          "formula_id": "rank_nullity_formula",
+          "latex": "\\text{Rank}(A) + \\dim(N(A)) = n"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "ref_identification": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1,
+          0
+        ],
+        [
+          -1,
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5,
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "nonzero_scale",
+          "description": "스칼라배를 하거나 가산할 때 곱하는 상수는 0이 될 수 없다.",
+          "rule": {
+            "operator": "not_equals",
+            "property": "scale_factor",
+            "value": 0
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_swap",
+          "latex": "R_i \\leftrightarrow R_j"
+        },
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_scale",
+          "latex": "cR_i \\to R_i"
+        },
+        {
+          "concept_id": "la.matrix.ero_ref",
+          "formula_id": "ero_replace",
+          "latex": "R_i + cR_j \\to R_i"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.elimination_method",
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "row_space_basis": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "transpose_row_vectors",
+          "description": "추출한 행벡터들을 열벡터 형식으로 전치 처리하여 통일해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "transpose_output_vectors",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.row_space",
+          "formula_id": "row_space_definition",
+          "latex": "C(A^T) = \\{\\mathbf{y}^T A \\mid \\mathbf{y} \\in \\mathbb{R}^m\\}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "rref_calculation": {
+    "inputs": {
+      "A": [
+        [
+          4,
+          -6,
+          6,
+          2
+        ],
+        [
+          -5,
+          2,
+          -3,
+          0
+        ],
+        [
+          -1,
+          2,
+          -2,
+          3
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "scan_augmented_column",
+          "description": "해의 존재 유무 판정 시 반드시 첨가행렬의 마지막 열까지 피봇 존재 여부를 스캔해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "check_last_column_pivot",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [],
+      "missing_prerequisites": []
+    }
+  },
+  "singular_matrix_identification": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "square_and_nonsingular",
+          "description": "역행렬은 정사각행렬에서만 존재하며, 소거 중 영행이 나타나면 특이행렬로 간주한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "has_no_zero_row_in_rref",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "inverse_definition",
+          "latex": "AA^{-1} = A^{-1}A = I_n"
+        },
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "gauss_jordan_algorithm",
+          "latex": "[A \\mid I_n] \\xrightarrow{\\text{RREF}} [I_n \\mid A^{-1}]"
+        },
+        {
+          "concept_id": "la.matrix.inverse_gauss_jordan",
+          "formula_id": "inverse_product",
+          "latex": "(AB)^{-1} = B^{-1}A^{-1}"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.identity_inverse"
+      ]
+    }
+  },
+  "solve_by_lu": {
+    "inputs": {
+      "A": [
+        [
+          -4,
+          5
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "b": [
+        [
+          -1
+        ],
+        [
+          -2
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "no_row_swaps",
+          "description": "기본 A=LU 분해는 소거 과정 중 행 교환이 발생하지 않을 때만 사용할 수 있으며 교환 시 PA=LU를 사용해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "requires_row_swap",
+            "value": false
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "lu_model",
+          "latex": "A = LU"
+        },
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "forward_substitution",
+          "latex": "L\\mathbf{y} = \\mathbf{b}"
+        },
+        {
+          "concept_id": "la.matrix.lu_decomposition",
+          "formula_id": "backward_substitution",
+          "latex": "U\\mathbf{x} = \\mathbf{y}"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.matrix_types"
+      ]
+    }
+  },
+  "span_membership_test": {
+    "inputs": {
+      "V": [
+        [
+          3,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      "b": [
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "consistent_augmented_matrix",
+          "description": "첨가행렬 [A | b]의 RREF 변환 시 불능 조건이 검출되지 않아야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_consistent",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.span",
+          "formula_id": "span_definition",
+          "latex": "\\text{Span}(S) = \\{c_1\\mathbf{v}_1 + \\cdots + c_k\\mathbf{v}_k \\mid c_i \\in \\mathbb{R}\\}"
+        },
+        {
+          "concept_id": "la.space.span",
+          "formula_id": "membership_test",
+          "latex": "A\\mathbf{c} = \\mathbf{b} \\text{ 의 해 존재성}"
+        }
+      ],
+      "missing_prerequisites": [
+        "la.vector.linear_combination"
+      ]
+    }
+  },
+  "spectral_decomposition_calculation": {
+    "inputs": {
+      "A": [
+        [
+          4,
+          -3
+        ],
+        [
+          -3,
+          4
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "orthonormal_basis_for_spectral",
+          "description": "고유벡터 집합은 반드시 크기가 1인 정규직교 기저로 구성되어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "basis_is_orthonormal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.eigen.spectral_theorem",
+          "formula_id": "spectral_decomposition_formula",
+          "latex": "A = \\lambda_1 (\\mathbf{q}_1 \\mathbf{q}_1^T) + \\cdots + \\lambda_n (\\mathbf{q}_n \\mathbf{q}_n^T)"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "standard_matrix_derivation": {
+    "inputs": {
+      "images": [
+        [
+          "-2/3",
+          -1
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -2,
+          "1/3"
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "use_standard_basis",
+          "description": "표준행렬을 구성할 때는 반드시 정의역의 표준기저벡터를 T에 통과시킨 결과물들을 순서대로 열벡터로 배치해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "uses_standard_basis",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.transformation.matrix",
+          "formula_id": "standard_matrix_definition",
+          "latex": "A = [T(\\mathbf{e}_1) \\ T(\\mathbf{e}_2) \\ \\cdots \\ T(\\mathbf{e}_n)]"
+        },
+        {
+          "concept_id": "la.transformation.matrix",
+          "formula_id": "composition_matrix",
+          "latex": "T_2(T_1(\\mathbf{x})) \\iff (A_2 A_1)\\mathbf{x}"
+        }
+      ],
+      "missing_prerequisites": [
+        "calculus.composition"
+      ]
+    }
+  },
+  "subspace_verification": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -3
+        ]
+      ],
+      "b": [
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "non_empty_and_linear",
+          "description": "집합 H는 공집합이 아니어야 하며, 0이 아닌 상수항이나 비선형 항이 포함되어 있지 않아야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_homogeneous_linear_set",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.space.subspace_test",
+          "formula_id": "subspace_conditions",
+          "latex": "\\mathbf{0} \\in H, \\; \\mathbf{u}+\\mathbf{v} \\in H, \\; c\\mathbf{u} \\in H"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.set_closure",
+        "la.space.vector_space_axiom"
+      ]
+    }
+  },
+  "svd_calculation": {
+    "inputs": {
+      "A": [
+        [
+          0,
+          4
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "positive_semi_definite_gram_matrix",
+          "description": "특이값을 구하기 위한 A^T A는 양의 반정부호 대칭행렬이므로 고윳값은 항상 0 이상의 실수여야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_positive_semi_definite",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.advanced.svd",
+          "formula_id": "svd_formula",
+          "latex": "A = U \\Sigma V^T"
+        },
+        {
+          "concept_id": "la.advanced.svd",
+          "formula_id": "singular_values_definition",
+          "latex": "\\sigma_i = \\sqrt{\\lambda_i(A^T A)}"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "symmetry_classification": {
+    "inputs": {
+      "A": [
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -3,
+          3,
+          5
+        ],
+        [
+          -1,
+          -4,
+          -5
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_square_for_symmetry",
+          "description": "대칭행렬이나 교대대칭행렬인지 판별하려면 반드시 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.transpose_symmetric",
+          "formula_id": "transpose_product",
+          "latex": "(AB)^T = B^T A^T"
+        },
+        {
+          "concept_id": "la.matrix.transpose_symmetric",
+          "formula_id": "symmetric_matrix",
+          "latex": "A^T = A"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  },
+  "transpose_algebra": {
+    "inputs": {
+      "A": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          -3,
+          0
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    "knowledge": {
+      "conditions": [
+        {
+          "condition_id": "must_be_square_for_symmetry",
+          "description": "대칭행렬이나 교대대칭행렬인지 판별하려면 반드시 정사각행렬이어야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "is_square_matrix",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "concept_id": "la.matrix.transpose_symmetric",
+          "formula_id": "transpose_product",
+          "latex": "(AB)^T = B^T A^T"
+        },
+        {
+          "concept_id": "la.matrix.transpose_symmetric",
+          "formula_id": "symmetric_matrix",
+          "latex": "A^T = A"
+        }
+      ],
+      "missing_prerequisites": []
+    }
+  }
+}

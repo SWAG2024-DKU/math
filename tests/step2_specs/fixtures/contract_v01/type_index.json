@@ -1,0 +1,402 @@
+{
+  "algebraic_expansion_verification": {
+    "answer_type": "expression",
+    "parameters": [
+      "A",
+      "B"
+    ]
+  },
+  "basis_verification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "V",
+      "n"
+    ]
+  },
+  "block_matrix_determinant": {
+    "answer_type": "scalar",
+    "parameters": [
+      "B",
+      "C"
+    ]
+  },
+  "change_of_basis_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "B",
+      "C"
+    ]
+  },
+  "column_space_basis": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "compact_svd_approximation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "complex_inner_product_calculation": {
+    "answer_type": "scalar",
+    "parameters": [
+      "u",
+      "v"
+    ]
+  },
+  "consistency_check": {
+    "answer_type": "single_choice",
+    "parameters": [
+      "Aug"
+    ]
+  },
+  "cramer_rule_solution": {
+    "answer_type": "vector",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "determinant_by_ero": {
+    "answer_type": "scalar",
+    "parameters": [
+      "A"
+    ]
+  },
+  "determinant_cofactor_expansion": {
+    "answer_type": "scalar",
+    "parameters": [
+      "A"
+    ]
+  },
+  "eigenvalue_calculation": {
+    "answer_type": "scalar_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "eigenvector_calculation": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A",
+      "lambda_val"
+    ]
+  },
+  "elementary_inverse_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "E"
+    ]
+  },
+  "elementary_matrix_construction": {
+    "answer_type": "matrix",
+    "parameters": [
+      "c",
+      "n",
+      "source_row",
+      "target_row"
+    ]
+  },
+  "equation_to_matrix": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "equivalence_theorem_check": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A"
+    ]
+  },
+  "ero_application": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A",
+      "c",
+      "source_row",
+      "target_row"
+    ]
+  },
+  "free_variable_identification": {
+    "answer_type": "vector_expression",
+    "parameters": [
+      "A"
+    ]
+  },
+  "geometric_area_volume_calculation": {
+    "answer_type": "scalar",
+    "parameters": [
+      "A"
+    ]
+  },
+  "gram_schmidt_orthogonalization": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "V"
+    ]
+  },
+  "inverse_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "invertibility_determination": {
+    "answer_type": "multiple_choice",
+    "parameters": [
+      "A"
+    ]
+  },
+  "jordan_canonical_form_calculation": {
+    "answer_type": "matrix_pair",
+    "parameters": [
+      "A"
+    ]
+  },
+  "kernel_image_calculation": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "least_squares_calculation": {
+    "answer_type": "vector",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "left_null_space_basis": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "linear_independence_test": {
+    "answer_type": "boolean",
+    "parameters": [
+      "V"
+    ]
+  },
+  "linear_regression_calculation": {
+    "answer_type": "vector",
+    "parameters": [
+      "X",
+      "y"
+    ]
+  },
+  "linear_transformation_verification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "lu_factorization": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "matrix_diagonalization": {
+    "answer_type": "matrix_pair",
+    "parameters": [
+      "A"
+    ]
+  },
+  "matrix_multiplication": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A",
+      "B"
+    ]
+  },
+  "matrix_power_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A",
+      "k"
+    ]
+  },
+  "matrix_rank_property": {
+    "answer_type": "scalar",
+    "parameters": [
+      "m",
+      "n"
+    ]
+  },
+  "matrix_to_vector_equation": {
+    "answer_type": "equation",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "norm_distance_calculation": {
+    "answer_type": "scalar",
+    "parameters": [
+      "u",
+      "v"
+    ]
+  },
+  "null_space_basis": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "orthogonal_complement_calculation": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "W"
+    ]
+  },
+  "orthogonal_diagonalization_calculation": {
+    "answer_type": "matrix_pair",
+    "parameters": [
+      "A"
+    ]
+  },
+  "orthogonal_projection_calculation": {
+    "answer_type": "vector",
+    "parameters": [
+      "a",
+      "b"
+    ]
+  },
+  "orthonormal_verification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "Q"
+    ]
+  },
+  "parametric_solution_extraction": {
+    "answer_type": "vector_expression",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "pca_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "positive_definite_test": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A"
+    ]
+  },
+  "pseudoinverse_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "qr_factorization_calculation": {
+    "answer_type": "matrix_pair",
+    "parameters": [
+      "A"
+    ]
+  },
+  "quadratic_form_transformation": {
+    "answer_type": "expression",
+    "parameters": [
+      "A"
+    ]
+  },
+  "rank_calculation": {
+    "answer_type": "scalar",
+    "parameters": [
+      "A"
+    ]
+  },
+  "rank_nullity_calculation": {
+    "answer_type": "scalar",
+    "parameters": [
+      "A"
+    ]
+  },
+  "ref_identification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A"
+    ]
+  },
+  "row_space_basis": {
+    "answer_type": "vector_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "rref_calculation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A"
+    ]
+  },
+  "singular_matrix_identification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A"
+    ]
+  },
+  "solve_by_lu": {
+    "answer_type": "vector",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "span_membership_test": {
+    "answer_type": "boolean",
+    "parameters": [
+      "V",
+      "b"
+    ]
+  },
+  "spectral_decomposition_calculation": {
+    "answer_type": "matrix_list",
+    "parameters": [
+      "A"
+    ]
+  },
+  "standard_matrix_derivation": {
+    "answer_type": "matrix",
+    "parameters": [
+      "images"
+    ]
+  },
+  "subspace_verification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A",
+      "b"
+    ]
+  },
+  "svd_calculation": {
+    "answer_type": "matrix_tuple",
+    "parameters": [
+      "A"
+    ]
+  },
+  "symmetry_classification": {
+    "answer_type": "boolean",
+    "parameters": [
+      "A"
+    ]
+  },
+  "transpose_algebra": {
+    "answer_type": "matrix",
+    "parameters": [
+      "A",
+      "B"
+    ]
+  }
+}

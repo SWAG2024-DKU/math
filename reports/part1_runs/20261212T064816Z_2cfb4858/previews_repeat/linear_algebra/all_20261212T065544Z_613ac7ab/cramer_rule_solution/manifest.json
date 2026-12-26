@@ -1,0 +1,43 @@
+{
+  "purpose": "temporary_human_review",
+  "publishable": false,
+  "subject_id": "linear_algebra",
+  "template_id": "linear_algebra.la_03_linear_transformations_determinants.la.determinant.cramer.cramer_rule_solution.v1",
+  "template_file": "\\\\?\\E:\\CODESTORE\\data_scienceProjects\\math_problem_platform\\reports\\part1_runs\\20261212T064816Z_2cfb4858\\candidates\\b\\templates\\linear_algebra\\la_03_linear_transformations_determinants\\la.determinant.cramer__cramer_rule_solution.json",
+  "template_sha256": "f1fb80e609b07547f74b94720a473661b92ea60193c6cede472691cafb869ee8",
+  "seed_start": 17,
+  "requested_count": 3,
+  "timeout_seconds": 120.0,
+  "results": [
+    {
+      "requested_seed": 17,
+      "actual_seed": 18,
+      "passed": true,
+      "attempts": 2,
+      "duplicate_retries": 0,
+      "file": "start_17_actual_18.json"
+    },
+    {
+      "requested_seed": 19,
+      "actual_seed": 19,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_19_actual_19.json"
+    },
+    {
+      "requested_seed": 20,
+      "actual_seed": 20,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_20_actual_20.json"
+    }
+  ],
+  "succeeded": 3,
+  "failed": 0,
+  "timed_out": 0,
+  "not_run": 0,
+  "policy_version": "1.0.0",
+  "candidate_rule_catalog_sha256": "f99bd76d2b2eaac0aa35c1738cc416c110bb096124a3db5b449a790de1427388"
+}

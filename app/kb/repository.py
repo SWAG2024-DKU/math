@@ -79,3 +79,10 @@ def count_concepts_by_subject(
         rows = cursor.fetchall()
 
     return list(rows)
+
+def read_step1_concepts(connection: psycopg.Connection) -> dict:
+    """DB에 이미 등록한 개념을 JSON 조회기와 같은 구조로 반환한다."""
+    # 승인 대기 중인 자료까지 내부 검수에 사용한다. 학생용 조회 API가 아니다.
+    with connection.cursor(row_factory=psycopg.rows.dict_row) as cur:
+        cur.execute("SELECT concept_id, content FROM kb.concepts WHERE status <> 'deprecated'")
+        return {row["concept_id"]: row["content"] for row in cur.fetchall()}

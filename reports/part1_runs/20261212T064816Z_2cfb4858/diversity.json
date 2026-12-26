@@ -1,0 +1,3326 @@
+{
+  "by_unit": {
+    "la_01_matrix_algebra": {
+      "generated": 66,
+      "generation_failed": 0,
+      "requested": 66,
+      "type_count": 22
+    },
+    "la_02_vector_spaces": {
+      "generated": 30,
+      "generation_failed": 0,
+      "requested": 30,
+      "type_count": 10
+    },
+    "la_03_linear_transformations_determinants": {
+      "generated": 24,
+      "generation_failed": 0,
+      "requested": 24,
+      "type_count": 8
+    },
+    "la_04_orthogonality_optimization": {
+      "generated": 24,
+      "generation_failed": 0,
+      "requested": 24,
+      "type_count": 8
+    },
+    "la_05_eigenvalues_diagonalization": {
+      "generated": 24,
+      "generation_failed": 0,
+      "requested": 24,
+      "type_count": 8
+    },
+    "la_06_advanced_applications": {
+      "generated": 18,
+      "generation_failed": 0,
+      "requested": 18,
+      "type_count": 6
+    }
+  },
+  "exact_duplicate_definition": "Ordered inputs with exact rational normalization; no sign/permutation equivalence.",
+  "requested_count": 186,
+  "type_count": 62,
+  "types": {
+    "algebraic_expansion_verification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 34
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 34,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 3,
+      "matrix_count": 6,
+      "matrix_dense_offdiagonal_count": 4,
+      "matrix_density_supported_count": 6,
+      "matrix_mean_density": 0.8842592592592592,
+      "matrix_nondiagonal_count": 6,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 4,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 4,
+        "3x3": 2
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.35294117647058826,
+      "numeric_values": {
+        "-1": 4,
+        "-2": 3,
+        "-3": 3,
+        "-4": 2,
+        "0": 5,
+        "1": 4,
+        "2": 4,
+        "3": 3,
+        "4": 6
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.14705882352941177
+    },
+    "basis_verification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 33
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 33,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.89,
+      "matrix_nondiagonal_count": 2,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 1,
+        "5": 1
+      },
+      "matrix_shapes": {
+        "1x1": 1,
+        "2x2": 1,
+        "5x5": 1
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.42424242424242425,
+      "numeric_values": {
+        "-1": 4,
+        "-2": 2,
+        "-3": 4,
+        "-4": 2,
+        "-5": 2,
+        "0": 3,
+        "1": 5,
+        "2": 2,
+        "3": 4,
+        "5": 5
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.09090909090909091
+    },
+    "block_matrix_determinant": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 39
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 39,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 3,
+      "matrix_count": 6,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 6,
+      "matrix_mean_density": 0.8703703703703703,
+      "matrix_nondiagonal_count": 6,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3,
+        "3x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.358974358974359,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 5,
+        "-3": 4,
+        "-4": 2,
+        "0": 7,
+        "1": 5,
+        "2": 3,
+        "3": 4,
+        "4": 6
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.1794871794871795
+    },
+    "change_of_basis_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 10,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "constraints": 2
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 24
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 24,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 5,
+      "matrix_count": 6,
+      "matrix_dense_offdiagonal_count": 6,
+      "matrix_density_supported_count": 6,
+      "matrix_mean_density": 0.9583333333333334,
+      "matrix_nondiagonal_count": 6,
+      "matrix_ranks": {
+        "2": 6
+      },
+      "matrix_shapes": {
+        "2x2": 6
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 4,
+        "-2": 2,
+        "-3": 3,
+        "-4": 3,
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 5
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.041666666666666664
+    },
+    "column_space_basis": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 27
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 27,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8888888888888888,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4074074074074074,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 3,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 3,
+        "1": 2,
+        "2": 2,
+        "3": 5,
+        "5": 4
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "compact_svd_approximation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.5,
+      "matrix_nondiagonal_count": 2,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.25,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 1,
+        "0": 6,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.5
+    },
+    "complex_inner_product_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 3
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 3,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 0,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 0,
+      "matrix_mean_density": null,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {},
+      "matrix_shapes": {},
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 1.0,
+      "numeric_values": {
+        "-1": 1,
+        "-3": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.0
+    },
+    "consistency_check": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9444444444444445,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 1,
+        "-4": 1,
+        "-5": 2,
+        "-6": 1,
+        "0": 1,
+        "1": 1,
+        "2": 3,
+        "4": 2,
+        "6": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.05555555555555555
+    },
+    "cramer_rule_solution": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 4,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.4444444444444444,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 1,
+        "-4": 3,
+        "0": 1,
+        "2": 2,
+        "3": 3,
+        "4": 1,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.05555555555555555
+    },
+    "determinant_by_ero": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.11764705882352941
+    },
+    "determinant_cofactor_expansion": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.11764705882352941
+    },
+    "eigenvalue_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 37,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 34
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 3,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 1.0,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.35294117647058826,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 2,
+        "-3": 1,
+        "-4": 1,
+        "-5": 1,
+        "1": 1,
+        "2": 3,
+        "3": 3,
+        "4": 1,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.0
+    },
+    "eigenvector_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 20
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 20,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9259259259259259,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 3,
+      "negative_fraction": 0.45,
+      "numeric_values": {
+        "-1": 6,
+        "-2": 1,
+        "-3": 1,
+        "-4": 1,
+        "0": 2,
+        "1": 6,
+        "2": 1,
+        "3": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.1
+    },
+    "elementary_inverse_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 27
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 27,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.3703703703703704,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x3": 3
+      },
+      "matrix_symmetric_count": 2,
+      "negative_fraction": 0.0,
+      "numeric_values": {
+        "0": 17,
+        "1": 9,
+        "2": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.6296296296296297
+    },
+    "elementary_matrix_construction": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 6,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "constraints": 3
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 0,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 0,
+      "matrix_mean_density": null,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {},
+      "matrix_shapes": {},
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.08333333333333333,
+      "numeric_values": {
+        "-3": 1,
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 1,
+        "4": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.08333333333333333
+    },
+    "equation_to_matrix": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4444444444444444,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 1,
+        "-3": 2,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "7": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.1111111111111111
+    },
+    "equivalence_theorem_check": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.11764705882352941
+    },
+    "ero_application": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 4,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "constraints": 1
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 36
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 36,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9629629629629629,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3888888888888889,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 3,
+        "-3": 3,
+        "-4": 2,
+        "-5": 3,
+        "-6": 1,
+        "0": 2,
+        "1": 5,
+        "2": 4,
+        "4": 7,
+        "5": 1,
+        "6": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.05555555555555555
+    },
+    "free_variable_identification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.1111111111111111
+    },
+    "geometric_area_volume_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.11764705882352941
+    },
+    "gram_schmidt_orthogonalization": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.611111111111111,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.2777777777777778,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 1,
+        "-4": 3,
+        "0": 7,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.3888888888888889
+    },
+    "inverse_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.11764705882352941
+    },
+    "invertibility_determination": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.11764705882352941
+    },
+    "jordan_canonical_form_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.75,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3333333333333333,
+      "numeric_values": {
+        "-2": 2,
+        "-3": 2,
+        "0": 3,
+        "1": 3,
+        "2": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.25
+    },
+    "kernel_image_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 27
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 27,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8888888888888888,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4074074074074074,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 3,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 3,
+        "1": 2,
+        "2": 2,
+        "3": 5,
+        "5": 4
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.1111111111111111
+    },
+    "least_squares_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 35,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 23
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 33
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 33,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9027777777777778,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 1,
+        "4x2": 2
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5454545454545454,
+      "numeric_values": {
+        "-1": 5,
+        "-2": 3,
+        "-3": 1,
+        "-4": 4,
+        "-5": 5,
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 4,
+        "4": 1,
+        "5": 2,
+        "8": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.09090909090909091
+    },
+    "left_null_space_basis": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "linear_independence_test": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "linear_regression_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 30,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 7
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 27
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 27,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9444444444444445,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3333333333333333,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-4": 2,
+        "-5": 2,
+        "-8": 1,
+        "0": 1,
+        "1": 11,
+        "10": 1,
+        "2": 1,
+        "5": 1,
+        "6": 2,
+        "8": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.037037037037037035
+    },
+    "linear_transformation_verification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5555555555555556,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 3,
+        "-3": 1,
+        "-4": 2,
+        "-5": 1,
+        "0": 1,
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.05555555555555555
+    },
+    "lu_factorization": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 4,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.4166666666666667,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 1,
+        "-4": 3,
+        "0": 1,
+        "2": 1,
+        "3": 2,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.08333333333333333
+    },
+    "matrix_diagonalization": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 13,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 2,
+          "constraints": 8
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8333333333333334,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.25,
+      "numeric_values": {
+        "-1": 1,
+        "-3": 2,
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.16666666666666666
+    },
+    "matrix_multiplication": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 7,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 25,
+        "2": 5,
+        "3": 5
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 35,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 3,
+      "matrix_count": 6,
+      "matrix_dense_offdiagonal_count": 4,
+      "matrix_density_supported_count": 6,
+      "matrix_mean_density": 0.9120370370370371,
+      "matrix_nondiagonal_count": 6,
+      "matrix_ranks": {
+        "2": 5,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "2x3": 2,
+        "3x2": 1,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.45714285714285713,
+      "numeric_values": {
+        "-1": 4,
+        "-1/2": 1,
+        "-1/3": 2,
+        "-2": 2,
+        "-2/3": 1,
+        "-3": 4,
+        "-3/2": 2,
+        "0": 3,
+        "1": 7,
+        "1/2": 1,
+        "1/3": 1,
+        "2": 2,
+        "2/3": 1,
+        "3": 3,
+        "3/2": 1
+      },
+      "rational_fraction": 0.2857142857142857,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.08571428571428572
+    },
+    "matrix_power_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 20
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 20,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8888888888888888,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 3,
+        "-4": 1,
+        "0": 3,
+        "1": 2,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "8": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.15
+    },
+    "matrix_rank_property": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 6
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 6,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 0,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 0,
+      "matrix_mean_density": null,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {},
+      "matrix_shapes": {},
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.0,
+      "numeric_values": {
+        "1": 2,
+        "2": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.0
+    },
+    "matrix_to_vector_equation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 4,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "sampling": 1
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 15,
+        "3": 3
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3888888888888889,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 1,
+        "-2/3": 1,
+        "-3": 3,
+        "0": 1,
+        "1": 5,
+        "1/3": 2,
+        "3": 3
+      },
+      "rational_fraction": 0.16666666666666666,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.05555555555555555
+    },
+    "norm_distance_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 18,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 15
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 14
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 14,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 0,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 0,
+      "matrix_mean_density": null,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {},
+      "matrix_shapes": {},
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.35714285714285715,
+      "numeric_values": {
+        "-1": 1,
+        "-3": 1,
+        "-5": 1,
+        "-6": 2,
+        "0": 3,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.21428571428571427
+    },
+    "null_space_basis": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "orthogonal_complement_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.1111111111111111
+    },
+    "orthogonal_diagonalization_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 26,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 14,
+          "construction": 9
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.5,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 3,
+      "negative_fraction": 0.3333333333333333,
+      "numeric_values": {
+        "-1": 2,
+        "-3": 1,
+        "-4": 1,
+        "0": 6,
+        "1": 1,
+        "3": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.5
+    },
+    "orthogonal_projection_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 6,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 2
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 0,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 0,
+      "matrix_mean_density": null,
+      "matrix_nondiagonal_count": 0,
+      "matrix_ranks": {},
+      "matrix_shapes": {},
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3333333333333333,
+      "numeric_values": {
+        "-1": 1,
+        "-3": 1,
+        "-5": 1,
+        "-6": 1,
+        "0": 2,
+        "1": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.16666666666666666
+    },
+    "orthonormal_verification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 4,
+        "-2": 2,
+        "-3": 3,
+        "0": 2,
+        "1": 3,
+        "2": 2,
+        "3": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.1111111111111111
+    },
+    "parametric_solution_extraction": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 12,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 24
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 24,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9444444444444445,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5416666666666666,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 2,
+        "-3": 3,
+        "-4": 2,
+        "-5": 2,
+        "-7": 1,
+        "0": 3,
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.125
+    },
+    "pca_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 24
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 24,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 3,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 1.0,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "4x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 6,
+        "-3": 4,
+        "-4": 1,
+        "1": 1,
+        "2": 6,
+        "3": 4,
+        "4": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.0
+    },
+    "positive_definite_test": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8518518518518517,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 3,
+      "negative_fraction": 0.23529411764705882,
+      "numeric_values": {
+        "-2": 1,
+        "-3": 3,
+        "0": 4,
+        "1": 3,
+        "3": 2,
+        "4": 4
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.23529411764705882
+    },
+    "pseudoinverse_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.5,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3333333333333333,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 1,
+        "-3": 2,
+        "0": 6,
+        "1": 1,
+        "3": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.5
+    },
+    "qr_factorization_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.611111111111111,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.2777777777777778,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 1,
+        "-4": 3,
+        "0": 7,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_04_orthogonality_optimization",
+      "zero_fraction": 0.3888888888888889
+    },
+    "quadratic_form_transformation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9259259259259259,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "1": 1,
+        "2": 2
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 3,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 5,
+        "-2": 3,
+        "-4": 1,
+        "0": 2,
+        "1": 4,
+        "2": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.11764705882352941
+    },
+    "rank_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.47058823529411764,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 2,
+        "-3": 2,
+        "-4": 1,
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "4": 2,
+        "5": 2,
+        "6": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.058823529411764705
+    },
+    "rank_nullity_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "ref_identification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 36
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 36,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x4": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4722222222222222,
+      "numeric_values": {
+        "-1": 4,
+        "-2": 4,
+        "-3": 4,
+        "-4": 3,
+        "-5": 2,
+        "0": 3,
+        "1": 2,
+        "2": 4,
+        "3": 5,
+        "4": 1,
+        "5": 4
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.08333333333333333
+    },
+    "row_space_basis": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 2,
+        "1": 1,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "rref_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 15,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 8
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 36
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 36,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 0,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8888888888888888,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "3": 3
+      },
+      "matrix_shapes": {
+        "3x4": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4722222222222222,
+      "numeric_values": {
+        "-1": 1,
+        "-2": 3,
+        "-3": 3,
+        "-4": 2,
+        "-5": 3,
+        "-6": 5,
+        "0": 4,
+        "1": 1,
+        "2": 5,
+        "3": 3,
+        "4": 3,
+        "6": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.1111111111111111
+    },
+    "singular_matrix_identification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.11764705882352941
+    },
+    "solve_by_lu": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 4,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 18
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 3,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.9166666666666666,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.4444444444444444,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 2,
+        "-3": 1,
+        "-4": 3,
+        "0": 1,
+        "2": 2,
+        "3": 3,
+        "4": 1,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.05555555555555555
+    },
+    "span_membership_test": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 27
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 27,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4444444444444444,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 3,
+        "-3": 2,
+        "-4": 3,
+        "-5": 1,
+        "0": 3,
+        "1": 2,
+        "2": 1,
+        "3": 4,
+        "4": 2,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.1111111111111111
+    },
+    "spectral_decomposition_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 13,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {
+          "answer_policy": 6,
+          "construction": 4
+        },
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 2,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8333333333333334,
+      "matrix_nondiagonal_count": 2,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 3,
+      "negative_fraction": 0.4166666666666667,
+      "numeric_values": {
+        "-2": 2,
+        "-3": 3,
+        "0": 2,
+        "1": 1,
+        "4": 4
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_05_eigenvalues_diagonalization",
+      "zero_fraction": 0.16666666666666666
+    },
+    "standard_matrix_derivation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 14,
+        "3": 4
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 18,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 1,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8333333333333334,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3888888888888889,
+      "numeric_values": {
+        "-1": 1,
+        "-1/3": 1,
+        "-2": 2,
+        "-2/3": 1,
+        "-3": 2,
+        "0": 3,
+        "1": 4,
+        "1/3": 1,
+        "2/3": 1,
+        "3": 2
+      },
+      "rational_fraction": 0.2222222222222222,
+      "requested": 3,
+      "unit": "la_03_linear_transformations_determinants",
+      "zero_fraction": 0.16666666666666666
+    },
+    "subspace_verification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 24
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 24,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.888888888888889,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x3": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.4166666666666667,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 3,
+        "-3": 2,
+        "-4": 2,
+        "-5": 1,
+        "0": 3,
+        "1": 2,
+        "2": 2,
+        "3": 4,
+        "5": 3
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_02_vector_spaces",
+      "zero_fraction": 0.125
+    },
+    "svd_calculation": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 12
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 12,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 0,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.5,
+      "matrix_nondiagonal_count": 2,
+      "matrix_ranks": {
+        "2": 3
+      },
+      "matrix_shapes": {
+        "2x2": 3
+      },
+      "matrix_symmetric_count": 1,
+      "negative_fraction": 0.25,
+      "numeric_values": {
+        "-1": 2,
+        "-2": 1,
+        "0": 6,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_06_advanced_applications",
+      "zero_fraction": 0.5
+    },
+    "symmetry_classification": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 3,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 17
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 17,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 3,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 3,
+      "matrix_mean_density": 0.8796296296296297,
+      "matrix_nondiagonal_count": 3,
+      "matrix_ranks": {
+        "2": 2,
+        "3": 1
+      },
+      "matrix_shapes": {
+        "2x2": 2,
+        "3x3": 1
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.5294117647058824,
+      "numeric_values": {
+        "-1": 3,
+        "-2": 1,
+        "-3": 1,
+        "-4": 3,
+        "-5": 1,
+        "0": 2,
+        "2": 1,
+        "3": 3,
+        "5": 2
+      },
+      "rational_fraction": 0.0,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.11764705882352941
+    },
+    "transpose_algebra": {
+      "attempt_diagnostics": {
+        "coverage_note": "Only available manifest/trace records; duplicate retries and failed workers may omit internal stages.",
+        "duplicate_retries_reported": 0,
+        "generation_failure_reasons": {},
+        "generation_timeouts": 0,
+        "manifest_attempt_count_reported": 13,
+        "manifest_attempt_rows": 3,
+        "missing_manifest": false,
+        "recorded_attempt_rejections_by_stage": {},
+        "trace_rows_with_stage_records": 3,
+        "trace_rows_without_stage_records": 0
+      },
+      "denominators": {
+        "1": 26,
+        "2": 8,
+        "3": 2
+      },
+      "exact_duplicate_rate": 0.0,
+      "exact_numeric_scalar_count": 36,
+      "exact_unique": 3,
+      "generated": 3,
+      "generation_failed": 0,
+      "generation_failure_rate": 0.0,
+      "matrix_all_nonzero_count": 1,
+      "matrix_count": 6,
+      "matrix_dense_offdiagonal_count": 2,
+      "matrix_density_supported_count": 6,
+      "matrix_mean_density": 0.8333333333333334,
+      "matrix_nondiagonal_count": 6,
+      "matrix_ranks": {
+        "2": 6
+      },
+      "matrix_shapes": {
+        "2x3": 3,
+        "3x2": 3
+      },
+      "matrix_symmetric_count": 0,
+      "negative_fraction": 0.3888888888888889,
+      "numeric_values": {
+        "-1": 3,
+        "-1/2": 2,
+        "-1/3": 1,
+        "-2": 2,
+        "-2/3": 1,
+        "-3": 4,
+        "-3/2": 1,
+        "0": 6,
+        "1": 6,
+        "1/2": 2,
+        "2": 2,
+        "3": 3,
+        "3/2": 3
+      },
+      "rational_fraction": 0.2777777777777778,
+      "requested": 3,
+      "unit": "la_01_matrix_algebra",
+      "zero_fraction": 0.16666666666666666
+    }
+  }
+}

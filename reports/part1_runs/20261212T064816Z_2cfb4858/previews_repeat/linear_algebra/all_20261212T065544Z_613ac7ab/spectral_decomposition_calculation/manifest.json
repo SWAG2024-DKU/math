@@ -1,0 +1,43 @@
+{
+  "purpose": "temporary_human_review",
+  "publishable": false,
+  "subject_id": "linear_algebra",
+  "template_id": "linear_algebra.la_05_eigenvalues_diagonalization.la.eigen.spectral_theorem.spectral_decomposition_calculation.v1",
+  "template_file": "\\\\?\\E:\\CODESTORE\\data_scienceProjects\\math_problem_platform\\reports\\part1_runs\\20261212T064816Z_2cfb4858\\candidates\\b\\templates\\linear_algebra\\la_05_eigenvalues_diagonalization\\la.eigen.spectral_theorem__spectral_decomposition_calculation.json",
+  "template_sha256": "522ba1ecaac2ca0cec957a55e14ffc14d770b054248ea8b2fa6c34fe96ac2747",
+  "seed_start": 17,
+  "requested_count": 3,
+  "timeout_seconds": 120.0,
+  "results": [
+    {
+      "requested_seed": 17,
+      "actual_seed": 19,
+      "passed": true,
+      "attempts": 3,
+      "duplicate_retries": 0,
+      "file": "start_17_actual_19.json"
+    },
+    {
+      "requested_seed": 20,
+      "actual_seed": 28,
+      "passed": true,
+      "attempts": 9,
+      "duplicate_retries": 0,
+      "file": "start_20_actual_28.json"
+    },
+    {
+      "requested_seed": 29,
+      "actual_seed": 29,
+      "passed": true,
+      "attempts": 1,
+      "duplicate_retries": 0,
+      "file": "start_29_actual_29.json"
+    }
+  ],
+  "succeeded": 3,
+  "failed": 0,
+  "timed_out": 0,
+  "not_run": 0,
+  "policy_version": "1.0.0",
+  "candidate_rule_catalog_sha256": "f99bd76d2b2eaac0aa35c1738cc416c110bb096124a3db5b449a790de1427388"
+}

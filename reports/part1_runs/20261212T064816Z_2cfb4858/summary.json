@@ -1,0 +1,69 @@
+{
+  "candidate": {
+    "deterministic": true,
+    "diversity_by_unit": {
+      "la_01_matrix_algebra": {
+        "generated": 66,
+        "generation_failed": 0,
+        "requested": 66,
+        "type_count": 22
+      },
+      "la_02_vector_spaces": {
+        "generated": 30,
+        "generation_failed": 0,
+        "requested": 30,
+        "type_count": 10
+      },
+      "la_03_linear_transformations_determinants": {
+        "generated": 24,
+        "generation_failed": 0,
+        "requested": 24,
+        "type_count": 8
+      },
+      "la_04_orthogonality_optimization": {
+        "generated": 24,
+        "generation_failed": 0,
+        "requested": 24,
+        "type_count": 8
+      },
+      "la_05_eigenvalues_diagonalization": {
+        "generated": 24,
+        "generation_failed": 0,
+        "requested": 24,
+        "type_count": 8
+      },
+      "la_06_advanced_applications": {
+        "generated": 18,
+        "generation_failed": 0,
+        "requested": 18,
+        "type_count": 6
+      }
+    },
+    "diversity_type_count": 62,
+    "validation_by_unit": {
+      "la_01_matrix_algebra": {
+        "passed": 66
+      },
+      "la_02_vector_spaces": {
+        "passed": 30
+      },
+      "la_03_linear_transformations_determinants": {
+        "passed": 24
+      },
+      "la_04_orthogonality_optimization": {
+        "passed": 24
+      },
+      "la_05_eigenvalues_diagonalization": {
+        "passed": 24
+      },
+      "la_06_advanced_applications": {
+        "passed": 18
+      }
+    },
+    "validation_counts": {
+      "passed": 186
+    }
+  },
+  "note": "사람 승인 및 DB 기록은 수행하지 않음",
+  "status": "passed_technical_checks_pending_policy_review"
+}

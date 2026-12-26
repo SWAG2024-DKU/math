@@ -1,0 +1,3684 @@
+{
+  "algebraic_expansion_verification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "정사각행렬 A.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "B": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "A와 같은 크기의 정사각행렬 B.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.cols",
+          "dimension": null,
+          "length": null,
+          "rows": "A.rows",
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "basis_verification": {
+    "parameters": {
+      "V": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "n"
+        ],
+        "derived": null,
+        "description": "후보 기저 벡터들을 열벡터로 갖는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "n",
+          "dimension": null,
+          "length": null,
+          "rows": "n",
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "n": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "목표 공간 R^n의 차원.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": 1,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      }
+    },
+    "constraints": []
+  },
+  "block_matrix_determinant": {
+    "parameters": {
+      "B": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "블록 대각행렬의 첫 번째 정사각 블록.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "B.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "C": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "블록 대각행렬의 두 번째 정사각 블록.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "C.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "change_of_basis_calculation": {
+    "parameters": {
+      "B": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "기존 기저를 열벡터로 갖는 가역행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "B.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "C": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "B"
+        ],
+        "derived": null,
+        "description": "새 기저를 열벡터로 갖는 가역행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "B.cols",
+          "dimension": null,
+          "length": null,
+          "rows": "B.rows",
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "B는 기저 행렬이므로 가역이어야 한다.",
+        "expression": {
+          "constraint_id": "basis_B_invertible",
+          "description": "B는 기저 행렬이므로 가역이어야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "det(B)",
+            "operator": "not_equals",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "basis_B_invertible"
+      },
+      {
+        "description": "C는 기저 행렬이므로 가역이어야 한다.",
+        "expression": {
+          "constraint_id": "basis_C_invertible",
+          "description": "C는 기저 행렬이므로 가역이어야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "det(C)",
+            "operator": "not_equals",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "basis_C_invertible"
+      }
+    ]
+  },
+  "column_space_basis": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "열공간의 기저를 구할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "compact_svd_approximation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "small_svd_matrix",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "complex_inner_product_calculation": {
+    "parameters": {
+      "u": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "small_gaussian_vector",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": 2,
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      },
+      "v": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "u"
+        ],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "complex_real_inner_partner",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": 2,
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "consistency_check": {
+    "parameters": {
+      "Aug": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "연립방정식의 첨가행렬 [A|b].",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "cramer_rule_solution": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "Cramer 법칙을 적용할 가역 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "우변 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 8,
+        "min": -8,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": [
+      {
+        "description": "Cramer 법칙 적용을 위해 A는 가역이어야 한다.",
+        "expression": {
+          "constraint_id": "cramer_nonsingular",
+          "description": "Cramer 법칙 적용을 위해 A는 가역이어야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "det(A)",
+            "operator": "not_equals",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "cramer_nonsingular"
+      }
+    ]
+  },
+  "determinant_by_ero": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "기본행연산을 이용해 행렬식을 구할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "determinant_cofactor_expansion": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "여인수 전개로 행렬식을 구할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "eigenvalue_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "고윳값을 계산할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "eigenvector_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [
+          "symmetric"
+        ],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "고유벡터를 계산할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "small_integer_spectrum_symmetric",
+        "matrix_structure_mode": "extended",
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "lambda_val": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": {
+          "depends_on": [
+            "A"
+          ],
+          "engine": "sympy",
+          "expression": "list(A.eigenvals().keys())",
+          "selection": "random"
+        },
+        "description": "A의 고윳값 중 하나.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "derived"
+      }
+    },
+    "constraints": []
+  },
+  "elementary_inverse_calculation": {
+    "parameters": {
+      "E": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "역행렬을 구할 기본행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "elementary_matrix",
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "elementary_matrix_construction": {
+    "parameters": {
+      "c": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행 가산 계수.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [
+          0
+        ],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "n": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "기본행렬의 차원.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": 2,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "source_row": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "더해 줄 행의 0-based 인덱스.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 3,
+        "min": 0,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "target_row": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "변경할 행의 0-based 인덱스.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 3,
+        "min": 0,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      }
+    },
+    "constraints": [
+      {
+        "description": "서로 다른 행을 사용한다.",
+        "expression": {
+          "constraint_id": "different_rows",
+          "description": "서로 다른 행을 사용한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "target_row",
+            "operator": "not_equals",
+            "right": "source_row"
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "different_rows"
+      },
+      {
+        "description": "source_row은 n보다 작아야 한다.",
+        "expression": "source_row < n",
+        "required": true,
+        "type": "generation_precondition"
+      },
+      {
+        "description": "target_row은 n보다 작아야 한다.",
+        "expression": "target_row < n",
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "equation_to_matrix": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "연립일차방정식의 계수행렬. 2x2 또는 3x3의 작은 정수 행렬을 권장한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "연립일차방정식의 상수벡터. A의 행 수와 같은 길이를 가져야 한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 9,
+        "min": -9,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "equivalence_theorem_check": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "IMT 조건을 확인할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "ero_application": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "기본행연산을 적용할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "c": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "R_target + c R_source에 사용할 0이 아닌 정수.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [
+          0
+        ],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "source_row": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "더해 줄 행의 0-based 인덱스.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 2,
+        "min": 0,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "target_row": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "변경할 행의 0-based 인덱스.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 2,
+        "min": 0,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      }
+    },
+    "constraints": [
+      {
+        "description": "서로 다른 두 행을 사용한다.",
+        "expression": {
+          "constraint_id": "different_rows",
+          "description": "서로 다른 두 행을 사용한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "target_row",
+            "operator": "not_equals",
+            "right": "source_row"
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "different_rows"
+      }
+    ]
+  },
+  "free_variable_identification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "자유변수를 식별할 계수행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "geometric_area_volume_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "열벡터들이 평행사변형/평행육면체를 생성하는 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "gram_schmidt_orthogonalization": {
+    "parameters": {
+      "V": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "선형독립인 벡터들을 열벡터로 갖는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "orthogonal_integer_norm_columns",
+        "matrix_structure_mode": "extended",
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "V의 열벡터가 선형독립",
+        "expression": "rank(V) == V.cols",
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "inverse_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "역행렬이 존재하는 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "역행렬이 존재하도록 det(A) != 0을 만족해야 한다.",
+        "expression": {
+          "constraint_id": "nonsingular",
+          "description": "역행렬이 존재하도록 det(A) != 0을 만족해야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "det(A)",
+            "operator": "not_equals",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "nonsingular"
+      }
+    ]
+  },
+  "invertibility_determination": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "가역성을 판정할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "jordan_canonical_form_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "defective_jordan_matrix",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "kernel_image_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "선형변환 T(x)=Ax의 표준행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "least_squares_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "과결정계의 설계행렬. 열랭크가 가득 차도록 생성한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 4,
+            "min": 3
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "관측 벡터. A의 행 수와 같은 길이.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 8,
+        "min": -8,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 full column rank",
+        "expression": "rank(A) == A.cols",
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "left_null_space_basis": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "좌영공간의 기저를 구할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "linear_independence_test": {
+    "parameters": {
+      "V": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "검사할 벡터들을 열벡터로 갖는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "linear_regression_calculation": {
+    "parameters": {
+      "X": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "첫 열이 1인 선형회귀 설계행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "regression_design_matrix",
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 4,
+            "min": 3
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "y": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "X"
+        ],
+        "derived": null,
+        "description": "반응변수 관측값.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 10,
+        "min": -10,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "X.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": [
+      {
+        "description": "X는 full column rank",
+        "expression": "rank(X) == X.cols",
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "linear_transformation_verification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "선형 부분을 나타내는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "아핀 평행이동 항. b=0일 때만 T(x)=Ax+b가 선형.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 3,
+        "min": -3,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "lu_factorization": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행 교환 없이 LU 분해가 가능한 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 행 교환 없이 LU 분해 가능",
+        "expression": {
+          "constraint_id": "migration.lu_factorization.A.lu_without_pivoting",
+          "description": "A는 행 교환 없이 LU 분해 가능",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "A",
+            "operator": "lu_without_pivoting",
+            "right": null
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "matrix_diagonalization": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "대각화 가능한 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 실수 범위에서 대각화 가능",
+        "expression": {
+          "constraint_id": "migration.matrix_diagonalization.A.diagonalizable",
+          "description": "A는 실수 범위에서 대각화 가능",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "A",
+            "operator": "diagonalizable",
+            "right": null
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "matrix_multiplication": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": {
+            "max": 3,
+            "min": 2
+          },
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "B": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": {
+            "max": 3,
+            "min": 2
+          },
+          "dimension": null,
+          "length": null,
+          "rows": "A.cols",
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "matrix_power_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "거듭제곱을 계산할 대각화 가능한 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "k": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "양의 정수 지수.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 10,
+        "min": 2,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      }
+    },
+    "constraints": []
+  },
+  "matrix_rank_property": {
+    "parameters": {
+      "m": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행렬의 행 개수.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": 1,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      },
+      "n": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행렬의 열 개수.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": 1,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": null,
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "integer"
+      }
+    },
+    "constraints": []
+  },
+  "matrix_to_vector_equation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "벡터 방정식의 열벡터들을 담는 계수행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "우변 벡터. A의 행 수와 같은 길이를 가져야 한다.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 9,
+        "min": -9,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "norm_distance_calculation": {
+    "parameters": {
+      "u": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "첫 번째 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": {
+            "max": 3,
+            "min": 2
+          },
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      },
+      "v": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "u"
+        ],
+        "derived": null,
+        "description": "두 번째 벡터. u와 같은 차원.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "u.dimension",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "null_space_basis": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "영공간의 기저를 구할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "orthogonal_complement_calculation": {
+    "parameters": {
+      "W": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "부분공간 W의 기저 벡터들을 열벡터로 갖는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "orthogonal_diagonalization_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [
+          "symmetric"
+        ],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "실수 대칭행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 실수 대칭행렬",
+        "expression": {
+          "constraint_id": "migration.orthogonal_diagonalization_calculation.A.symmetric",
+          "description": "A는 실수 대칭행렬",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "A",
+            "operator": "symmetric",
+            "right": null
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "orthogonal_projection_calculation": {
+    "parameters": {
+      "a": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "사영할 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": {
+            "max": 3,
+            "min": 2
+          },
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "a"
+        ],
+        "derived": null,
+        "description": "사영 대상 방향을 나타내는 0이 아닌 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "a.dimension",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": [
+      {
+        "description": "사영 방향 벡터 b는 영벡터가 아니어야 한다.",
+        "expression": {
+          "constraint_id": "projection_nonzero_basis",
+          "description": "사영 방향 벡터 b는 영벡터가 아니어야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "b.dot(b)",
+            "operator": "greater_than",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "projection_nonzero_basis"
+      }
+    ]
+  },
+  "orthonormal_verification": {
+    "parameters": {
+      "Q": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "열벡터 집합의 정규직교성을 검사할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 3,
+        "min": -3,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "parametric_solution_extraction": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "일관된 연립방정식의 계수행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "우변 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 8,
+        "min": -8,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "pca_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "centered_pca_matrix",
+        "matrix_structure_mode": "extended",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 4,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "positive_definite_test": {
+    "parameters": {
+      "A": {
+        "allowed_families": [
+          "symmetric"
+        ],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "양의 정부호 여부를 판정할 실수 대칭행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 실수 대칭행렬",
+        "expression": {
+          "constraint_id": "migration.positive_definite_test.A.symmetric",
+          "description": "A는 실수 대칭행렬",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "A",
+            "operator": "symmetric",
+            "right": null
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "pseudoinverse_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "rank_one_pseudoinverse_matrix",
+        "matrix_structure_mode": "extended",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "qr_factorization_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "열들이 선형독립인 QR 분해 대상 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "orthogonal_integer_norm_columns",
+        "matrix_structure_mode": "extended",
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "quadratic_form_transformation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "이차형식 x^T A x를 정의하는 실수 대칭행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": "small_integer_spectrum_symmetric",
+        "matrix_structure_mode": "extended",
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "rank_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "랭크를 계산할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": {
+            "max": 3,
+            "min": 2
+          },
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "rank_nullity_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "nullity를 계산할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "ref_identification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "REF 여부를 판정할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 4,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "row_space_basis": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행공간의 기저를 구할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "rref_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "RREF를 구할 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 6,
+        "min": -6,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 4,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "singular_matrix_identification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "특이 여부를 판정할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "solve_by_lu": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "LU 분해 가능한 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "우변 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 8,
+        "min": -8,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": [
+      {
+        "description": "유일해가 존재하도록 det(A) != 0을 만족해야 한다.",
+        "expression": {
+          "constraint_id": "nonsingular",
+          "description": "유일해가 존재하도록 det(A) != 0을 만족해야 한다.",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "det(A)",
+            "operator": "not_equals",
+            "right": 0
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "nonsingular"
+      }
+    ]
+  },
+  "span_membership_test": {
+    "parameters": {
+      "V": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "생성 벡터들을 열벡터로 갖는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "V"
+        ],
+        "derived": null,
+        "description": "Span 포함 여부를 검사할 대상 벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 7,
+        "min": -7,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "V.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "spectral_decomposition_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [
+          "symmetric"
+        ],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "스펙트럼 분해할 실수 대칭행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 4,
+        "min": -4,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": [
+      {
+        "description": "A는 실수 대칭행렬",
+        "expression": {
+          "constraint_id": "migration.spectral_decomposition_calculation.A.symmetric",
+          "description": "A는 실수 대칭행렬",
+          "on_failure": "resample",
+          "rule": {
+            "args": [],
+            "left": "A",
+            "operator": "symmetric",
+            "right": null
+          },
+          "scope": "generation"
+        },
+        "required": true,
+        "type": "generation_precondition"
+      }
+    ]
+  },
+  "standard_matrix_derivation": {
+    "parameters": {
+      "images": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "표준기저 e_i의 상 T(e_i)를 열벡터로 모은 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 3,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "subspace_verification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "동차 선형 제약 Ax=0을 정의하는 행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "b": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "집합을 Ax=b 형태로 제시할 때의 상수벡터.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": null,
+          "dimension": "A.rows",
+          "length": null,
+          "rows": null,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "vector"
+      }
+    },
+    "constraints": []
+  },
+  "svd_calculation": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": null,
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": null,
+        "element_max": 5,
+        "element_min": -5,
+        "element_type": "integer",
+        "exclude": [],
+        "generator": "small_svd_matrix",
+        "max": null,
+        "min": null,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "symmetry_classification": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "대칭 여부를 판정할 정사각행렬.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_max": null,
+        "element_min": null,
+        "element_type": null,
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "rows": {
+            "max": 3,
+            "min": 2
+          },
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  },
+  "transpose_algebra": {
+    "parameters": {
+      "A": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [],
+        "derived": null,
+        "description": "행렬 A.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 3,
+          "dimension": null,
+          "length": null,
+          "rows": 2,
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      },
+      "B": {
+        "allowed_families": [],
+        "choices": [],
+        "cols_max": null,
+        "cols_min": null,
+        "depends_on": [
+          "A"
+        ],
+        "derived": null,
+        "description": "곱 AB가 정의되도록 크기를 맞춘 행렬 B.",
+        "dimension_max": null,
+        "dimension_min": null,
+        "distribution": "uniform",
+        "element_denominator_max": 3,
+        "element_denominator_min": 1,
+        "element_fraction_weight": 1,
+        "element_integer_weight": 3,
+        "element_max": null,
+        "element_min": null,
+        "element_numerator_max": 3,
+        "element_numerator_min": -3,
+        "element_rational_policy": "reduced_mixture",
+        "element_type": "rational",
+        "exclude": [],
+        "generator": null,
+        "max": 5,
+        "min": -5,
+        "required": true,
+        "rows_max": null,
+        "rows_min": null,
+        "shape": {
+          "cols": 2,
+          "dimension": null,
+          "length": null,
+          "rows": "A.cols",
+          "size": null
+        },
+        "size_max": null,
+        "size_min": null,
+        "step": null,
+        "type": "matrix"
+      }
+    },
+    "constraints": []
+  }
+}

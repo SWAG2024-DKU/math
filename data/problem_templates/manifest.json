@@ -4,9 +4,9 @@
   "subject_filter": null,
   "ready_only": false,
   "counts": {
-    "draft": 3271,
-    "saved": 3327,
-    "ready": 56
+    "draft": 3265,
+    "ready": 62,
+    "saved": 3327
   },
   "generated_files": [
     "calculus_1\\calc1_ch01_functions_and_models\\calculus.function__domain_range_identification.json",

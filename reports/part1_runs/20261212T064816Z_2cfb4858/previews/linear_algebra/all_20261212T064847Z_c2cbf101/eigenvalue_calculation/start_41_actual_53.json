@@ -1,0 +1,1077 @@
+{
+  "subject_id": "linear_algebra",
+  "template_id": "linear_algebra.la_05_eigenvalues_diagonalization.la.eigen.eigenvalue.eigenvalue_calculation.v1",
+  "template_version": "1.0.0",
+  "generation_rule_id": "linear_algebra.eigenvalue_calculation.v1",
+  "generation_rule_version": "1.0.0",
+  "problem_type": "eigenvalue_calculation",
+  "answer_type": "scalar_list",
+  "template_status": "draft",
+  "review_status": "not_reviewed",
+  "publishable": false,
+  "statement": "행렬 A의 고윳값들을 구하시오.\nA = Matrix([[2, 3], [2, 3]])",
+  "statement_latex": "\\det(A-\\lambda I)=0",
+  "parameters": {
+    "A": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "expected_answer": [
+    5,
+    0
+  ],
+  "seed": 53,
+  "validation_trace": {
+    "constraints": [],
+    "validation_constraints": [],
+    "validators": [
+      {
+        "name": "eigenvalue_check",
+        "passed": true,
+        "message": ""
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "seed": 41,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              0,
+              -2,
+              -3
+            ],
+            [
+              1,
+              4,
+              -1
+            ],
+            [
+              3,
+              -1,
+              1
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-17*2**(1/3)/(3*(889 + 3*sqrt(89997))**(1/3)) + 5/3 + 2**(2/3)*(889 + 3*sqrt(89997))**(1/3)/6",
+          "(136*2**(1/3) + (1 - sqrt(3)*I)*(20 + 2**(2/3)*(-1 + sqrt(3)*I)*(889 + 3*sqrt(89997))**(1/3))*(889 + 3*sqrt(89997))**(1/3))/(12*(1 - sqrt(3)*I)*(889 + 3*sqrt(89997))**(1/3))",
+          "(136*2**(1/3) + (1 + sqrt(3)*I)*(20 - 2**(2/3)*(1 + sqrt(3)*I)*(889 + 3*sqrt(89997))**(1/3))*(889 + 3*sqrt(89997))**(1/3))/(12*(1 + sqrt(3)*I)*(889 + 3*sqrt(89997))**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 2,
+        "seed": 42,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -5,
+              -1
+            ],
+            [
+              -2,
+              -2
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-7/2 - sqrt(17)/2",
+          "-7/2 + sqrt(17)/2"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 3,
+        "seed": 43,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -1,
+              -3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-1/2 - sqrt(23)*I/2",
+          "-1/2 + sqrt(23)*I/2"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 4,
+        "seed": 44,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              3,
+              3,
+              -4
+            ],
+            [
+              -3,
+              1,
+              -2
+            ],
+            [
+              -1,
+              -5,
+              -2
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-2**(1/3)*(3*sqrt(54447) + 707)**(1/3)/3 - 17*2**(2/3)/(3*(3*sqrt(54447) + 707)**(1/3)) + 2/3",
+          "2**(2/3)*(34/3 + (1 - sqrt(3)*I)*(4 + (1 - sqrt(3)*I)*(6*sqrt(54447) + 1414)**(1/3))*(6*sqrt(54447) + 1414)**(1/3)/12)/((1 - sqrt(3)*I)*(3*sqrt(54447) + 707)**(1/3))",
+          "2**(2/3)*(34/3 + (1 + sqrt(3)*I)*(4 + (1 + sqrt(3)*I)*(6*sqrt(54447) + 1414)**(1/3))*(6*sqrt(54447) + 1414)**(1/3)/12)/((1 + sqrt(3)*I)*(3*sqrt(54447) + 707)**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 5,
+        "seed": 45,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              1,
+              2,
+              -1
+            ],
+            [
+              -4,
+              -1,
+              0
+            ],
+            [
+              -5,
+              -4,
+              2
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-2*2**(1/3)/(3*(61 + 3*sqrt(417))**(1/3)) + 2/3 + 2**(2/3)*(61 + 3*sqrt(417))**(1/3)/6",
+          "(16*2**(1/3) + (1 - sqrt(3)*I)*(8 + 2**(2/3)*(-1 + sqrt(3)*I)*(61 + 3*sqrt(417))**(1/3))*(61 + 3*sqrt(417))**(1/3))/(12*(1 - sqrt(3)*I)*(61 + 3*sqrt(417))**(1/3))",
+          "(16*2**(1/3) + (1 + sqrt(3)*I)*(8 - 2**(2/3)*(1 + sqrt(3)*I)*(61 + 3*sqrt(417))**(1/3))*(61 + 3*sqrt(417))**(1/3))/(12*(1 + sqrt(3)*I)*(61 + 3*sqrt(417))**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 6,
+        "seed": 46,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              1,
+              -5
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "expected_answer": [
+          "5/2 - sqrt(71)*I/2",
+          "5/2 + sqrt(71)*I/2"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 7,
+        "seed": 47,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -4,
+              1,
+              3
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              -1,
+              3,
+              1
+            ]
+          ]
+        },
+        "expected_answer": [
+          "1/3 + 46*2**(1/3)/(3*(461 + 9*sqrt(2183)*I)**(1/3)) + 2**(2/3)*(461 + 9*sqrt(2183)*I)**(1/3)/6",
+          "(-368*2**(1/3) + (1 - sqrt(3)*I)*(4 + 2**(2/3)*(-1 + sqrt(3)*I)*(461 + 9*sqrt(2183)*I)**(1/3))*(461 + 9*sqrt(2183)*I)**(1/3))/(12*(1 - sqrt(3)*I)*(461 + 9*sqrt(2183)*I)**(1/3))",
+          "(-368*2**(1/3) + (1 + sqrt(3)*I)*(4 - 2**(2/3)*(1 + sqrt(3)*I)*(461 + 9*sqrt(2183)*I)**(1/3))*(461 + 9*sqrt(2183)*I)**(1/3))/(12*(1 + sqrt(3)*I)*(461 + 9*sqrt(2183)*I)**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 8,
+        "seed": 48,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -3,
+              3,
+              3
+            ],
+            [
+              -1,
+              3,
+              -2
+            ],
+            [
+              1,
+              -3,
+              -3
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-1 + 6*2**(1/3)/(13 + sqrt(695)*I)**(1/3) + 2**(2/3)*(13 + sqrt(695)*I)**(1/3)/2",
+          "(-48*2**(1/3) + (-4 + 2**(2/3)*(-1 + sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))*(1 - sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))/(4*(1 - sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))",
+          "(-48*2**(1/3) + (-4 + 2**(2/3)*(-1 - sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))*(1 + sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))/(4*(1 + sqrt(3)*I)*(13 + sqrt(695)*I)**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 9,
+        "seed": 49,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              -4,
+              0
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-2*I",
+          "2*I"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 10,
+        "seed": 50,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -1,
+              0,
+              5
+            ],
+            [
+              -2,
+              2,
+              0
+            ],
+            [
+              -4,
+              3,
+              0
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-53/(3*(55 + 3*sqrt(16878))**(1/3)) + 1/3 + (55 + 3*sqrt(16878))**(1/3)/3",
+          "(212 + (1 - sqrt(3)*I)*(2 + (-1 + sqrt(3)*I)*(55 + 3*sqrt(16878))**(1/3))*(55 + 3*sqrt(16878))**(1/3))/(6*(1 - sqrt(3)*I)*(55 + 3*sqrt(16878))**(1/3))",
+          "(212 + (1 + sqrt(3)*I)*(2 - (1 + sqrt(3)*I)*(55 + 3*sqrt(16878))**(1/3))*(55 + 3*sqrt(16878))**(1/3))/(6*(1 + sqrt(3)*I)*(55 + 3*sqrt(16878))**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 11,
+        "seed": 51,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              3,
+              3
+            ],
+            [
+              -3,
+              -2
+            ]
+          ]
+        },
+        "expected_answer": [
+          "1/2 - sqrt(11)*I/2",
+          "1/2 + sqrt(11)*I/2"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 12,
+        "seed": 52,
+        "passed": false,
+        "stage": "answer_policy",
+        "message": "answer[0]: 분수 상한(99) 또는 표시 형식 제한",
+        "parameters": {
+          "A": [
+            [
+              -5,
+              3,
+              2
+            ],
+            [
+              0,
+              1,
+              -5
+            ],
+            [
+              -3,
+              -3,
+              1
+            ]
+          ]
+        },
+        "expected_answer": [
+          "-1 + 7*2**(1/3)/(9*sqrt(109) + 101)**(1/3) + 2**(2/3)*(9*sqrt(109) + 101)**(1/3)/2",
+          "(-56*2**(1/3) + (-4 + 2**(2/3)*(-1 + sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))*(1 - sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))/(4*(1 - sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))",
+          "(-56*2**(1/3) + (-4 + 2**(2/3)*(-1 - sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))*(1 + sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))/(4*(1 + sqrt(3)*I)*(9*sqrt(109) + 101)**(1/3))"
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      },
+      {
+        "attempt": 13,
+        "seed": 53,
+        "passed": true,
+        "stage": "validated",
+        "message": null,
+        "parameters": {
+          "A": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "expected_answer": [
+          5,
+          0
+        ],
+        "policy": {
+          "A": {
+            "type": "matrix",
+            "description": "고윳값을 계산할 정사각행렬.",
+            "required": true,
+            "min": -5,
+            "max": 5,
+            "exclude": [],
+            "choices": [],
+            "step": null,
+            "distribution": "uniform",
+            "allowed_families": [],
+            "element_type": null,
+            "element_min": null,
+            "element_max": null,
+            "rows_min": null,
+            "rows_max": null,
+            "cols_min": null,
+            "cols_max": null,
+            "dimension_min": null,
+            "dimension_max": null,
+            "size_min": null,
+            "size_max": null,
+            "shape": {
+              "rows": {
+                "min": 2,
+                "max": 3
+              },
+              "cols": "A.rows",
+              "dimension": null,
+              "length": null,
+              "size": null
+            },
+            "depends_on": [],
+            "derived": null,
+            "generator": null
+          }
+        }
+      }
+    ],
+    "stage_counts": {
+      "answer_policy": 12,
+      "validated": 1
+    },
+    "start_seed": 41,
+    "selected_seed": 53,
+    "selected_parameters": {
+      "A": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "selected_answer": [
+      5,
+      0
+    ],
+    "answer_policy": {
+      "integer_answers_only": false,
+      "max_fraction_part": 99
+    }
+  },
+  "template_snapshot": {
+    "schema_version": "1.1.0",
+    "object_type": "problem_template",
+    "template_id": "linear_algebra.la_05_eigenvalues_diagonalization.la.eigen.eigenvalue.eigenvalue_calculation.v1",
+    "template_version": "1.0.0",
+    "status": "draft",
+    "generation_rule_id": "linear_algebra.eigenvalue_calculation.v1",
+    "generation_rule_version": "1.0.0",
+    "generation_rule_status": "curated",
+    "executable": true,
+    "taxonomy": {
+      "subject_id": "linear_algebra",
+      "subject_name_ko": "선형대수학",
+      "unit_id": "la_05_eigenvalues_diagonalization",
+      "unit_name_ko": "고윳값, 대각화 및 스펙트럼 정리",
+      "concept_ids": [
+        "la.eigen.eigenvalue"
+      ],
+      "formula_ids": [
+        "eigenvalue_definition",
+        "characteristic_equation"
+      ],
+      "tags": [
+        "eigenvalue",
+        "characteristic_equation",
+        "trace",
+        "determinant"
+      ]
+    },
+    "classification": {
+      "problem_type": "eigenvalue_calculation",
+      "answer_type": "scalar_list",
+      "difficulty": {
+        "base": 2,
+        "min": 1,
+        "max": 3,
+        "factors": {}
+      },
+      "generation_strategy": "forward_generation",
+      "language": "ko-KR"
+    },
+    "parameters": {
+      "A": {
+        "type": "matrix",
+        "description": "고윳값을 계산할 정사각행렬.",
+        "required": true,
+        "min": -5,
+        "max": 5,
+        "exclude": [],
+        "choices": [],
+        "step": null,
+        "distribution": "uniform",
+        "allowed_families": [],
+        "element_type": null,
+        "element_min": null,
+        "element_max": null,
+        "rows_min": null,
+        "rows_max": null,
+        "cols_min": null,
+        "cols_max": null,
+        "dimension_min": null,
+        "dimension_max": null,
+        "size_min": null,
+        "size_max": null,
+        "shape": {
+          "rows": {
+            "min": 2,
+            "max": 3
+          },
+          "cols": "A.rows",
+          "dimension": null,
+          "length": null,
+          "size": null
+        },
+        "depends_on": [],
+        "derived": null,
+        "generator": null
+      }
+    },
+    "symbols": {},
+    "constraints": [],
+    "problem_builder": {
+      "operation": "eigenvalue_calculation",
+      "required_objects": [
+        "A"
+      ],
+      "semantic_structure": [
+        "eigenvalue_calculation 유형의 수학 객체를 제시한다.",
+        "문제에서 요구한 연산 또는 판정을 수행하도록 한다."
+      ],
+      "text_templates_ko": [
+        "행렬 A의 고윳값들을 구하시오.\nA = {{ A }}"
+      ],
+      "latex_templates": [
+        "\\det(A-\\lambda I)=0"
+      ],
+      "cas_template": "list(A.eigenvals().keys())",
+      "render_engine": "jinja2"
+    },
+    "answer_spec": {
+      "answer_type": "scalar_list",
+      "engine": "sympy",
+      "cas_template": "list(A.eigenvals().keys())",
+      "latex_template": "\\{\\lambda_1,\\ldots,\\lambda_k\\}",
+      "canonicalization": {
+        "method": "simplify",
+        "exact_value_preferred": true
+      },
+      "required_checks": [
+        "eigenvalue_check"
+      ]
+    },
+    "solution_spec": {
+      "solution_strategy": "engine_then_explanation",
+      "primary_formula_id": null,
+      "solution_plan": [
+        {
+          "step": 1,
+          "action": "Generation Rule의 계산식을 사용하여 정답을 계산하고 Validator로 결과를 검증한다.",
+          "formula_id": null,
+          "cas_expression": "list(A.eigenvals().keys())"
+        }
+      ],
+      "explanation_policy": {
+        "use_verified_answer_only": true,
+        "use_knowledge_base": true,
+        "allow_llm_calculation": false
+      }
+    },
+    "validation": {
+      "validators": [
+        {
+          "name": "eigenvalue_check",
+          "required": true,
+          "config": {}
+        }
+      ],
+      "generation_max_attempts": 100,
+      "all_required_must_pass": true
+    },
+    "quality_rules": {
+      "duplicate_check": true,
+      "answer_complexity_check": true,
+      "ambiguity_check": true,
+      "minimum_distinct_parameter_sets": 20
+    },
+    "storage_policy": {
+      "save_failed_generations": true,
+      "save_validation_trace": true,
+      "save_seed": true,
+      "save_template_snapshot": true
+    },
+    "metadata": {
+      "created_by": "template_builder.py",
+      "review_status": "not_reviewed",
+      "notes": "Generation Rule 'linear_algebra.eigenvalue_calculation.v1'에서 생성. rule_status=curated, executable=True, manual_review_required=False. [검수 전 확장 후보] 기존 Rule 검수 이력은 원본에 보존되지만 새 파라미터 범위·행렬 구조는 별도 검수 전입니다. 기존 선형대수 ProblemTemplate에서 역추출한 Generation Rule."
+    }
+  }
+}

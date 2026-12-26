@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import pytest
 import sympy as s
 from scripts.problems.common.independent_instance_validator import (validate_payload, parse, digest, math_check, SUPPORTED_TYPES)
-from scripts.InstanceDB_MAKE.validate_stored_instances import (validate_with_timeout, storage_check, iterate_rows, save_result)
+from scripts.problems.common.InstanceDB_MAKE.validate_stored_instances import (validate_with_timeout, storage_check, iterate_rows, save_result)
 
 FIXTURES=json.loads(Path(__file__).with_name('representative_previews.json').read_text(encoding='utf-8'))
 
@@ -78,7 +78,7 @@ def sleeping_worker(pipe,payload):time.sleep(5)
 
 def test_spawn_timeout():
     r=validate_with_timeout({},1,worker=sleeping_worker)
-    assert r['result']=='unsupported' and r['report']['timeout']
+    assert r['result']=='timeout' and r['report']['timeout']
     assert r['report']['elapsed_seconds']<4
 
 

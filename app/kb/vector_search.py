@@ -305,3 +305,8 @@ class VectorSearcher:
             results.append(result)
 
         return results
+
+def related_concept_ids(searcher, query: str, limit: int = 5) -> list[str]:
+    """동일 개념의 여러 Chunk가 검색되면 최초 순위만 유지한다."""
+    hits = searcher.search(query, top_k=limit, subject_id="linear_algebra")
+    return list(dict.fromkeys(hit["concept_id"] for hit in hits))

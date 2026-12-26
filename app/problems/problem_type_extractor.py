@@ -271,3 +271,9 @@ def unique_problem_types(
             for item in items
         }
     )
+
+def pattern_terms(pattern, knowledge):
+    """외부 문제의 검색어로 쓸 한국어 개념명과 공식 이름을 가져온다."""
+    return sorted({c["name_ko"] for c in knowledge["concepts"]}
+                  | {ref["formula"]["name_ko"] for ref in knowledge["formulas"]}
+                  | {pattern.problem_type.replace("_", " ")})

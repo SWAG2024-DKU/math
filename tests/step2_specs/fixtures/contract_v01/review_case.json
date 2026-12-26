@@ -1,0 +1,1659 @@
+{
+  "problems": [
+    {
+      "answer_type": "matrix",
+      "expected_answer": [
+        [
+          3,
+          -1,
+          1
+        ],
+        [
+          2,
+          "-4/3",
+          4
+        ]
+      ],
+      "generation_rule_id": "linear_algebra.matrix_multiplication.v1",
+      "generation_rule_version": "1.0.0",
+      "parameters": {
+        "A": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "B": [
+          [
+            -1,
+            "-1/3",
+            3
+          ],
+          [
+            3,
+            -1,
+            1
+          ]
+        ]
+      },
+      "problem_type": "matrix_multiplication",
+      "publishable": false,
+      "review_status": "not_reviewed",
+      "seed": 19,
+      "statement": "다음 두 행렬의 곱 AB를 구하시오.\nA = Matrix([[0, 1], [1, 1]]), B = Matrix([[-1, -1/3, 3], [3, -1, 1]])",
+      "statement_latex": "\\left[\\begin{matrix}0 & 1\\\\1 & 1\\end{matrix}\\right]\\left[\\begin{matrix}-1 & - \\frac{1}{3} & 3\\\\3 & -1 & 1\\end{matrix}\\right]",
+      "subject_id": "linear_algebra",
+      "template_id": "linear_algebra.la_01_matrix_algebra.la.matrix.multiplication.matrix_multiplication.v1",
+      "template_snapshot": {
+        "answer_spec": {
+          "answer_type": "matrix",
+          "canonicalization": {
+            "exact_value_preferred": true,
+            "method": "simplify"
+          },
+          "cas_template": "A*B",
+          "engine": "sympy",
+          "latex_template": "AB",
+          "required_checks": [
+            "matrix_equivalence"
+          ]
+        },
+        "classification": {
+          "answer_type": "matrix",
+          "difficulty": {
+            "base": 2,
+            "factors": {},
+            "max": 3,
+            "min": 1
+          },
+          "generation_strategy": "forward_generation",
+          "language": "ko-KR",
+          "problem_type": "matrix_multiplication"
+        },
+        "constraints": [],
+        "executable": true,
+        "generation_rule_id": "linear_algebra.matrix_multiplication.v1",
+        "generation_rule_status": "curated",
+        "generation_rule_version": "1.0.0",
+        "metadata": {
+          "created_by": "template_builder.py",
+          "notes": "Generation Rule 'linear_algebra.matrix_multiplication.v1'에서 생성. rule_status=curated, executable=True, manual_review_required=False. [검수 전 확장 후보] 기존 Rule 검수 이력은 원본에 보존되지만 새 파라미터 범위·행렬 구조는 별도 검수 전입니다. 기존 선형대수 ProblemTemplate에서 역추출한 Generation Rule.",
+          "review_status": "not_reviewed"
+        },
+        "object_type": "problem_template",
+        "parameters": {
+          "A": {
+            "allowed_families": [],
+            "choices": [],
+            "cols_max": null,
+            "cols_min": null,
+            "depends_on": [],
+            "derived": null,
+            "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+            "dimension_max": null,
+            "dimension_min": null,
+            "distribution": "uniform",
+            "element_denominator_max": 3,
+            "element_denominator_min": 1,
+            "element_fraction_weight": 1,
+            "element_integer_weight": 3,
+            "element_max": null,
+            "element_min": null,
+            "element_numerator_max": 3,
+            "element_numerator_min": -3,
+            "element_rational_policy": "reduced_mixture",
+            "element_type": "rational",
+            "exclude": [],
+            "generator": null,
+            "max": 5,
+            "min": -5,
+            "required": true,
+            "rows_max": null,
+            "rows_min": null,
+            "shape": {
+              "cols": {
+                "max": 3,
+                "min": 2
+              },
+              "dimension": null,
+              "length": null,
+              "rows": {
+                "max": 3,
+                "min": 2
+              },
+              "size": null
+            },
+            "size_max": null,
+            "size_min": null,
+            "step": null,
+            "type": "matrix"
+          },
+          "B": {
+            "allowed_families": [],
+            "choices": [],
+            "cols_max": null,
+            "cols_min": null,
+            "depends_on": [
+              "A"
+            ],
+            "derived": null,
+            "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+            "dimension_max": null,
+            "dimension_min": null,
+            "distribution": "uniform",
+            "element_denominator_max": 3,
+            "element_denominator_min": 1,
+            "element_fraction_weight": 1,
+            "element_integer_weight": 3,
+            "element_max": null,
+            "element_min": null,
+            "element_numerator_max": 3,
+            "element_numerator_min": -3,
+            "element_rational_policy": "reduced_mixture",
+            "element_type": "rational",
+            "exclude": [],
+            "generator": null,
+            "max": 5,
+            "min": -5,
+            "required": true,
+            "rows_max": null,
+            "rows_min": null,
+            "shape": {
+              "cols": {
+                "max": 3,
+                "min": 2
+              },
+              "dimension": null,
+              "length": null,
+              "rows": "A.cols",
+              "size": null
+            },
+            "size_max": null,
+            "size_min": null,
+            "step": null,
+            "type": "matrix"
+          }
+        },
+        "problem_builder": {
+          "cas_template": "A*B",
+          "latex_templates": [
+            "{{ A }}{{ B }}"
+          ],
+          "operation": "matrix_multiplication",
+          "render_engine": "jinja2",
+          "required_objects": [
+            "A",
+            "B"
+          ],
+          "semantic_structure": [
+            "matrix_multiplication 유형의 수학 객체를 제시한다.",
+            "문제에서 요구한 연산 또는 판정을 수행하도록 한다."
+          ],
+          "text_templates_ko": [
+            "다음 두 행렬의 곱 AB를 구하시오.\nA = {{ A }}, B = {{ B }}"
+          ]
+        },
+        "quality_rules": {
+          "ambiguity_check": true,
+          "answer_complexity_check": true,
+          "duplicate_check": true,
+          "minimum_distinct_parameter_sets": 20
+        },
+        "schema_version": "1.1.0",
+        "solution_spec": {
+          "explanation_policy": {
+            "allow_llm_calculation": false,
+            "use_knowledge_base": true,
+            "use_verified_answer_only": true
+          },
+          "primary_formula_id": null,
+          "solution_plan": [
+            {
+              "action": "Generation Rule의 계산식을 사용하여 정답을 계산하고 Validator로 결과를 검증한다.",
+              "cas_expression": "A*B",
+              "formula_id": null,
+              "step": 1
+            }
+          ],
+          "solution_strategy": "engine_then_explanation"
+        },
+        "status": "draft",
+        "storage_policy": {
+          "save_failed_generations": true,
+          "save_seed": true,
+          "save_template_snapshot": true,
+          "save_validation_trace": true
+        },
+        "symbols": {},
+        "taxonomy": {
+          "concept_ids": [
+            "la.matrix.multiplication"
+          ],
+          "formula_ids": [
+            "matrix_multiplication",
+            "non_commutative"
+          ],
+          "subject_id": "linear_algebra",
+          "subject_name_ko": "선형대수학",
+          "tags": [
+            "matrix_multiplication",
+            "non_commutative",
+            "zero_divisor"
+          ],
+          "unit_id": "la_01_matrix_algebra",
+          "unit_name_ko": "연립방정식과 행렬대수"
+        },
+        "template_id": "linear_algebra.la_01_matrix_algebra.la.matrix.multiplication.matrix_multiplication.v1",
+        "template_version": "1.0.0",
+        "validation": {
+          "all_required_must_pass": true,
+          "generation_max_attempts": 100,
+          "validators": [
+            {
+              "config": {},
+              "name": "matrix_equivalence",
+              "required": true
+            }
+          ]
+        }
+      },
+      "template_status": "draft",
+      "template_version": "1.0.0",
+      "validation_trace": {
+        "answer_policy": {
+          "integer_answers_only": false,
+          "max_fraction_part": 99
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "expected_answer": [
+              [
+                "11/2",
+                "-7/2"
+              ],
+              [
+                "-29/6",
+                "19/6"
+              ],
+              [
+                6,
+                "-7/2"
+              ]
+            ],
+            "message": null,
+            "parameters": {
+              "A": [
+                [
+                  -1,
+                  3,
+                  -3
+                ],
+                [
+                  -2,
+                  "1/3",
+                  3
+                ],
+                [
+                  2,
+                  "1/2",
+                  -2
+                ]
+              ],
+              "B": [
+                [
+                  2,
+                  -1
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  "-1/2",
+                  "1/2"
+                ]
+              ]
+            },
+            "passed": true,
+            "policy": {
+              "A": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [],
+                "derived": null,
+                "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              },
+              "B": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [
+                  "A"
+                ],
+                "derived": null,
+                "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": "A.cols",
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              }
+            },
+            "seed": 17,
+            "stage": "validated"
+          },
+          {
+            "attempt": 2,
+            "expected_answer": [
+              [
+                "-52/9",
+                "13/3",
+                "13/3"
+              ],
+              [
+                "-4/9",
+                "-2/3",
+                "-2/3"
+              ]
+            ],
+            "message": null,
+            "parameters": {
+              "A": [
+                [
+                  "-1/3",
+                  -2
+                ],
+                [
+                  "2/3",
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  "-2/3",
+                  -1,
+                  -1
+                ],
+                [
+                  3,
+                  -2,
+                  -2
+                ]
+              ]
+            },
+            "passed": true,
+            "policy": {
+              "A": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [],
+                "derived": null,
+                "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              },
+              "B": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [
+                  "A"
+                ],
+                "derived": null,
+                "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": "A.cols",
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              }
+            },
+            "seed": 18,
+            "stage": "validated"
+          },
+          {
+            "attempt": 3,
+            "expected_answer": [
+              [
+                3,
+                -1,
+                1
+              ],
+              [
+                2,
+                "-4/3",
+                4
+              ]
+            ],
+            "message": null,
+            "parameters": {
+              "A": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  -1,
+                  "-1/3",
+                  3
+                ],
+                [
+                  3,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            "passed": true,
+            "policy": {
+              "A": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [],
+                "derived": null,
+                "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              },
+              "B": {
+                "allowed_families": [],
+                "choices": [],
+                "cols_max": null,
+                "cols_min": null,
+                "depends_on": [
+                  "A"
+                ],
+                "derived": null,
+                "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                "dimension_max": null,
+                "dimension_min": null,
+                "distribution": "uniform",
+                "element_denominator_max": 3,
+                "element_denominator_min": 1,
+                "element_fraction_weight": 1,
+                "element_integer_weight": 3,
+                "element_max": null,
+                "element_min": null,
+                "element_numerator_max": 3,
+                "element_numerator_min": -3,
+                "element_rational_policy": "reduced_mixture",
+                "element_type": "rational",
+                "exclude": [],
+                "generator": null,
+                "max": 5,
+                "min": -5,
+                "required": true,
+                "rows_max": null,
+                "rows_min": null,
+                "shape": {
+                  "cols": {
+                    "max": 3,
+                    "min": 2
+                  },
+                  "dimension": null,
+                  "length": null,
+                  "rows": "A.cols",
+                  "size": null
+                },
+                "size_max": null,
+                "size_min": null,
+                "step": null,
+                "type": "matrix"
+              }
+            },
+            "seed": 19,
+            "stage": "validated"
+          }
+        ],
+        "constraints": [],
+        "selected_answer": [
+          [
+            3,
+            -1,
+            1
+          ],
+          [
+            2,
+            "-4/3",
+            4
+          ]
+        ],
+        "selected_parameters": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "B": [
+            [
+              -1,
+              "-1/3",
+              3
+            ],
+            [
+              3,
+              -1,
+              1
+            ]
+          ]
+        },
+        "selected_seed": 19,
+        "stage_counts": {
+          "validated": 3
+        },
+        "start_seed": 17,
+        "validation_constraints": [],
+        "validators": [
+          {
+            "message": "",
+            "name": "matrix_equivalence",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "_rows": {
+    "d45a4aff0c58dbbc539eb1d965faa23468abdbc2aea0419b8ad6769116f63c32": [
+      321,
+      {
+        "answer_type": "matrix",
+        "expected_answer": [
+          [
+            3,
+            -1,
+            1
+          ],
+          [
+            2,
+            "-4/3",
+            4
+          ]
+        ],
+        "generation_rule_id": "linear_algebra.matrix_multiplication.v1",
+        "generation_rule_version": "1.0.0",
+        "parameters": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "B": [
+            [
+              -1,
+              "-1/3",
+              3
+            ],
+            [
+              3,
+              -1,
+              1
+            ]
+          ]
+        },
+        "problem_type": "matrix_multiplication",
+        "publishable": false,
+        "review_status": "not_reviewed",
+        "seed": 19,
+        "statement": "다음 두 행렬의 곱 AB를 구하시오.\nA = Matrix([[0, 1], [1, 1]]), B = Matrix([[-1, -1/3, 3], [3, -1, 1]])",
+        "statement_latex": "\\left[\\begin{matrix}0 & 1\\\\1 & 1\\end{matrix}\\right]\\left[\\begin{matrix}-1 & - \\frac{1}{3} & 3\\\\3 & -1 & 1\\end{matrix}\\right]",
+        "subject_id": "linear_algebra",
+        "template_id": "linear_algebra.la_01_matrix_algebra.la.matrix.multiplication.matrix_multiplication.v1",
+        "template_snapshot": {
+          "answer_spec": {
+            "answer_type": "matrix",
+            "canonicalization": {
+              "exact_value_preferred": true,
+              "method": "simplify"
+            },
+            "cas_template": "A*B",
+            "engine": "sympy",
+            "latex_template": "AB",
+            "required_checks": [
+              "matrix_equivalence"
+            ]
+          },
+          "classification": {
+            "answer_type": "matrix",
+            "difficulty": {
+              "base": 2,
+              "factors": {},
+              "max": 3,
+              "min": 1
+            },
+            "generation_strategy": "forward_generation",
+            "language": "ko-KR",
+            "problem_type": "matrix_multiplication"
+          },
+          "constraints": [],
+          "executable": true,
+          "generation_rule_id": "linear_algebra.matrix_multiplication.v1",
+          "generation_rule_status": "curated",
+          "generation_rule_version": "1.0.0",
+          "metadata": {
+            "created_by": "template_builder.py",
+            "notes": "Generation Rule 'linear_algebra.matrix_multiplication.v1'에서 생성. rule_status=curated, executable=True, manual_review_required=False. [검수 전 확장 후보] 기존 Rule 검수 이력은 원본에 보존되지만 새 파라미터 범위·행렬 구조는 별도 검수 전입니다. 기존 선형대수 ProblemTemplate에서 역추출한 Generation Rule.",
+            "review_status": "not_reviewed"
+          },
+          "object_type": "problem_template",
+          "parameters": {
+            "A": {
+              "allowed_families": [],
+              "choices": [],
+              "cols_max": null,
+              "cols_min": null,
+              "depends_on": [],
+              "derived": null,
+              "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+              "dimension_max": null,
+              "dimension_min": null,
+              "distribution": "uniform",
+              "element_denominator_max": 3,
+              "element_denominator_min": 1,
+              "element_fraction_weight": 1,
+              "element_integer_weight": 3,
+              "element_max": null,
+              "element_min": null,
+              "element_numerator_max": 3,
+              "element_numerator_min": -3,
+              "element_rational_policy": "reduced_mixture",
+              "element_type": "rational",
+              "exclude": [],
+              "generator": null,
+              "max": 5,
+              "min": -5,
+              "required": true,
+              "rows_max": null,
+              "rows_min": null,
+              "shape": {
+                "cols": {
+                  "max": 3,
+                  "min": 2
+                },
+                "dimension": null,
+                "length": null,
+                "rows": {
+                  "max": 3,
+                  "min": 2
+                },
+                "size": null
+              },
+              "size_max": null,
+              "size_min": null,
+              "step": null,
+              "type": "matrix"
+            },
+            "B": {
+              "allowed_families": [],
+              "choices": [],
+              "cols_max": null,
+              "cols_min": null,
+              "depends_on": [
+                "A"
+              ],
+              "derived": null,
+              "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+              "dimension_max": null,
+              "dimension_min": null,
+              "distribution": "uniform",
+              "element_denominator_max": 3,
+              "element_denominator_min": 1,
+              "element_fraction_weight": 1,
+              "element_integer_weight": 3,
+              "element_max": null,
+              "element_min": null,
+              "element_numerator_max": 3,
+              "element_numerator_min": -3,
+              "element_rational_policy": "reduced_mixture",
+              "element_type": "rational",
+              "exclude": [],
+              "generator": null,
+              "max": 5,
+              "min": -5,
+              "required": true,
+              "rows_max": null,
+              "rows_min": null,
+              "shape": {
+                "cols": {
+                  "max": 3,
+                  "min": 2
+                },
+                "dimension": null,
+                "length": null,
+                "rows": "A.cols",
+                "size": null
+              },
+              "size_max": null,
+              "size_min": null,
+              "step": null,
+              "type": "matrix"
+            }
+          },
+          "problem_builder": {
+            "cas_template": "A*B",
+            "latex_templates": [
+              "{{ A }}{{ B }}"
+            ],
+            "operation": "matrix_multiplication",
+            "render_engine": "jinja2",
+            "required_objects": [
+              "A",
+              "B"
+            ],
+            "semantic_structure": [
+              "matrix_multiplication 유형의 수학 객체를 제시한다.",
+              "문제에서 요구한 연산 또는 판정을 수행하도록 한다."
+            ],
+            "text_templates_ko": [
+              "다음 두 행렬의 곱 AB를 구하시오.\nA = {{ A }}, B = {{ B }}"
+            ]
+          },
+          "quality_rules": {
+            "ambiguity_check": true,
+            "answer_complexity_check": true,
+            "duplicate_check": true,
+            "minimum_distinct_parameter_sets": 20
+          },
+          "schema_version": "1.1.0",
+          "solution_spec": {
+            "explanation_policy": {
+              "allow_llm_calculation": false,
+              "use_knowledge_base": true,
+              "use_verified_answer_only": true
+            },
+            "primary_formula_id": null,
+            "solution_plan": [
+              {
+                "action": "Generation Rule의 계산식을 사용하여 정답을 계산하고 Validator로 결과를 검증한다.",
+                "cas_expression": "A*B",
+                "formula_id": null,
+                "step": 1
+              }
+            ],
+            "solution_strategy": "engine_then_explanation"
+          },
+          "status": "draft",
+          "storage_policy": {
+            "save_failed_generations": true,
+            "save_seed": true,
+            "save_template_snapshot": true,
+            "save_validation_trace": true
+          },
+          "symbols": {},
+          "taxonomy": {
+            "concept_ids": [
+              "la.matrix.multiplication"
+            ],
+            "formula_ids": [
+              "matrix_multiplication",
+              "non_commutative"
+            ],
+            "subject_id": "linear_algebra",
+            "subject_name_ko": "선형대수학",
+            "tags": [
+              "matrix_multiplication",
+              "non_commutative",
+              "zero_divisor"
+            ],
+            "unit_id": "la_01_matrix_algebra",
+            "unit_name_ko": "연립방정식과 행렬대수"
+          },
+          "template_id": "linear_algebra.la_01_matrix_algebra.la.matrix.multiplication.matrix_multiplication.v1",
+          "template_version": "1.0.0",
+          "validation": {
+            "all_required_must_pass": true,
+            "generation_max_attempts": 100,
+            "validators": [
+              {
+                "config": {},
+                "name": "matrix_equivalence",
+                "required": true
+              }
+            ]
+          }
+        },
+        "template_status": "draft",
+        "template_version": "1.0.0",
+        "validation_trace": {
+          "answer_policy": {
+            "integer_answers_only": false,
+            "max_fraction_part": 99
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "expected_answer": [
+                [
+                  "11/2",
+                  "-7/2"
+                ],
+                [
+                  "-29/6",
+                  "19/6"
+                ],
+                [
+                  6,
+                  "-7/2"
+                ]
+              ],
+              "message": null,
+              "parameters": {
+                "A": [
+                  [
+                    -1,
+                    3,
+                    -3
+                  ],
+                  [
+                    -2,
+                    "1/3",
+                    3
+                  ],
+                  [
+                    2,
+                    "1/2",
+                    -2
+                  ]
+                ],
+                "B": [
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    "-1/2",
+                    "1/2"
+                  ]
+                ]
+              },
+              "passed": true,
+              "policy": {
+                "A": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [],
+                  "derived": null,
+                  "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                },
+                "B": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [
+                    "A"
+                  ],
+                  "derived": null,
+                  "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": "A.cols",
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                }
+              },
+              "seed": 17,
+              "stage": "validated"
+            },
+            {
+              "attempt": 2,
+              "expected_answer": [
+                [
+                  "-52/9",
+                  "13/3",
+                  "13/3"
+                ],
+                [
+                  "-4/9",
+                  "-2/3",
+                  "-2/3"
+                ]
+              ],
+              "message": null,
+              "parameters": {
+                "A": [
+                  [
+                    "-1/3",
+                    -2
+                  ],
+                  [
+                    "2/3",
+                    0
+                  ]
+                ],
+                "B": [
+                  [
+                    "-2/3",
+                    -1,
+                    -1
+                  ],
+                  [
+                    3,
+                    -2,
+                    -2
+                  ]
+                ]
+              },
+              "passed": true,
+              "policy": {
+                "A": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [],
+                  "derived": null,
+                  "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                },
+                "B": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [
+                    "A"
+                  ],
+                  "derived": null,
+                  "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": "A.cols",
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                }
+              },
+              "seed": 18,
+              "stage": "validated"
+            },
+            {
+              "attempt": 3,
+              "expected_answer": [
+                [
+                  3,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  "-4/3",
+                  4
+                ]
+              ],
+              "message": null,
+              "parameters": {
+                "A": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "B": [
+                  [
+                    -1,
+                    "-1/3",
+                    3
+                  ],
+                  [
+                    3,
+                    -1,
+                    1
+                  ]
+                ]
+              },
+              "passed": true,
+              "policy": {
+                "A": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [],
+                  "derived": null,
+                  "description": "왼쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                },
+                "B": {
+                  "allowed_families": [],
+                  "choices": [],
+                  "cols_max": null,
+                  "cols_min": null,
+                  "depends_on": [
+                    "A"
+                  ],
+                  "derived": null,
+                  "description": "오른쪽 행렬. A의 열 수와 B의 행 수가 일치해야 한다.",
+                  "dimension_max": null,
+                  "dimension_min": null,
+                  "distribution": "uniform",
+                  "element_denominator_max": 3,
+                  "element_denominator_min": 1,
+                  "element_fraction_weight": 1,
+                  "element_integer_weight": 3,
+                  "element_max": null,
+                  "element_min": null,
+                  "element_numerator_max": 3,
+                  "element_numerator_min": -3,
+                  "element_rational_policy": "reduced_mixture",
+                  "element_type": "rational",
+                  "exclude": [],
+                  "generator": null,
+                  "max": 5,
+                  "min": -5,
+                  "required": true,
+                  "rows_max": null,
+                  "rows_min": null,
+                  "shape": {
+                    "cols": {
+                      "max": 3,
+                      "min": 2
+                    },
+                    "dimension": null,
+                    "length": null,
+                    "rows": "A.cols",
+                    "size": null
+                  },
+                  "size_max": null,
+                  "size_min": null,
+                  "step": null,
+                  "type": "matrix"
+                }
+              },
+              "seed": 19,
+              "stage": "validated"
+            }
+          ],
+          "constraints": [],
+          "selected_answer": [
+            [
+              3,
+              -1,
+              1
+            ],
+            [
+              2,
+              "-4/3",
+              4
+            ]
+          ],
+          "selected_parameters": {
+            "A": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "B": [
+              [
+                -1,
+                "-1/3",
+                3
+              ],
+              [
+                3,
+                -1,
+                1
+              ]
+            ]
+          },
+          "selected_seed": 19,
+          "stage_counts": {
+            "validated": 3
+          },
+          "start_seed": 17,
+          "validation_constraints": [],
+          "validators": [
+            {
+              "message": "",
+              "name": "matrix_equivalence",
+              "passed": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "matrix_multiplication": {
+      "answer_type": "matrix",
+      "concept_ids": [
+        "la.matrix.multiplication"
+      ],
+      "difficulty": {
+        "base": 2,
+        "factors": {},
+        "max": 3,
+        "min": 1
+      },
+      "formula_ids": [
+        "matrix_multiplication",
+        "non_commutative"
+      ],
+      "pattern_id": "linear_algebra.matrix_multiplication",
+      "problem_type": "matrix_multiplication",
+      "rule_hash": "163c055ec1a6b231665af1ae821c13c11dfc6d8b6a5dcd0234f9a1454cf232db",
+      "rule_id": "linear_algebra.matrix_multiplication.v1",
+      "rule_version": "1.0.0",
+      "solution_plan": [
+        {
+          "action": "Generation Rule의 계산식을 사용하여 정답을 계산하고 Validator로 결과를 검증한다.",
+          "cas_expression": "A*B",
+          "formula_id": null,
+          "step": 1
+        }
+      ],
+      "statement": "다음 두 행렬의 곱 AB를 구하시오.\nA = {{ A }}, B = {{ B }}",
+      "template_hash": "fe462f22a4f78b0fa2aa88f3177124b1ecb3cde237a789c146758480e8f063aa",
+      "template_id": "linear_algebra.la_01_matrix_algebra.la.matrix.multiplication.matrix_multiplication.v1",
+      "template_version": "1.0.0",
+      "validators": [
+        "matrix_equivalence"
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "knowledge": {
+    "matrix_multiplication": {
+      "concepts": [
+        {
+          "application_conditions": [
+            {
+              "condition_id": "inner_dimension_match",
+              "description": "앞 행렬의 열 개수와 뒤 행렬의 행 개수가 완벽히 일치해야 한다.",
+              "rule": {
+                "operator": "equals",
+                "property": "matrix_inner_dimensions_equal",
+                "value": true
+              }
+            }
+          ],
+          "concept_id": "la.matrix.multiplication",
+          "definition": "행벡터와 열벡터의 내적으로 행렬 곱을 정의하고, 결합/분배법칙은 만족하나 교환법칙은 성립하지 않는 구조를 규명한다.",
+          "name_ko": "행렬 곱셈 연산과 대수적 구조",
+          "properties": [
+            {
+              "description": "행렬 곱셈은 결합법칙과 분배법칙을 만족한다.",
+              "property_id": "algebraic_laws"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition_id": "inner_dimension_match",
+          "description": "앞 행렬의 열 개수와 뒤 행렬의 행 개수가 완벽히 일치해야 한다.",
+          "rule": {
+            "operator": "equals",
+            "property": "matrix_inner_dimensions_equal",
+            "value": true
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "formula": {
+            "cas": "Matrix(A) * Matrix(B)",
+            "formula_id": "matrix_multiplication",
+            "latex": "c_{ij} = \\sum_{k=1}^{n} a_{ik}b_{kj}",
+            "name_ko": "행렬 곱셈",
+            "role": "definition"
+          },
+          "owner": "la.matrix.multiplication"
+        },
+        {
+          "formula": {
+            "cas": "A*B != B*A",
+            "formula_id": "non_commutative",
+            "latex": "AB \\neq BA",
+            "name_ko": "교환법칙 불성립",
+            "role": "property"
+          },
+          "owner": "la.matrix.multiplication"
+        }
+      ],
+      "missing_prerequisites": [
+        "algebra.dot_product"
+      ],
+      "prerequisites": {}
+    }
+  },
+  "blocked": {},
+  "replacements": {},
+  "existing_checks": {
+    "d45a4aff0c58dbbc539eb1d965faa23468abdbc2aea0419b8ad6769116f63c32": {
+      "conditions": {
+        "failed": [],
+        "passed": [
+          "matrix_inner_dimensions_equal"
+        ],
+        "review": []
+      },
+      "cost": {
+        "answer_chars": 28,
+        "fractions": 1,
+        "input_cells": 10,
+        "max_rows": 2,
+        "radicals": 0
+      },
+      "difficulty": 2,
+      "errors": [],
+      "knowledge_hash": "33c4bd83cc6d46f726845685ed5f201bd3d75fa4e87ae2043e006b61872d74e2",
+      "presentation_hint": {},
+      "problem_type": "matrix_multiplication",
+      "review": [
+        "PREREQUISITE_MISSING",
+        "RULE_VERSION_REVIEW"
+      ],
+      "seed": 19,
+      "source_row": 321,
+      "validation": {
+        "checked_at": "2026-12-25T12:58:52.002009+00:00",
+        "elapsed_ms": 1.59,
+        "error_code": null,
+        "payload_hash": "d45a4aff0c58dbbc539eb1d965faa23468abdbc2aea0419b8ad6769116f63c32",
+        "report": {
+          "checks": [
+            {
+              "name": "template_and_payload_structure",
+              "passed": true
+            },
+            {
+              "name": "parameter_and_generation_conditions",
+              "passed": true
+            },
+            {
+              "name": "statement_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "independent_mathematical_identity",
+              "passed": true
+            }
+          ]
+        },
+        "result": "passed",
+        "validator_version": "independent-linear-algebra-1.1.0"
+      },
+      "version_review": [
+        "metadata",
+        "parameters",
+        "status"
+      ]
+    }
+  }
+}

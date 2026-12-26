@@ -71,3 +71,17 @@ def registered_problem_types(subject_id: str) -> list[str]:
         rule.problem_type
         for rule in load_rule_catalog(subject_id).rules
     )
+
+
+def get_template_rule(template):
+    """같은 유형이라도 버전이나 실제 파라미터가 다르면 등록을 중단한다."""
+    rule = get_rule(template.taxonomy.subject_id, template.classification.problem_type)
+    if ((rule.rule_id, rule.rule_version) != (template.generation_rule_id,
+                                             template.generation_rule_version)
+            or rule.parameter_spec != template.parameters
+            or set(rule.source_concept_ids) != set(template.taxonomy.concept_ids)
+            or rule.construction.text_templates != template.problem_builder.text_templates_ko
+            or rule.answer_spec.answer_type != template.answer_spec.answer_type
+            or not rule.executable):
+        raise ValueError(f"현재 규칙과 템플릿 불일치 {template.template_id}")
+    return rule

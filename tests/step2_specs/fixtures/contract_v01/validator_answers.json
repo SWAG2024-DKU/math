@@ -1,0 +1,810 @@
+{
+  "algebraic_expansion_verification": {
+    "expected_answer": [
+      [
+        10,
+        21,
+        6
+      ],
+      [
+        4,
+        31,
+        0
+      ],
+      [
+        15,
+        -15,
+        25
+      ]
+    ],
+    "payload_hash": "9c2b85a807b3fc4eb9de90285f903525aaf3c91b78160f63ec89563e8d601f3d"
+  },
+  "basis_verification": {
+    "expected_answer": true,
+    "payload_hash": "3ad9e9bf65f47f1068b18f3e5cb2ea0d72ece053add06a2305883a60e5793688"
+  },
+  "block_matrix_determinant": {
+    "expected_answer": 144,
+    "payload_hash": "63e7423f1ffc18a2d9b2b211b6b9a20c00759c0bbd80b5b21593dbdd0c2f35ac"
+  },
+  "change_of_basis_calculation": {
+    "expected_answer": [
+      [
+        1,
+        "-1/4"
+      ],
+      [
+        2,
+        "-5/2"
+      ]
+    ],
+    "payload_hash": "e3949aed0d2e4d1a5ab6104db5720cadf56beae53e1e13dda6ffcc9058b17990"
+  },
+  "column_space_basis": {
+    "expected_answer": [
+      [
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          5
+        ]
+      ],
+      [
+        [
+          -1
+        ],
+        [
+          -3
+        ],
+        [
+          -1
+        ]
+      ]
+    ],
+    "payload_hash": "69bfbd1889b13183748447d9ec96a3692cbd427ad8be1804ee8e4a35697a9954"
+  },
+  "compact_svd_approximation": {
+    "expected_answer": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "payload_hash": "762e319c8637649259a14ef349ffcd40e1201386d65827065d901a2a84e36319"
+  },
+  "complex_inner_product_calculation": {
+    "expected_answer": -7,
+    "payload_hash": "fcc770737b968783baccb62071c6fb0ad064f62c15fd21056849a4b47429827f"
+  },
+  "consistency_check": {
+    "expected_answer": "해 존재",
+    "payload_hash": "3e5f12f91af357d204961ff6ab75f7b58a87532b210af87c6d10ab6a9800e3af"
+  },
+  "cramer_rule_solution": {
+    "expected_answer": [
+      [
+        -1
+      ],
+      [
+        -1
+      ]
+    ],
+    "payload_hash": "375c3a487957ab1d279a29aafa40e13df9a331657552a6a86c93b1edfa00e62a"
+  },
+  "determinant_by_ero": {
+    "expected_answer": -20,
+    "payload_hash": "c7dcf914368e75a89248334ab6ab5e20f04ef6b108993b364c7c2bb37f0197df"
+  },
+  "determinant_cofactor_expansion": {
+    "expected_answer": -20,
+    "payload_hash": "5b94b2f8d5f9a41dc4d443f09853faa69e4d33cb7504b415d4f1c84a3eb8b965"
+  },
+  "eigenvalue_calculation": {
+    "expected_answer": [
+      1,
+      -2
+    ],
+    "payload_hash": "cc0c9afd69c34a11e61177bea23af54225d430992980a6951f0a8d09501f7d71"
+  },
+  "eigenvector_calculation": {
+    "expected_answer": [
+      [
+        [
+          2
+        ],
+        [
+          -1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "5166006e0908a9c7f9abf75bddee3ef79e96fedc4e4d6ea8faafb6d7fa47d663"
+  },
+  "elementary_inverse_calculation": {
+    "expected_answer": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "payload_hash": "7fe2a80e00b61d52398a83c12bf889855d1e98ce94e65bb4d10020e51fee3a66"
+  },
+  "elementary_matrix_construction": {
+    "expected_answer": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1
+      ]
+    ],
+    "payload_hash": "f03554fd0357b2a0a27a68bf2f582857aa21d712d7c1fc4daacc41dd46e6a4f8"
+  },
+  "equation_to_matrix": {
+    "expected_answer": [
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        -4
+      ]
+    ],
+    "payload_hash": "c878ef5b2c0253eb27cbf6e9f5691e79f9b569e83065788597834053bdfd2c75"
+  },
+  "equivalence_theorem_check": {
+    "expected_answer": true,
+    "payload_hash": "93cf1edc0d91d47ad1fd98e61e8743cb0757db5e2a20f2e934202296a36454f7"
+  },
+  "ero_application": {
+    "expected_answer": [
+      [
+        -4,
+        -5,
+        4
+      ],
+      [
+        -15,
+        -21,
+        13
+      ],
+      [
+        -3,
+        1,
+        4
+      ]
+    ],
+    "payload_hash": "771fcc473c93706acd5e6b3ee70e7a64b630be0f3c36c8a42fd18633cc9b3974"
+  },
+  "free_variable_identification": {
+    "expected_answer": [
+      2
+    ],
+    "payload_hash": "f332897d607a856fa341905b1caa1ab449fe9fdf6e9ec233f01459d27cff3a9b"
+  },
+  "geometric_area_volume_calculation": {
+    "expected_answer": 20,
+    "payload_hash": "a1d0344763397b675d536a32a253dba5cd07786c45852f2639a62974a964c8e6"
+  },
+  "gram_schmidt_orthogonalization": {
+    "expected_answer": [
+      [
+        [
+          "2/3"
+        ],
+        [
+          "-2/3"
+        ],
+        [
+          "1/3"
+        ]
+      ],
+      [
+        [
+          "-1/3"
+        ],
+        [
+          "-2/3"
+        ],
+        [
+          "-2/3"
+        ]
+      ]
+    ],
+    "payload_hash": "df3d9c540b2562c7d08f24c0334a092d17d071e7f3cbee78b77c851a94676478"
+  },
+  "inverse_calculation": {
+    "expected_answer": [
+      [
+        "-1/4",
+        "-1/5",
+        "-3/20"
+      ],
+      [
+        1,
+        "-1/5",
+        "-2/5"
+      ],
+      [
+        "-3/4",
+        "1/5",
+        "3/20"
+      ]
+    ],
+    "payload_hash": "3d548933fcf5a6a0ad55a1749de16f7d78194af8fda0cbdf06946ce4cbc92c20"
+  },
+  "invertibility_determination": {
+    "expected_answer": "가역",
+    "payload_hash": "17164460ed77b9b9252d148fdcb02f21e63e56c673ee3a23947536944522cb07"
+  },
+  "jordan_canonical_form_calculation": {
+    "expected_answer": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "68fddfb28c8d7a9ea8d11948ca02bbf1ee35a6d14ece2d744b6d12eaf98d4d49"
+  },
+  "kernel_image_calculation": {
+    "expected_answer": [
+      [],
+      [
+        [
+          [
+            3
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            -1
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            -1
+          ],
+          [
+            -3
+          ],
+          [
+            -1
+          ]
+        ]
+      ]
+    ],
+    "payload_hash": "6c870caaf821de2e43e9d4e76a9186fd99e7afec2aaaa170df495d98a6522724"
+  },
+  "least_squares_calculation": {
+    "expected_answer": [
+      [
+        "-19/7"
+      ],
+      [
+        "-29/7"
+      ]
+    ],
+    "payload_hash": "f4d86299259d8c2b60bcf5d48bc0f7f61d1664058be5d73a83fd3fe62c692f7a"
+  },
+  "left_null_space_basis": {
+    "expected_answer": [
+      [
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "d6f10e4461bf3440aef3d88876716e17aed7d9cef5c0566b9b72ded5ef81fb81"
+  },
+  "linear_independence_test": {
+    "expected_answer": true,
+    "payload_hash": "8d533df0ed52b5b11b9332829b440cd2d3a7c5d4d1124fb97c8d8bb96a2f986c"
+  },
+  "linear_regression_calculation": {
+    "expected_answer": [
+      [
+        "16/3"
+      ],
+      [
+        "1/2"
+      ]
+    ],
+    "payload_hash": "093c373ba9bcf3c26e4f7a267fe63e962a6fb062fd33904b2c55253aa437aa6b"
+  },
+  "linear_transformation_verification": {
+    "expected_answer": false,
+    "payload_hash": "ecbfd006268a22aa65d366c10ef083f8a375f9485b19a900aa9382d0f85c574c"
+  },
+  "lu_factorization": {
+    "expected_answer": [
+      [
+        1,
+        0,
+        -4,
+        5
+      ],
+      [
+        "-1/2",
+        1,
+        0,
+        "5/2"
+      ]
+    ],
+    "payload_hash": "bd668f0102e0d18541f9091a4242c79f4b0d3d551e9e0cdb3cc070c14308fe9f"
+  },
+  "matrix_diagonalization": {
+    "expected_answer": [
+      [
+        [
+          -3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          -4,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "payload_hash": "8e48b2a7dd6297d20b051356c24ee381453aacf4dc3dded374bab8063f299360"
+  },
+  "matrix_multiplication": {
+    "expected_answer": [
+      [
+        3,
+        -1,
+        1
+      ],
+      [
+        2,
+        "-4/3",
+        4
+      ]
+    ],
+    "payload_hash": "d45a4aff0c58dbbc539eb1d965faa23468abdbc2aea0419b8ad6769116f63c32"
+  },
+  "matrix_power_calculation": {
+    "expected_answer": [
+      [
+        -3824,
+        6528,
+        0
+      ],
+      [
+        -13056,
+        22288,
+        0
+      ],
+      [
+        14433,
+        -24633,
+        1
+      ]
+    ],
+    "payload_hash": "a4dfcac5aef120d823e9446a707fb280d1633331cd17c37e1ecb55f119ad5340"
+  },
+  "matrix_rank_property": {
+    "expected_answer": 4,
+    "payload_hash": "1500c6fd32c5f55bc0680b36ceff680a846bbf8f741f51fab84c4bc7572939e4"
+  },
+  "matrix_to_vector_equation": {
+    "expected_answer": "Eq(Matrix([\n[-2*x_1/3 - x_2],\n[ 3*x_1 - 3*x_2]]), Matrix([\n[ -2],\n[1/3]]))",
+    "payload_hash": "698e7fb2a09edd2917aa4259c0889e5f35335780a0ece49ca575b75e9e50a165"
+  },
+  "norm_distance_calculation": {
+    "expected_answer": 11,
+    "payload_hash": "7df97c016c60a1509b16272919ab18c84098f934a7c6686c7e612b62ada3a2c1"
+  },
+  "null_space_basis": {
+    "expected_answer": [
+      [
+        [
+          "4/3"
+        ],
+        [
+          -3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "cf133b56038835a78a86eea667b8dbc0e3ab48e39eaf97ddc6e0ce07ab4104b1"
+  },
+  "orthogonal_complement_calculation": {
+    "expected_answer": [
+      [
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "08de05661ea3b37f660f946d0e50d8337c408374de6041d5380d843e73410843"
+  },
+  "orthogonal_diagonalization_calculation": {
+    "expected_answer": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          -3,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "payload_hash": "3469199bddf361b7143c66f45d85b51edfea7d944f7edfa6df796d7763987a13"
+  },
+  "orthogonal_projection_calculation": {
+    "expected_answer": [
+      [
+        "-9/2"
+      ],
+      [
+        "9/2"
+      ]
+    ],
+    "payload_hash": "463a62f5479dd614794925d7530dfdaba16a8f4e0d6153793dc861b304eb6194"
+  },
+  "orthonormal_verification": {
+    "expected_answer": false,
+    "payload_hash": "cef1c812531bb0c2ec581faa0d2b1033ad7e18d6765c5ffb55a415df1e9a6b8d"
+  },
+  "parametric_solution_extraction": {
+    "expected_answer": "{(4*tau0/3 - 5/3, 5 - 3*tau0, tau0)}",
+    "payload_hash": "974b3fcbc98f4024c2889c34894813d59068578f7f4781a977a727d9d81ea8b2"
+  },
+  "pca_calculation": {
+    "expected_answer": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "payload_hash": "54fe2b4b67f3e9e226ce10f4aea3a482b7c85fd4fad369ae725cc86cd4945bf4"
+  },
+  "positive_definite_test": {
+    "expected_answer": false,
+    "payload_hash": "52d48be60d483384a6bd47ec26b8dbb11277954e9f236a1aeccb68e9f72d26a4"
+  },
+  "pseudoinverse_calculation": {
+    "expected_answer": [
+      [
+        0,
+        "-3/10"
+      ],
+      [
+        0,
+        "1/10"
+      ]
+    ],
+    "payload_hash": "3f87c51d2732aacc488dc0fcb1746096cc2774ade34504c72f91f3cc87fb8ccf"
+  },
+  "qr_factorization_calculation": {
+    "expected_answer": [
+      [
+        [
+          "2/3",
+          "-1/3"
+        ],
+        [
+          "-2/3",
+          "-2/3"
+        ],
+        [
+          "1/3",
+          "-2/3"
+        ]
+      ],
+      [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    ],
+    "payload_hash": "84929688c2a90fc0b0848a7c010fa75838be2312f1458b9d3cef3e8ae4db36de"
+  },
+  "quadratic_form_transformation": {
+    "expected_answer": "-3*y1**2 + y3**2",
+    "payload_hash": "931961161cecf92afa9ae5acbe1a2126e2f0deddecaaa62de7da7c14c4a095fd"
+  },
+  "rank_calculation": {
+    "expected_answer": 3,
+    "payload_hash": "6198c1c90907fdb86498ccc99000e2e6e3a99cb5dc139971a55f42355fab947e"
+  },
+  "rank_nullity_calculation": {
+    "expected_answer": 1,
+    "payload_hash": "058e516652c1c596d6d78fe285c4e181480afdc2e6fe6215aff3080b0e8e50fd"
+  },
+  "ref_identification": {
+    "expected_answer": false,
+    "payload_hash": "681bb70aecb0a77031f9dceae1abdbd3f259e9a84967e91e05f2c87c530bc035"
+  },
+  "row_space_basis": {
+    "expected_answer": [
+      [
+        [
+          3,
+          1,
+          -1
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          -3
+        ]
+      ]
+    ],
+    "payload_hash": "59130447b282c93016c14534ded0b71f5520734acb9d632c63df06ebcbca629a"
+  },
+  "rref_calculation": {
+    "expected_answer": [
+      [
+        1,
+        0,
+        0,
+        11
+      ],
+      [
+        0,
+        1,
+        0,
+        -34
+      ],
+      [
+        0,
+        0,
+        1,
+        -41
+      ]
+    ],
+    "payload_hash": "91130fe661de3f5bd0b5de7481d0f9de7bfab22fac1b5b876d9b8425e2138df8"
+  },
+  "singular_matrix_identification": {
+    "expected_answer": false,
+    "payload_hash": "9cd3c60b46e34b0b67c435daf31d9413c1f8a4d83a15d2c9e6b06cf481803918"
+  },
+  "solve_by_lu": {
+    "expected_answer": [
+      [
+        -1
+      ],
+      [
+        -1
+      ]
+    ],
+    "payload_hash": "68498ed8df70e8122263ef69ceef8ada3b41b9ef40bd90b7647fcc9f426eb482"
+  },
+  "span_membership_test": {
+    "expected_answer": false,
+    "payload_hash": "be4609929dbbb80ec399bdff6858dbe223d96d992e5a429859e672108f454906"
+  },
+  "spectral_decomposition_calculation": {
+    "expected_answer": [
+      [
+        1,
+        [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      ],
+      [
+        7,
+        [
+          [
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "-1/2",
+            "1/2"
+          ]
+        ]
+      ]
+    ],
+    "payload_hash": "f240a945be7a33dfb612e6585580cf7367e95ddb046ee0511489939c98f52d4d"
+  },
+  "standard_matrix_derivation": {
+    "expected_answer": [
+      [
+        "-2/3",
+        -1
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        -2,
+        "1/3"
+      ]
+    ],
+    "payload_hash": "2732a484cd44e3b1d3de43ba8a0c60f23417cb5c56f0020afcf202bb515defb9"
+  },
+  "subspace_verification": {
+    "expected_answer": false,
+    "payload_hash": "ee023377fef5f0d79ee808fee110b2602b34de2dbfe14bc6f5d769281ec8cb92"
+  },
+  "svd_calculation": {
+    "expected_answer": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "payload_hash": "92b091c9af42930947988c246781077ee0dc7c7d21ccb84f2abf9f157e03f715"
+  },
+  "symmetry_classification": {
+    "expected_answer": false,
+    "payload_hash": "05dafa0bf0933a7eb7357cc194b116f971bb59ad04b8c1e5d36320f895f34718"
+  },
+  "transpose_algebra": {
+    "expected_answer": [
+      [
+        -10,
+        -5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "payload_hash": "1ba70b3e2a0db10da10c48640c47302c7f5dff12fa707b89a5808873e43f5039"
+  }
+}
